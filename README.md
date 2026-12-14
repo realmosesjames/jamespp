@@ -106,7 +106,7 @@ Every image, video, font, logo and icon from the original site is stored in this
 | `public/assets/logos/`, `public/assets/icons/` | Client logos and UI icons (SVG) |
 | `assets-source/` | Not deployed: the original videos exactly as Framer served them, and one unused runtime file |
 
-`src/data/assets.json` is the machine-readable manifest. Open `/resources` to browse everything.
+`src/data/assets.json` is the machine-readable manifest. Run `npm run dev` and open `/resources` to browse everything (the page exists in dev only; it is not built or deployed).
 To download the originals again: `npm run fetch-assets` (add `-- --force` to overwrite). Behind a proxy, also set `NODE_USE_ENV_PROXY=1`.
 
 `scripts/make-og.mjs` regenerates the default share image (`src/assets/images/og/default-share.jpg`). It needs Playwright.

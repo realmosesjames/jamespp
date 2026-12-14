@@ -435,7 +435,7 @@ Each page is ticked once it is rebuilt on the shared layout, tokens and componen
 | `/works/[slug]` (11 pages) | `works` collection, one dynamic route (`src/pages/works/[slug].astro`) | `sections/case-study/*`, `ProjectCard` (Next Project), `ArrowLink`, `Chip`, `Rule`, `SectionHeading` | ✅ Precision Labs matches at all three widths. The other 10 were checked at 1440 and 390. Their only differences come from §16: rewritten descriptions (PCP Growth, Claio.ai), lists in the TA Scan and Bloomrecep descriptions, the removed framer.link links (Claio Pets, Navena), and the shorter TA Scan tagline in its Next Project card. Gallery heights can differ by up to 3px, because the stored aspect ratios are rounded. |
 | `/contact` | Static page | `PageTitle`, `Field` | ✅ Matches at all three widths, including field boxes (40/40/100px, 20px apart) and the Submit button. |
 | 404 | Static page | `PageTitle`, `ArrowLink` | ✅ Matches at all three widths. The heading is visible here (§16). |
-| `/resources` | Asset catalogue (not on the live site) | n/a | ➖ Not a live page: an internal catalogue of downloaded assets, `noindex` and left out of the sitemap. No fidelity target. |
+| `/resources` | Asset catalogue (not on the live site) | n/a | ➖ Not a live page: an internal catalogue of downloaded assets. Since SEO Phase 1 it is injected in `astro dev` only, like `/design-system`, and is not built or deployed. No fidelity target. |
 
 
 ## 19. Responsive audit (1920 → 320px)

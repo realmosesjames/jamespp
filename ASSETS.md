@@ -5,7 +5,7 @@ Every resource the original Framer site (https://effective-decisions-986567.fram
 - **The site loads nothing from Framer.** Every file below is served from this project. Framer CDN URLs appear only in this document, in `src/data/assets.json` and in `scripts/fetch-assets.mjs` (a maintenance tool that re-downloads originals). Rendered pages contain no Framer URLs.
 - **Quality:** images are the untouched original uploads, downloaded without Framer's `scale-down-to` resizing. The previous copies were capped at 2048px, and 76 of the 94 images are now larger. Videos and fonts are byte-for-byte what Framer serves.
 - **Duplicates:** none were found among the originals, checked both byte-for-byte (SHA-256) and visually (32px thumbnail hash). Where one file serves several roles, such as a card cover that is also the case-study hero, it is stored once and listed under every use.
-- **Machine-readable copy:** [`src/data/assets.json`](src/data/assets.json) has the same mapping plus dimensions, byte sizes and SHA-256 checksums. The `/resources` page (`noindex`) shows them all as thumbnails.
+- **Machine-readable copy:** [`src/data/assets.json`](src/data/assets.json) has the same mapping plus dimensions, byte sizes and SHA-256 checksums. The dev-only `/resources` page (`npm run dev`; not built or deployed) shows them all as thumbnails.
 
 ## Directory layout
 

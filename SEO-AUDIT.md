@@ -6,7 +6,7 @@
 - This repository at commit `47439b4`.
 - The original Framer site (https://effective-decisions-986567.framer.app/), for legacy comparison.
 
-**Status:** this is an audit only. Nothing in the codebase has been changed for it. Each fix below waits for your approval. Nothing here proposes a redesign: every recommendation keeps the current layout and visual identity.
+**Status:** approved on 14 December 2026. The primary host is the apex, `realmosesjames.com`. Availability is "January 2027". Phases 0 and 1 are done; see [Progress](#progress) below. The original audit text below is unchanged. Nothing here proposes a redesign: every recommendation keeps the current layout and visual identity.
 
 **Positioning this audit measures against:**
 - Independent website designer
@@ -32,6 +32,31 @@ These things could not be checked from the audit environment:
 - **External links** to LinkedIn, Contra, X, Instagram, cal.com and client sites. The network allowlist blocks these hosts, so they are listed for manual checking, not marked as broken.
 - **TLS.** The environment reaches the internet through an intercepting proxy. Its certificate result (C2) must be confirmed in a normal browser.
 - **Core Web Vitals field data.** This needs real-user traffic, from CrUX or Vercel Speed Insights. The scores here are lab measurements.
+
+---
+
+## Progress
+
+| ID | Status | What was done | How it was checked |
+|---|---|---|---|
+| C1 | ✅ Done | Vercel → project `jamespp` → Domains: `realmosesjames.com` is now primary, and `www.realmosesjames.com` 308-redirects to it. No code change was needed, because canonicals, the sitemap and schema already used the apex. | `curl -sI`: apex → 200; `www` → 308 → `https://realmosesjames.com` with the same path. |
+| C2 | ✅ Resolved | The apex now has its own Let's Encrypt certificate (`CN=realmosesjames.com`, expires 14 Mar 2027). | `curl -v` handshake on both hosts. Still worth opening it once in a browser. |
+| C3 | ⏳ Yours | DNS records are untouched. Compare them with the old DNS zone in Vercel → Domains → DNS Records. | n/a |
+| C4 | ✅ Done | Availability now reads "Hire me (Available January 2027)" in the status bar and footer (`src/data/site.ts`). | Built HTML. |
+| H1 | ✅ Done | `vercel.json` adds a permanent redirect from `/sitemap.xml` to `/sitemap-index.xml`. The sitemap now has a `<lastmod>` per URL: the date of the last commit to the files the page is built from (`astro.config.mjs`). | Built sitemap; live redirect checked after deploy. |
+| H7 | ⏳ Yours | Search Console and Bing setup. Submit `https://realmosesjames.com/sitemap-index.xml`. | n/a |
+| M2 | ✅ Done | `/resources` is no longer built or deployed: it is injected in `astro dev` only, like `/design-system`. The `Disallow: /resources` line was removed from `robots.txt`. | Built output has no `/resources`. |
+| M7 | ✅ Done | `twitter:site`, `twitter:creator` (`@realmosesjames`, taken from the X URL in `site.sameAs`) and `og:locale` (`en_US`, matching the site's US spelling) were added. Case studies use `og:type=article`. | Built HTML. |
+| L1 | ✅ Done | `/llms.txt` is generated at build time from `site.ts` and the works collection (`src/pages/llms.txt.ts`). It lists only facts already on the site and leaves out the claims under review (H2, H5). | Built file. |
+| L2 | ✅ Done | `vercel.json` adds `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN` and `Permissions-Policy`. HSTS is left as Vercel sets it. | Live headers checked after deploy. |
+| L3 | ✅ Done | `public/favicon.ico` (16, 32 and 48 px) is made from the existing monogram. | Built file. |
+| L4 | ✅ Done | `/index.html` 308-redirects to `/` (`vercel.json`). | Live, after deploy. |
+| L5 | ✅ Done | Footer heading now reads "Ready to build something exceptional?" in the text layer. The visible layout is unchanged. | Built HTML. |
+| L6 | ⚠️ Partly done | The hint is now `aria-hidden`, but Lighthouse still checks its contrast: `#595757` on `#0a0a0a` is 2.75:1. Reaching 4.5:1 needs `#7a7878` for the hint. That is a visible colour change, so it **needs your approval**. | Lighthouse desktop accessibility is still 96. |
+| L7 | ✅ Done | Live links for TA Scan, Bloomrecep and PCP Growth now use `https://`. They could not be opened from the audit environment, so please click each once. | n/a |
+| L8 | ✅ Done | The Instagram link has had its tracking parameters removed. | Built HTML. |
+
+Phases 2–4 (H2–H6, M1, M3–M5, M8, M9) wait for the facts and copy listed in the roadmap.
 
 ---
 

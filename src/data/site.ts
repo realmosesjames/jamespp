@@ -16,7 +16,7 @@ export const site = {
   email: 'Jamesmosesofficial@gmail.com',
   timezone: 'Africa/Lagos',
   timezoneLabel: 'Global/Lagos GMT+1',
-  availability: 'Hire me (Available October 2026)',
+  availability: 'Hire me (Available January 2027)',
   hiddenTabTitle: '👋 Pls Hire James Now!',
   partner: {
     label: 'Partner - Herox Studio™',
@@ -56,7 +56,7 @@ export const menuLinks = [
 ];
 
 export const socials = [
-  { label: 'Instagram', href: 'https://www.instagram.com/og_mosesjames?igsh=bmNheXBtcTByazU2&utm_source=qr' },
+  { label: 'Instagram', href: 'https://www.instagram.com/og_mosesjames' },
   { label: 'Twitter / X', href: 'https://x.com/realmosesjames' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/realmosesjames/' },
 ];
