@@ -5,6 +5,8 @@ import type { Work } from '@utils/works';
 import { serviceSlug } from '@utils/works';
 
 interface Props {
+  /** Load the cover eagerly with high priority (first card above the fold). */
+  eager?: boolean;
   work: Work;
   variant?: 'feature' | 'compact';
   sizes?: string;
@@ -14,14 +16,14 @@ interface Props {
   tags?: string[];
   class?: string;
 }
-const { work, variant = 'feature', sizes = '(max-width: 809px) 100vw, 50vw', heading: H = 'h3', tags, class: cls } = Astro.props;
+const { work, variant = 'feature', sizes = '(max-width: 809px) 100vw, 50vw', heading: H = 'h3', tags, eager = false, class: cls } = Astro.props;
 const d = work.data;
 const cover = variant === 'feature' ? (d.homeCover ?? d.cover) : d.cover;
 ---
 <a class:list={['card', variant, cls]} href={`/works/${work.id}`} data-cursor="explore" data-reveal
    data-services={d.services.map(serviceSlug).join(' ')}>
   <div class="frame">
-    <Media kind={cover.kind} src={cover.src} alt={d.heroAlt ?? `${d.title} project cover`} sizes={sizes} />
+    <Media kind={cover.kind} src={cover.src} alt={d.heroAlt ?? `${d.title} project cover`} sizes={sizes} eager={eager} />
   </div>
   {variant === 'feature' ? (
     <div class="info">

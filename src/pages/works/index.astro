@@ -45,7 +45,7 @@ const itemList = {
       ))}
     </nav>
     <div class="grid" data-works-grid data-aliases={JSON.stringify(SERVICE_ALIASES)}>
-      {works.map((w) => <ProjectCard work={w} variant="compact" heading="h2" />)}
+      {works.map((w, i) => <ProjectCard work={w} variant="compact" heading="h2" eager={i === 0} />)}
     </div>
     <p class="empty muted" data-empty hidden>No projects in this category yet.</p>
   </section>
