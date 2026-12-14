@@ -1,0 +1,40 @@
+---
+/**
+ * A titled content block on the case-study "Approach" grid: rule across, title in column 1, content from
+ * column 5 (tablet 4, mobile full width). Used by the service and journal templates so new pages share
+ * the existing layout, type and spacing.
+ */
+import Rule from './ui/Rule.astro';
+import SectionHeading from './ui/SectionHeading.astro';
+interface Props { title: string; id?: string; class?: string }
+const { title, id, class: cls } = Astro.props;
+---
+<section class:list={['content-section', cls]} id={id}>
+  <div class="grid">
+    <Rule class="cs-rule" />
+    <SectionHeading class="cs-title">{title}</SectionHeading>
+    <div class="cs-body"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .content-section { padding: 0 var(--inset); }
+  .grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px; padding: 100px 0 40px; }
+  .grid :global(.cs-rule) { grid-column: 1 / -1; }
+  .grid :global(.cs-title) {
+    grid-column: 1 / 5; justify-self: start; font-size: 32px; line-height: 32px; font-weight: 500;
+    letter-spacing: normal; text-transform: none;
+  }
+  .cs-body { grid-column: 5 / -1; padding-right: 50px; display: flex; flex-direction: column; gap: 20px; }
+  @media (max-width: 1199.98px) {
+    .grid { padding: 60px 0 30px; }
+    .grid :global(.cs-title) { grid-column: 1 / 4; }
+    .cs-body { grid-column: 4 / -1; padding-right: 0; }
+  }
+  @media (max-width: 809.98px) {
+    .content-section { padding: 20px var(--inset) 12px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px 0; }
+    .grid :global(.cs-title) { grid-column: 1 / -1; }
+    .cs-body { grid-column: 1 / -1; padding-top: 5px; }
+  }
+</style>

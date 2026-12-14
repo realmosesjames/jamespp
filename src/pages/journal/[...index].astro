@@ -1,0 +1,58 @@
+---
+/**
+ * /journal: the article list. Built only when at least one article is published (or drafts exist on a
+ * preview), so an empty index page is never published.
+ */
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import { getBuiltPosts, getPublishedPosts, isDraftPost, type Post } from '@utils/journal';
+import { pageMeta } from '@data/seo';
+import { ids, canonicalUrl } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const posts = await getBuiltPosts();
+  return posts.length ? [{ params: { index: undefined }, props: { posts } }] : [];
+}
+const { posts } = Astro.props as { posts: Post[] };
+const published = await getPublishedPosts();
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const blog = {
+  '@type': 'Blog',
+  '@id': `${canonicalUrl('/journal')}#blog`,
+  name: pageMeta.journal.title,
+  url: canonicalUrl('/journal'),
+  author: { '@id': ids.person },
+  blogPost: published.map((p) => ({ '@id': ids.article(p.id) })),
+};
+---
+<Base seo={{
+  ...pageMeta.journal,
+  noindex: published.length === 0,
+  pageType: 'CollectionPage',
+  mainEntity: `${canonicalUrl('/journal')}#blog`,
+  breadcrumbs: [{ name: 'Journal', path: '/journal' }],
+  schema: [blog],
+}}>
+  <section class="journal">
+    <PageTitle data-appear>Journal</PageTitle>
+    <ol class="list">
+      {posts.map((p) => (
+        <li>
+          <a href={`/journal/${p.id}`} class="item">
+            <h2 class="body-lg title">{p.data.title}{isDraftPost(p) && ' (draft)'}</h2>
+            <p class="muted">{p.data.description}</p>
+            <p class="muted"><time datetime={p.data.pubDate.toISOString()}>{fmt(p.data.pubDate)}</time></p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+<style>
+  .journal { display: flex; flex-direction: column; gap: 48px; padding: 220px var(--gutter) 40px; }
+  .list { display: flex; flex-direction: column; }
+  .item { display: flex; flex-direction: column; gap: 8px; padding: 24px 0; border-top: 1px solid var(--color-line-strong); }
+  .title { color: var(--color-white); }
+  .item:hover .title { color: var(--color-muted); }
+  @media (max-width: 809.98px) { .journal { padding-top: 140px; } }
+</style>

@@ -2,20 +2,40 @@
 import Base from '@layouts/Base.astro';
 import ProjectCard from '@components/ProjectCard.astro';
 import { getWorks, SERVICE_FILTERS, SERVICE_ALIASES } from '@utils/works';
-import { site } from '@data/site';
+import { pageMeta } from '@data/seo';
+import { canonicalUrl, ids } from '@utils/seo';
+import worksOg from '@assets/images/og/works-share.jpg';
 
 const works = await getWorks();
-const jsonLd = [{
-  '@type': 'CollectionPage',
-  name: 'Selected Works',
-  url: `${site.url}/works`,
-  mainEntity: {
-    '@type': 'ItemList',
-    itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/works/${w.id}`, name: w.data.title })),
-  },
-}];
+const industries = [...new Set(works.map((w) => w.data.industry))];
+const years = works.map((w) => w.data.year);
+const listIndustries = (xs: string[]) => {
+  const top = xs.slice(0, 4).map((x) => (/[A-Z]{2}/.test(x) ? x : x.toLowerCase()));
+  return `${top.join(', ')} and other`;
+};
+const description = pageMeta.works.description
+  .replace('{industries}', listIndustries(industries))
+  .replace('{years}', `${Math.min(...years)}–${Math.max(...years)}`);
+const itemList = {
+  '@type': 'ItemList',
+  '@id': `${canonicalUrl('/works')}#list`,
+  numberOfItems: works.length,
+  itemListElement: works.map((w, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'CreativeWork', '@id': ids.work(w.id), name: w.data.title, url: canonicalUrl(`/works/${w.id}`) },
+  })),
+};
 ---
-<Base title={`Works - ${site.titleSuffix}`} jsonLd={jsonLd}>
+<Base seo={{
+  title: pageMeta.works.title,
+  description,
+  image: worksOg,
+  pageType: 'CollectionPage',
+  mainEntity: `${canonicalUrl('/works')}#list`,
+  about: ids.person,
+  breadcrumbs: [{ name: 'Works', path: '/works' }],
+  schema: [itemList],
+}}>
   <section class="works">
     <h1 class="page-title" data-appear>Selected Works</h1>
     <nav class="filters" aria-label="Filter projects by service" data-appear style="--delay:.1s">

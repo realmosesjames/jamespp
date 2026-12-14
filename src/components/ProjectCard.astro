@@ -21,7 +21,7 @@ const cover = variant === 'feature' ? (d.homeCover ?? d.cover) : d.cover;
 <a class:list={['card', variant, cls]} href={`/works/${work.id}`} data-cursor="explore" data-reveal
    data-services={d.services.map(serviceSlug).join(' ')}>
   <div class="frame">
-    <Media kind={cover.kind} src={cover.src} alt={`${d.title} project cover`} sizes={sizes} />
+    <Media kind={cover.kind} src={cover.src} alt={d.heroAlt ?? `${d.title} project cover`} sizes={sizes} />
   </div>
   {variant === 'feature' ? (
     <div class="info">

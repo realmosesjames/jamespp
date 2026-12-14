@@ -6,7 +6,6 @@
 import { getImage } from 'astro:assets';
 import Base from '@layouts/Base.astro';
 import assets from '@data/assets.json';
-import { site } from '@data/site';
 import { image } from '@utils/media';
 
 type Asset = {
@@ -35,7 +34,7 @@ for (const a of all) {
   }
 }
 ---
-<Base title={`Assets - ${site.titleSuffix}`} description="Every image, video, font and icon used on the site." noindex>
+<Base seo={{ title: 'Assets (dev only)', description: 'Every image, video, font and icon used on the site.', noindex: true }}>
   <section class="resources">
     <h1 class="page-title">Assets</h1>
     <p class="lead">

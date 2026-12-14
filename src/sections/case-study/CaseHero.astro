@@ -8,7 +8,7 @@ const d = Astro.props.work.data;
 ---
 <section class="hero">
   <div class="hero-frame" data-hero-shift>
-    <Media kind={d.hero.kind} src={d.hero.src} alt={`${d.title} hero`} sizes="100vw" eager />
+    <Media kind={d.hero.kind} src={d.hero.src} alt={d.heroAlt ?? `${d.title} website, hero image`} sizes="100vw" eager />
   </div>
 </section>
 

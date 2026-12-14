@@ -1,0 +1,175 @@
+---
+/**
+ * Service landing page template, fed by src/content/services/<slug>.md.
+ * Production builds only published entries (status: published, validated in content.config.ts);
+ * previews also build drafts, marked noindex with a draft banner. Sections render only when they have content.
+ */
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import TagList from '@components/ui/TagList.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import ContentSection from '@components/ContentSection.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import DraftBanner from '@components/DraftBanner.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import TestimonialCard from '@components/TestimonialCard.astro';
+import { render } from 'astro:content';
+import { getBuiltServices, type ServicePage } from '@utils/services';
+import { getWorks, type Work } from '@utils/works';
+import { site, testimonials } from '@data/site';
+import { ids, canonicalUrl, type JsonLdNode } from '@utils/seo';
+
+export async function getStaticPaths() {
+  const all = await getBuiltServices();
+  const works = await getWorks();
+  return all.map((service) => ({ params: { slug: service.id }, props: { service, all, works } }));
+}
+const { service, all, works } = Astro.props as { service: ServicePage; all: ServicePage[]; works: Work[] };
+const d = service.data;
+const isDraft = d.status !== 'published';
+const { Content } = await render(service);
+const path = `/services/${service.id}`;
+
+const cases = d.caseStudies.map((id) => works.find((w) => w.id === id)).filter((w): w is Work => !!w);
+const quotes = d.testimonials.map((n) => testimonials.find((t) => t.name === n)).filter((t) => !!t);
+const related = d.related.map((id) => all.find((s) => s.id === id)).filter((s): s is ServicePage => !!s);
+
+const schema: JsonLdNode[] = [
+  {
+    '@type': 'Service',
+    '@id': ids.servicePage(service.id),
+    name: d.title,
+    description: d.seoDescription,
+    serviceType: d.keywords.primary,
+    url: canonicalUrl(path),
+    provider: { '@id': ids.person },
+    ...(d.audience.length ? { audience: { '@type': 'BusinessAudience', audienceType: d.audience.join('; ') } } : {}),
+    ...(d.deliverables.length ? {
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog', name: `${d.title}: deliverables`,
+        itemListElement: d.deliverables.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })),
+      },
+    } : {}),
+    ...(cases.length ? { subjectOf: cases.map((w) => ({ '@id': ids.work(w.id) })) } : {}),
+    ...(related.length ? { isRelatedTo: related.map((s) => ({ '@id': ids.servicePage(s.id) })) } : {}),
+  },
+  ...(d.faqs.length ? [{
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl(path)}#faq`,
+    mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  }] : []),
+];
+---
+<Base seo={{
+  title: d.seoTitle,
+  description: d.seoDescription,
+  noindex: isDraft,
+  pageType: 'WebPage',
+  mainEntity: ids.servicePage(service.id),
+  breadcrumbs: [{ name: d.title, path }],
+  schema,
+  relatedLinks: [...cases.map((w) => canonicalUrl(`/works/${w.id}`)), ...related.map((s) => canonicalUrl(`/services/${s.id}`))],
+}}>
+  {isDraft && <DraftBanner todo={d.todo} />}
+  <section class="svc-hero">
+    <PageTitle data-appear>{d.title}</PageTitle>
+    <div class="svc-intro body-lg balance" data-appear style="--delay:.1s">
+      <p>{d.intro}</p>
+      <Content />
+    </div>
+  </section>
+
+  {d.audience.length > 0 && (
+    <ContentSection title="Who it’s for">
+      <ul class="plain body-lg">{d.audience.map((a) => <li>{a}</li>)}</ul>
+    </ContentSection>
+  )}
+
+  {d.problems.length > 0 && (
+    <ContentSection title="Problems solved">
+      <ol class="steps">
+        {d.problems.map((p, i) => (
+          <li><h3 class="step-title"><span class="num">(→ {String(i + 1).padStart(2, '0')})</span> {p.title}</h3><p class="balance">{p.body}</p></li>
+        ))}
+      </ol>
+    </ContentSection>
+  )}
+
+  {d.deliverables.length > 0 && (
+    <ContentSection title="Deliverables">
+      <TagList tags={d.deliverables} label="Deliverables" />
+    </ContentSection>
+  )}
+
+  {d.process.length > 0 && (
+    <ContentSection title="Process">
+      <ol class="steps">
+        {d.process.map((p, i) => (
+          <li><h3 class="step-title"><span class="num">(→ {String(i + 1).padStart(2, '0')})</span> {p.title}</h3><p class="balance">{p.body}</p></li>
+        ))}
+      </ol>
+    </ContentSection>
+  )}
+
+  {cases.length > 0 && (
+    <section class="svc-cases">
+      <SectionHeading>Relevant case studies</SectionHeading>
+      <div class="grid">{cases.map((w) => <ProjectCard work={w} variant="compact" heading="h3" />)}</div>
+    </section>
+  )}
+
+  {quotes.length > 0 && (
+    <ContentSection title="What clients say">
+      <div class="quotes">{quotes.map((t) => <TestimonialCard {...t} />)}</div>
+      <p class="muted">Reviews are verifiable on <a class="u" href={site.contraUrl}>Contra</a>.</p>
+    </ContentSection>
+  )}
+
+  {d.faqs.length > 0 && (
+    <ContentSection title="Questions">
+      <div class="faqs">
+        {d.faqs.map((f) => (
+          <details><summary class="body-lg">{f.question}</summary><p class="balance">{f.answer}</p></details>
+        ))}
+      </div>
+    </ContentSection>
+  )}
+
+  {related.length > 0 && (
+    <ContentSection title="Related services">
+      <ul class="related">{related.map((s) => <li><ArrowLink href={`/services/${s.id}`} label={s.data.title} /></li>)}</ul>
+    </ContentSection>
+  )}
+
+  <ContentSection title="Start a project">
+    <p class="body-lg balance white">Tell me about your project. The discovery-call link is just below.</p>
+    <ArrowLink href="/contact" label="Send a project brief" />
+  </ContentSection>
+</Base>
+
+<style>
+  .svc-hero { display: flex; flex-direction: column; gap: 48px; padding: 220px var(--gutter) 40px; }
+  .svc-intro { max-width: 900px; color: var(--color-white); display: flex; flex-direction: column; gap: 20px; }
+  .plain { display: flex; flex-direction: column; gap: 10px; color: var(--color-white); }
+  .steps { display: flex; flex-direction: column; gap: 32px; }
+  .steps li { display: flex; flex-direction: column; gap: 12px; }
+  .step-title { color: var(--color-white); font-weight: 500; }
+  .num { margin-right: 8px; }
+  .svc-cases { padding: 100px var(--gutter) 40px; display: flex; flex-direction: column; gap: 32px; }
+  .svc-cases .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; row-gap: 50px; }
+  .quotes { display: flex; flex-direction: column; gap: 60px; }
+  .faqs { display: flex; flex-direction: column; }
+  details { border-top: 1px solid var(--color-line); padding: 16px 0; }
+  summary { cursor: pointer; color: var(--color-white); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: '(+) '; color: var(--color-muted); }
+  details[open] summary::before { content: '(−) '; }
+  details p { margin-top: 12px; }
+  .related { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .u { text-decoration: underline; text-underline-offset: 4px; }
+  .white { color: var(--color-white); }
+  @media (max-width: 809.98px) {
+    .svc-hero { padding-top: 140px; }
+    .svc-cases .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

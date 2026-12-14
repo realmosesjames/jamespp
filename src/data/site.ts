@@ -86,26 +86,36 @@ export const hero = {
 
 export const services = [
   {
+    /** Stable key for the JSON-LD @id (#service-<id>); not shown. */
+    id: 'web-design-framer-build',
     title: 'High-converting Web Design & Framer Build',
     body: 'I design and build Framer sites that feel like they belong to a Series B company—even if you’re just getting started. Clean layout, clear messaging, and smart structure—so people understand what you do fast and actually take action.',
     tags: ['Landing pages', 'Full scope website', 'Marketing pages'],
   },
   {
+    /** Stable key for the JSON-LD @id (#service-<id>); not shown. */
+    id: 'brand-design-motion',
     title: 'Brand Design & Interactive Motion',
     body: 'Have a brand idea? I help you level up how your brand shows up—so it feels polished, credible, and ready to scale. Not just visuals—this is about positioning, clarity, and making sure everything feels intentional and investor-ready.',
     tags: ['Brand Guide', 'Design System', 'Visual consistency'],
   },
   {
+    /** Stable key for the JSON-LD @id (#service-<id>); not shown. */
+    id: 'maintenance-support',
     title: 'Custom Maintenance & Product Support',
     body: 'Your site shouldn’t break every time you want to update it. I set up clean, scalable CMS structures in Framer and optimise your layout so your marketing team can easily edit, publish, and move fast—no dev needed.',
     tags: ['CMS setup', 'Page structure', 'SEO + performance'],
   },
   {
+    /** Stable key for the JSON-LD @id (#service-<id>); not shown. */
+    id: 'revamp-migration',
     title: 'Template Revamp & Migration (Done Right)',
     body: 'Already have a template or existing site? I’ll turn it into something that actually feels like your brand. From WordPress, HTML, PDFs, or Framer templates—I handle the full revamp so you can launch faster without the mess.',
     tags: ['Migration', 'Framer builds', 'Figma', 'Customisation'],
   },
   {
+    /** Stable key for the JSON-LD @id (#service-<id>); not shown. */
+    id: 'support-retainers',
     title: 'Ongoing support & retainers',
     body: 'Need updates, tweaks, or improvements as you grow? I’ve got you.\nFast, reliable support so your site keeps up with your product and marketing.',
     tags: ['Updates', 'Improvements', 'Campaign support', 'Performance'],
@@ -126,11 +136,11 @@ export const about = {
     { value: '98%', label: 'conversion after UX audit & optimization.' },
   ],
   logos: [
-    { src: '/assets/logos/client-reshape-clinic.svg', w: 117, h: 42 },
-    { src: '/assets/logos/client-superphonic.svg', w: 176, h: 37 },
-    { src: '/assets/logos/client-thousand-faces.svg', w: 204, h: 24 },
-    { src: '/assets/logos/client-framer.svg', w: 112, h: 38 },
-    { src: '/assets/logos/client-contra.svg', w: 158, h: 30 },
+    { name: 'Reshape Clinic', src: '/assets/logos/client-reshape-clinic.svg', w: 117, h: 42 },
+    { name: 'Superphonic', src: '/assets/logos/client-superphonic.svg', w: 176, h: 37 },
+    { name: 'Thousand Faces', src: '/assets/logos/client-thousand-faces.svg', w: 204, h: 24 },
+    { name: 'Framer', src: '/assets/logos/client-framer.svg', w: 112, h: 38 },
+    { name: 'Contra', src: '/assets/logos/client-contra.svg', w: 158, h: 30 },
   ],
 };
 

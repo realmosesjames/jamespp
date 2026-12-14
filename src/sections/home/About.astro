@@ -28,7 +28,7 @@ import { about } from '@data/site';
       <div class="logos" role="group" aria-label="Clients and partners">
         <ul class="logos-track">
           {[0, 1].map((dup) => about.logos.map((l) => (
-            <li aria-hidden={dup ? 'true' : undefined}><img src={l.src} width={l.w} height={l.h} alt="" loading="lazy" /></li>
+            <li aria-hidden={dup ? 'true' : undefined}><img src={l.src} width={l.w} height={l.h} alt={dup ? '' : l.name} loading="lazy" /></li>
           )))}
         </ul>
       </div>

@@ -1,0 +1,111 @@
+---
+/**
+ * Journal article template, fed by src/content/journal/<slug>.md. Production builds only published,
+ * non-thin articles (src/utils/journal.ts); previews also build drafts, marked noindex with a banner.
+ */
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import TagList from '@components/ui/TagList.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import Media from '@components/Media.astro';
+import ContentSection from '@components/ContentSection.astro';
+import DraftBanner from '@components/DraftBanner.astro';
+import { render, getCollection } from 'astro:content';
+import { getBuiltPosts, isDraftPost, type Post } from '@utils/journal';
+import { site } from '@data/site';
+import { SITE_ORIGIN } from '@data/seo';
+import { image } from '@utils/media';
+import { ids, canonicalUrl, wordCount, type JsonLdNode } from '@utils/seo';
+import { getImage } from 'astro:assets';
+
+export async function getStaticPaths() {
+  const posts = await getBuiltPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const d = post.data;
+const draft = isDraftPost(post);
+const { Content } = await render(post);
+const path = `/journal/${post.id}`;
+const services = (await getCollection('services')).filter((s) => d.services.includes(s.id) && s.data.status === 'published');
+const related = d.related.map((id) => posts.find((p) => p.id === id)).filter((p): p is Post => !!p && !isDraftPost(p));
+const cover = d.cover?.kind === 'image' ? image(d.cover.src) : undefined;
+const coverUrl = cover ? new URL((await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src, SITE_ORIGIN).href : undefined;
+const isJames = d.author === site.name;
+const fmt = (x: Date) => x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const article: JsonLdNode = {
+  '@type': 'BlogPosting',
+  '@id': ids.article(post.id),
+  headline: d.title,
+  description: d.description,
+  url: canonicalUrl(path),
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  author: isJames ? { '@id': ids.person } : { '@type': 'Person', name: d.author },
+  publisher: { '@id': ids.person },
+  ...(coverUrl ? { image: coverUrl } : {}),
+  ...(d.categories.length ? { articleSection: d.categories, keywords: d.categories } : {}),
+  ...(services.length ? { about: services.map((s) => ({ '@id': ids.servicePage(s.id) })) } : {}),
+  wordCount: wordCount(post.body ?? ''),
+  inLanguage: 'en',
+  isPartOf: { '@id': ids.webpage('/journal') },
+  mainEntityOfPage: { '@id': ids.webpage(path) },
+};
+---
+<Base seo={{
+  title: `${d.title} — James Moses`.length <= 60 ? `${d.title} — James Moses` : d.title,
+  description: d.description,
+  image: cover,
+  imageAlt: d.cover?.alt,
+  type: 'article',
+  noindex: draft,
+  canonical: d.canonical,
+  pageType: 'WebPage',
+  mainEntity: ids.article(post.id),
+  breadcrumbs: [{ name: 'Journal', path: '/journal' }, { name: d.title, path }],
+  schema: [article],
+  published: d.pubDate,
+  modified: d.updatedDate,
+  relatedLinks: [...related.map((p) => canonicalUrl(`/journal/${p.id}`)), ...services.map((s) => canonicalUrl(`/services/${s.id}`))],
+}}>
+  {draft && <DraftBanner todo={d.draft ? ['Set draft: false when the article is approved.'] : ['Under 300 words: too thin to publish.']} />}
+  <article>
+    <header class="post-head">
+      <PageTitle data-appear>{d.title}</PageTitle>
+      <p class="meta muted" data-appear style="--delay:.1s">
+        By {d.author} · <time datetime={d.pubDate.toISOString()}>{fmt(d.pubDate)}</time>
+        {d.updatedDate && <> · Updated <time datetime={d.updatedDate.toISOString()}>{fmt(d.updatedDate)}</time></>}
+      </p>
+      {d.categories.length > 0 && <TagList tags={d.categories} label="Categories" />}
+    </header>
+    {d.cover && <div class="cover"><Media kind={d.cover.kind} src={d.cover.src} alt={d.cover.alt} sizes="100vw" eager /></div>}
+    <div class="prose body-lg"><Content /></div>
+  </article>
+
+  {services.length > 0 && (
+    <ContentSection title="Related services">
+      <ul class="links">{services.map((s) => <li><ArrowLink href={`/services/${s.id}`} label={s.data.title} /></li>)}</ul>
+    </ContentSection>
+  )}
+  {related.length > 0 && (
+    <ContentSection title="Related articles">
+      <ul class="links">{related.map((p) => <li><ArrowLink href={`/journal/${p.id}`} label={p.data.title} /></li>)}</ul>
+    </ContentSection>
+  )}
+</Base>
+
+<style>
+  .post-head { display: flex; flex-direction: column; gap: 24px; padding: 220px var(--gutter) 40px; }
+  .cover { padding: 0 var(--inset); }
+  .prose { max-width: 760px; margin: 0 auto; padding: 60px var(--gutter) 40px; color: var(--color-white); display: flex; flex-direction: column; gap: 20px; }
+  .prose :global(h2) { font: var(--weight-medium) 32px / 1.1 var(--font-body); margin-top: 24px; }
+  .prose :global(h3) { font-weight: var(--weight-medium); margin-top: 12px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+  .prose :global(ul) { list-style: disc; }
+  .prose :global(ol) { list-style: decimal; }
+  .prose :global(a) { text-decoration: underline; text-underline-offset: 4px; }
+  .prose :global(blockquote) { border-left: 1px solid var(--color-line-strong); padding-left: 20px; color: var(--color-fg); }
+  .links { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  @media (max-width: 809.98px) { .post-head { padding-top: 140px; } }
+</style>

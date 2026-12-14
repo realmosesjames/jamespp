@@ -3,10 +3,20 @@ import Base from '@layouts/Base.astro';
 import PageTitle from '@components/ui/PageTitle.astro';
 import Field from '@components/ui/Field.astro';
 import { site } from '@data/site';
+import { pageMeta } from '@data/seo';
+import { ids } from '@utils/seo';
+import contactOg from '@assets/images/og/contact-share.jpg';
+
+const availability = site.availability.replace(/^Hire me \((.*)\)$/, '$1');
 ---
-<Base title={`Contact - ${site.titleSuffix}`}
-  description="Tell James Moses about your project: Framer websites, brand identity and creative direction for B2B SaaS and venture-backed teams."
-  jsonLd={[{ '@type': 'ContactPage', name: 'Contact', url: `${site.url}/contact`, about: { '@id': `${site.url}/#person` } }]}>
+<Base seo={{
+  title: pageMeta.contact.title,
+  description: pageMeta.contact.description.replace('{availability}', availability),
+  image: contactOg,
+  pageType: 'ContactPage',
+  mainEntity: ids.person,
+  breadcrumbs: [{ name: 'Contact', path: '/contact' }],
+}}>
   <section class="contact">
     <PageTitle data-appear>Got an idea we can explore?</PageTitle>
 

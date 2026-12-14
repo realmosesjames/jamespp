@@ -1,0 +1,11 @@
+---
+/**
+ * Renders one JSON-LD graph. Nodes reference each other by @id (see `ids` in src/utils/seo.ts).
+ * `<` is escaped so content can never close the script element.
+ */
+import type { JsonLdNode } from '@utils/seo';
+interface Props { graph: JsonLdNode[] }
+const { graph } = Astro.props;
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

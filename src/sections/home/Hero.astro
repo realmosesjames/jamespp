@@ -15,9 +15,9 @@ const closing = more.at(-1);
 <section class="hero">
   <div class="top">
     <div class="photo" data-appear style="--delay:.1s">
-      <div class="flipbook" data-flipbook aria-hidden="true">
+      <div class="flipbook" data-flipbook>
         {hero.photos.map((p, i) => (
-          <Image src={image(p)} alt="" width={203} height={233} widths={[203, 406]} sizes="(max-width: 1199px) 162px, 203px"
+          <Image src={image(p)} alt={i === 0 ? 'Portrait of James Moses' : ''} width={203} height={233} widths={[203, 406]} sizes="(max-width: 1199px) 162px, 203px"
             fit="cover" class={i === 0 ? 'on' : ''} loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
         ))}
       </div>

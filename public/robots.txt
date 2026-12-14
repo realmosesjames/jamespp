@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://realmosesjames.com/sitemap-index.xml

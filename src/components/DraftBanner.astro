@@ -1,0 +1,13 @@
+---
+/** Shown at the top of draft previews only (never built in production). Lists what is still missing. */
+interface Props { todo?: string[] }
+const { todo = [] } = Astro.props;
+---
+<aside class="draft" role="note">
+  <p><strong>Draft preview, not published.</strong> This page is noindex and is not built on the production site.</p>
+  {todo.length > 0 && <ul>{todo.map((t) => <li>{t}</li>)}</ul>}
+</aside>
+<style>
+  .draft { margin: 170px var(--gutter) -120px; position: relative; z-index: 1; padding: 16px 20px; border: 1px dashed var(--color-muted); color: var(--color-fg); display: flex; flex-direction: column; gap: 8px; }
+  .draft ul { list-style: disc; padding-left: 1.2em; color: var(--color-muted); }
+</style>

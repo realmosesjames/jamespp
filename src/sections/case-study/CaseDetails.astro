@@ -1,0 +1,67 @@
+---
+/**
+ * Optional case-study sections from the content model (src/content.config.ts): summary, client, role,
+ * scope, technology, challenge, approach, outcomes, testimonial and related projects. Each renders only
+ * when its field has content, so pages without the data look exactly as before.
+ */
+import ContentSection from '@components/ContentSection.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import type { Work } from '@utils/works';
+
+interface Props { work: Work; works: Work[] }
+const { work, works } = Astro.props;
+const d = work.data;
+const related = (d.related ?? []).map((id) => works.find((w) => w.id === id)).filter((w): w is Work => !!w);
+const facts = [
+  d.client && { label: 'Client', value: d.client.name, href: d.client.url },
+  d.role && { label: 'My role', value: d.role },
+  d.scope?.length && { label: 'Scope', value: d.scope.join(', ') },
+  d.technology?.length && { label: 'Technology', value: d.technology.join(', ') },
+].filter(Boolean) as { label: string; value: string; href?: string }[];
+---
+{d.summary && (
+  <ContentSection title="Summary"><p class="body-lg balance white">{d.summary}</p></ContentSection>
+)}
+{facts.length > 0 && (
+  <ContentSection title="Project">
+    <dl class="facts">
+      {facts.map((f) => (
+        <div><dt class="muted">{f.label}</dt><dd>{f.href ? <a class="u" href={f.href}>{f.value}</a> : f.value}</dd></div>
+      ))}
+    </dl>
+  </ContentSection>
+)}
+{d.challenge && <ContentSection title="Challenge"><p class="body-lg balance white">{d.challenge}</p></ContentSection>}
+{d.approach && <ContentSection title="Design approach"><p class="body-lg balance white">{d.approach}</p></ContentSection>}
+{d.outcomes?.length && (
+  <ContentSection title="Outcomes">
+    <ul class="outcomes">{d.outcomes.map((o) => <li><span class="white">{o.text}</span> <span class="muted">({o.source})</span></li>)}</ul>
+  </ContentSection>
+)}
+{d.testimonial && (
+  <ContentSection title="Client feedback">
+    <figure>
+      <blockquote class="body-lg balance white">“{d.testimonial.quote}”</blockquote>
+      <figcaption class="muted">
+        {d.testimonial.name}{d.testimonial.role && `, ${d.testimonial.role}`}
+        {d.testimonial.source && <> · <a class="u" href={d.testimonial.source}>Verify</a></>}
+      </figcaption>
+    </figure>
+  </ContentSection>
+)}
+{related.length > 0 && (
+  <ContentSection title="Related projects">
+    <ul class="related">{related.map((w) => <li><ArrowLink href={`/works/${w.id}`} label={`${w.data.title}: ${w.data.tagline}`} /></li>)}</ul>
+  </ContentSection>
+)}
+
+<style>
+  .white { color: var(--color-white); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .facts div { display: flex; flex-direction: column; gap: 4px; }
+  .outcomes { display: flex; flex-direction: column; gap: 12px; list-style: disc; padding-left: 1.2em; }
+  figure { display: flex; flex-direction: column; gap: 16px; }
+  .related { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .u { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 809.98px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+</style>

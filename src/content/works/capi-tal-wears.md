@@ -13,5 +13,6 @@ cover: {"kind": "image", "src": "works/capi-tal-wears/cover.png"}
 hero: {"kind": "image", "src": "works/capi-tal-wears/cover.png"}
 gallery: []
 next: "claio.ai"
+heroAlt: "Capi-tal Wears store homepage: two models in caps under the headline “Crafting a future for luxury headwear with beauty at its core”"
 ---
 Framer e-commerce store.

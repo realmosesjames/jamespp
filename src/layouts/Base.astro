@@ -4,91 +4,91 @@ import 'lenis/dist/lenis.css';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import Navbar from '@components/Navbar.astro';
 import Footer from '@components/Footer.astro';
 import StatusBar from '@components/StatusBar.astro';
 import Cursor from '@components/Cursor.astro';
-import { site } from '@data/site';
+import SEO from '@components/seo/SEO.astro';
+import JsonLd from '@components/seo/JsonLd.astro';
+import { site, about } from '@data/site';
+import { seoDefaults, SITE_ORIGIN } from '@data/seo';
 import { image } from '@utils/media';
-import defaultOg from '@assets/images/og/default-share.jpg';
+import {
+  personNode, affiliationNode, websiteNode, webPageNode, breadcrumbNode,
+  type Crumb, type JsonLdNode, type WebPageType,
+} from '@utils/seo';
+import { hasPublishedPosts } from '@utils/journal';
 
-interface Props {
-  title?: string;
-  description?: string;
-  /** Image used for og:image / twitter:image (cropped to 1200×630). */
-  ogImage?: ImageMetadata;
-  ogAlt?: string;
-  /** og:type; case studies use "article". */
-  ogType?: 'website' | 'article';
-  jsonLd?: Record<string, unknown>[];
+/** Everything a page tells search engines about itself. See SEO-IMPLEMENTATION.md. */
+export interface PageSeo {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** og:type. Case studies and articles use "article". */
+  type?: 'website' | 'article';
   noindex?: boolean;
+  /** Schema.org type of this page's WebPage node. Omit to leave the node out (404). */
+  pageType?: WebPageType;
+  /** @id of the page's main entity (Person, CreativeWork, Service, BlogPosting). */
+  mainEntity?: string;
+  about?: string;
+  /** Breadcrumb trail after Home, e.g. [{ name: 'Works', path: '/works' }]. Builds a BreadcrumbList. */
+  breadcrumbs?: Crumb[];
+  /** Extra JSON-LD nodes for this page. */
+  schema?: JsonLdNode[];
+  published?: Date;
+  modified?: Date;
+  relatedLinks?: string[];
+  /** Canonical URL override (journal articles first published elsewhere). */
+  canonical?: string;
 }
-const {
-  title = site.title,
-  description = site.description,
-  ogImage,
-  ogAlt = 'James Moses, independent digital designer',
-  ogType = 'website',
-  jsonLd = [],
-  noindex = false,
-} = Astro.props;
+interface Props { seo: PageSeo }
+const { seo } = Astro.props;
+const path = Astro.url.pathname;
 
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
-const og = ogImage
-  ? await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })
-  : { src: defaultOg.src };
-const ogUrl = new URL(og.src, site.url).href;
 const favicon = await getImage({ src: image(site.favicon), width: 64, height: 64, format: 'png' });
 const touchIcon = await getImage({ src: image(site.favicon), width: 180, height: 180, format: 'png' });
+const portrait = await getImage({ src: image(about.photo), width: 600, format: 'jpg', quality: 80 });
+const personImage = new URL(portrait.src, SITE_ORIGIN).href;
+const pageImage = seo.image
+  ? new URL((await getImage({ src: seo.image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src, SITE_ORIGIN).href
+  : undefined;
 
-const person = {
-  '@type': 'Person',
-  '@id': `${site.url}/#person`,
-  name: site.name,
-  url: site.url,
-  jobTitle: 'Independent Digital Designer',
-  email: `mailto:${site.email}`,
-  sameAs: site.sameAs,
-};
-// X/Twitter handle, taken from the profile URL in site.sameAs.
-const xHandle = site.sameAs.map((u) => u.match(/^https:\/\/(?:x|twitter)\.com\/([^/?#]+)/)?.[1]).find(Boolean);
-const graph = { '@context': 'https://schema.org', '@graph': [person, ...jsonLd] };
+const crumbs: Crumb[] | undefined = seo.breadcrumbs?.length ? [{ name: 'Home', path: '/' }, ...seo.breadcrumbs] : undefined;
+const graph: JsonLdNode[] = [
+  personNode(personImage),
+  affiliationNode(),
+  websiteNode(),
+  ...(seo.pageType
+    ? [webPageNode({
+        path, type: seo.pageType, title: seo.title, description: seo.description, imageUrl: pageImage,
+        mainEntity: seo.mainEntity, about: seo.about, hasBreadcrumb: !!crumbs,
+        dateModified: seo.modified?.toISOString(), relatedLinks: seo.relatedLinks,
+      })]
+    : []),
+  ...(crumbs ? [breadcrumbNode(path, crumbs)] : []),
+  ...(seo.schema ?? []),
+];
+const rss = await hasPublishedPosts();
 ---
 <!doctype html>
-<html lang="en" data-hidden-title={site.hiddenTabTitle}>
+<html lang={seoDefaults.lang} data-hidden-title={site.hiddenTabTitle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    <SEO title={seo.title} description={seo.description} image={seo.image} imageAlt={seo.imageAlt}
+      type={seo.type} noindex={seo.noindex} published={seo.published} modified={seo.modified} rss={rss}
+      canonical={seo.canonical} />
     <link rel="icon" type="image/png" href={favicon.src} />
     <link rel="apple-touch-icon" href={touchIcon.src} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0a0a0a" />
-
-    <meta property="og:type" content={ogType} />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogAlt} />
-    <meta name="twitter:card" content="summary_large_image" />
-    {xHandle && <meta name="twitter:site" content={`@${xHandle}`} />}
-    {xHandle && <meta name="twitter:creator" content={`@${xHandle}`} />}
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogUrl} />
 
     <link rel="preload" href="/assets/fonts/alumni-sans/alumni-sans-500-full.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/cabinet-grotesk/cabinet-grotesk-500-full.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    <JsonLd graph={graph} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -100,6 +100,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [person, ...jsonLd] 
     <StatusBar />
     <Cursor />
     <Analytics />
+    <SpeedInsights />
 
     <script>
       import { initSmoothScroll } from '@scripts/smooth-scroll';

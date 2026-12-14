@@ -10,7 +10,7 @@ const d = Astro.props.work.data;
   <section class="gallery" aria-label={`${d.title} visuals`}>
     {d.gallery.map((g, i) => (
       <div class:list={['frame', g.span]} style={`aspect-ratio:${g.ratio}`} data-reveal>
-        <Media kind={g.kind} src={g.src} alt={`${d.title} visual ${i + 1}`}
+        <Media kind={g.kind} src={g.src} alt={g.alt ?? `${d.title} project image ${i + 1}`}
           sizes={g.span === 'full' ? '(max-width: 1440px) 100vw, 1400px' : '(max-width: 1440px) 50vw, 690px'} />
       </div>
     ))}

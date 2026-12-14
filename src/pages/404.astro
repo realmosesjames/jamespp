@@ -2,9 +2,9 @@
 import Base from '@layouts/Base.astro';
 import PageTitle from '@components/ui/PageTitle.astro';
 import ArrowLink from '@components/ui/ArrowLink.astro';
-import { site } from '@data/site';
+import { pageMeta } from '@data/seo';
 ---
-<Base title={`Page not found - ${site.titleSuffix}`} description="This page does not exist." noindex>
+<Base seo={{ ...pageMeta.notFound, noindex: true }}>
   <section class="not-found">
     <!-- The live site renders this heading in an invisible colour; here it is visible (documented deviation, MIGRATION.md §16). -->
     <PageTitle class="nf-title">Page not found</PageTitle>
