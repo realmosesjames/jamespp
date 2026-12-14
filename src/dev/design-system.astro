@@ -1,0 +1,199 @@
+---
+/**
+ * Design-system preview. DEVELOPMENT ONLY: astro.config.mjs injects this route (/design-system) when
+ * running `astro dev` and never in a build, so it can't ship. It lives outside src/pages for that reason.
+ */
+import Base from '@layouts/Base.astro';
+import Chip from '@components/ui/Chip.astro';
+import Tag from '@components/ui/Tag.astro';
+import TagList from '@components/ui/TagList.astro';
+import Button from '@components/ui/Button.astro';
+import CtaLink from '@components/ui/CtaLink.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import Rule from '@components/ui/Rule.astro';
+import Field from '@components/ui/Field.astro';
+import StatusDot from '@components/ui/StatusDot.astro';
+import Availability from '@components/ui/Availability.astro';
+import LinkList from '@components/ui/LinkList.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import ServiceItem from '@components/ServiceItem.astro';
+import Stat from '@components/Stat.astro';
+import TestimonialCard from '@components/TestimonialCard.astro';
+import { getWorks } from '@utils/works';
+import { navigation, services, testimonials, about } from '@data/site';
+
+const works = await getWorks();
+const featured = works.find((w) => w.data.featured) ?? works[0];
+
+const colours = [
+  ['--color-bg', 'Page background'], ['--color-surface-placeholder', 'Media placeholder'],
+  ['--color-fg', 'Body text, light button'], ['--color-white', 'Titles, emphasis'],
+  ['--color-heading', 'Display headings'], ['--color-eyebrow', 'Hero eyebrow'],
+  ['--color-muted', 'Labels'], ['--color-dim', 'Tags, scroll hint'],
+  ['--color-chip-bg', 'Chip highlight'], ['--color-chip-fg', 'Chip text'], ['--color-chip-fg-hover', 'Chip text, hover'],
+  ['--color-button-fg', 'Button text'], ['--color-rule', 'Rules'], ['--color-line', 'Subtle lines'],
+  ['--color-line-strong', 'Case-study rules'], ['--color-field-line', 'Field underline'],
+  ['--color-accent', 'Cursor'], ['--color-status', 'Availability dot'], ['--color-status-halo', 'Dot halo'],
+];
+const palette = ['ink-950', 'ink-900', 'ink-850', 'stone-600', 'stone-400', 'stone-200', 'cream-100', 'cream-200', 'cream-50', 'white', 'red-600', 'green-600'];
+const textStyles = [
+  ['page-title', 'Page title', 'Got an idea we can explore?'],
+  ['cta-title', 'CTA title', 'Ready to build'],
+  ['stat-value', 'Stat', '98%'],
+  ['section-title', 'Section title', 'What can JM/MO do for you'],
+  ['title', 'Title (24)', 'High-converting Web Design & Framer Build'],
+  ['body-lg', 'Body large (24)', 'I’m an independent brand & web platform | presence designer.'],
+  ['body', 'Body (16)', 'I design and build Framer sites that feel like they belong to a Series B company.'],
+  ['stat-label', 'Stat label (18)', 'Years of experience'],
+  ['label', 'Label', 'Time Zone'],
+  ['ui', 'UI (Inter)', 'Quick Menu'],
+];
+const spaces = [1, 2, 3, 4, 5, 6, 8, 10, 15, 30];
+const radii = [['--radius-tag', 'Tag'], ['--radius-photo', 'About photo'], ['--radius-dot', 'Status dot'], ['--radius-pill', 'Avatar'], ['--radius-round', 'Cursor']];
+const durations = ['hover', 'nudge', 'cursor', 'menu-item', 'menu', 'backdrop', 'nav', 'reveal', 'appear', 'zoom'];
+---
+<Base title="Design system (dev only)" noindex>
+  <div class="ds">
+    <header class="intro">
+      <p class="label">Development only · not built into production</p>
+      <PageTitle>Design system</PageTitle>
+      <p class="body-lg">Tokens and components recreated from the original Framer site. Everything below uses the same CSS and components as the pages.</p>
+    </header>
+
+    <section>
+      <SectionHeading>Colours</SectionHeading>
+      <h3 class="label">Semantic (use these)</h3>
+      <div class="swatches">
+        {colours.map(([v, d]) => (
+          <figure><span class="swatch" style={`background:var(${v})`}></span><figcaption><code>{v}</code><br /><span class="label">{d}</span></figcaption></figure>
+        ))}
+      </div>
+      <h3 class="label">Palette (tokens only)</h3>
+      <div class="swatches small">
+        {palette.map((p) => <figure><span class="swatch" style={`background:var(--palette-${p})`}></span><figcaption><code>{p}</code></figcaption></figure>)}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading>Typography</SectionHeading>
+      <p class="label">Alumni Sans (display) · Cabinet Grotesk (text) · Inter (UI). Weights 400 / 500 / 600.</p>
+      <dl class="type">
+        {textStyles.map(([cls, name, sample]) => (
+          <div><dt class="label"><code>.{cls}</code> {name}</dt><dd class={cls}>{sample}</dd></div>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <SectionHeading>Spacing, layout, radii, shadows</SectionHeading>
+      <div class="spaces">
+        {spaces.map((n) => <div><span class="bar" style={`width:var(--space-${n})`}></span><code>--space-{n}</code></div>)}
+      </div>
+      <ul class="facts">
+        <li><code>--gutter</code> 20px page padding · <code>--inset</code> 42px (12px on phones)</li>
+        <li>Measures: <code>--measure-intro</code> 500 · <code>--measure-copy</code> 620 · <code>--measure-about</code> 690 · <code>--measure-case</code> 940 · <code>--form-width</code> 540</li>
+        <li>Breakpoints: desktop ≥1200 · tablet 810–1199 <code>(max-width: 1199.98px)</code> · mobile ≤809 <code>(max-width: 809.98px)</code></li>
+        <li>Shadows: none. The original uses no box or text shadows.</li>
+      </ul>
+      <div class="radii">
+        {radii.map(([v, d]) => <figure><span style={`border-radius:var(${v})`}></span><figcaption><code>{v}</code><br /><span class="label">{d}</span></figcaption></figure>)}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading>Motion</SectionHeading>
+      <p class="label">Hover a bar to play it. Easing: <code>--ease-framer</code> (chips) and <code>--ease-out</code> (everything else).</p>
+      <div class="motion">
+        {durations.map((d) => <div style={`--d:var(--duration-${d})`}><code>--duration-{d}</code><span class="track"><span class="ball"></span></span></div>)}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading>Links and buttons</SectionHeading>
+      <div class="row">
+        <Chip href="#">Text chip</Chip>
+        <Chip variant="display" href="#">Display chip</Chip>
+        <Chip variant="lg" href="#">Large chip</Chip>
+        <Chip>Chip, not a link</Chip>
+      </div>
+      <div class="row">
+        <CtaLink href="#">Book a 15 mins discovery call</CtaLink>
+        <ArrowLink href="#" label="Visit website" />
+      </div>
+      <Button href="#">Not bad, huh? Let’s show you more →</Button>
+    </section>
+
+    <section>
+      <SectionHeading>Tags, rules, status</SectionHeading>
+      <div class="row"><Tag>AI SaaS</Tag><Tag>2025</Tag></div>
+      <TagList tags={['Migration', 'Framer builds', 'Figma', 'Customisation']} />
+      <Rule />
+      <Rule variant="subtle" />
+      <div class="row"><StatusDot /><Availability /></div>
+    </section>
+
+    <section>
+      <SectionHeading>Navigation</SectionHeading>
+      <div class="row">
+        <LinkList title="Navigation" links={navigation} />
+        <LinkList title="EMAIL" titleStyle="label" gap={0} links={[{ label: 'hello@example.com', href: '#' }]} />
+      </div>
+      <p class="label">The navbar, Quick Menu, footer and status bar are on this page as on every page.</p>
+    </section>
+
+    <section>
+      <SectionHeading>Form fields</SectionHeading>
+      <form class="form" onsubmit="return false">
+        <Field label="Name" name="ds-name" />
+        <Field label="Email" name="ds-email" type="email" />
+        <Field label="Message" name="ds-message" multiline />
+      </form>
+    </section>
+
+    <section>
+      <SectionHeading>Cards</SectionHeading>
+      <div class="cards">
+        <ProjectCard work={featured} />
+        <ProjectCard work={featured} variant="compact" />
+      </div>
+      <ol class="services"><ServiceItem index={1} title={services[0].title} body={services[0].body} tags={services[0].tags} /></ol>
+      <dl class="stats">{about.stats.map((s) => <Stat {...s} />)}</dl>
+      <div class="cards"><TestimonialCard {...testimonials[0]} /><TestimonialCard {...testimonials[1]} /></div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .ds { display: flex; flex-direction: column; gap: 120px; padding: 220px var(--gutter) 200px; }
+  .intro { display: flex; flex-direction: column; gap: 24px; max-width: 900px; }
+  section { display: flex; flex-direction: column; gap: 32px; }
+  h3 { font-size: inherit; }
+  code { font-family: var(--font-ui); font-size: 13px; color: var(--color-fg); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px 20px; }
+  .swatches figure { display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
+  .swatch { height: 64px; border: 1px solid var(--color-line); }
+  .swatches.small .swatch { height: 40px; }
+  .type { display: flex; flex-direction: column; gap: 28px; }
+  .type div { display: grid; grid-template-columns: 240px 1fr; gap: 20px; align-items: baseline; }
+  .type dd { margin: 0; }
+  .spaces { display: flex; flex-direction: column; gap: 8px; }
+  .spaces div { display: flex; align-items: center; gap: 16px; }
+  .bar { height: 12px; background: var(--color-fg); }
+  .facts { display: flex; flex-direction: column; gap: 4px; }
+  .radii { display: flex; gap: 32px; flex-wrap: wrap; }
+  .radii figure { display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
+  .radii figure > span { width: 84px; height: 84px; background: var(--color-dim); }
+  .motion { display: flex; flex-direction: column; gap: 12px; max-width: 700px; }
+  .motion div { display: grid; grid-template-columns: 220px 1fr; align-items: center; }
+  .track { position: relative; height: 16px; border-bottom: 1px solid var(--color-line); }
+  .ball { position: absolute; left: 0; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-fg); transition: left var(--d) var(--ease-out); }
+  .motion div:hover .ball { left: calc(100% - 12px); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+  .form { width: var(--form-width); max-width: 100%; display: flex; flex-direction: column; gap: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; }
+  .services, .stats { max-width: 668px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 20px; }
+  @media (max-width: 809.98px) { .cards { grid-template-columns: 1fr; } .type div { grid-template-columns: 1fr; gap: 4px; } }
+</style>

@@ -1,0 +1,48 @@
+/*
+ * Text styles. Each class is one of the original's recurring Framer text styles; sizes come from the
+ * --fs/--lh/--ls tokens so breakpoints only change tokens. Colour is part of the style where the
+ * original always pairs them, otherwise it is inherited.
+ */
+
+/* Display: Alumni Sans */
+.section-title {
+  font-family: var(--font-display); font-weight: var(--weight-medium);
+  font-size: var(--fs-section); line-height: var(--lh-section); letter-spacing: var(--ls-section);
+  font-feature-settings: var(--features-ui); /* as on the live site: Inter's features, so ss07 is off */
+  text-transform: uppercase; color: var(--color-heading);
+}
+.page-title {
+  font-family: var(--font-display); font-weight: var(--weight-regular);
+  font-size: var(--fs-page-title); line-height: var(--lh-page-title); letter-spacing: var(--ls-page-title);
+  color: var(--color-fg);
+}
+.cta-title {
+  font-family: var(--font-display); font-weight: var(--weight-regular);
+  font-size: var(--fs-cta-title); line-height: var(--lh-cta-title);
+  text-transform: uppercase; color: var(--color-heading);
+}
+.stat-value {
+  font-family: var(--font-display); font-weight: var(--weight-semibold);
+  font-size: var(--fs-stat); line-height: var(--lh-stat); letter-spacing: var(--ls-stat);
+  font-feature-settings: var(--features-none); text-transform: uppercase; color: var(--color-white);
+}
+.alumni { font-family: var(--font-display); }
+
+/* Text: Cabinet Grotesk */
+.title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); }
+.body-lg { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); letter-spacing: var(--ls-body-lg); }
+.body { font-size: var(--fs-body); line-height: var(--lh-body); }
+.stat-label {
+  font-weight: var(--weight-regular); font-size: var(--fs-stat-label); line-height: var(--lh-stat-label);
+  font-feature-settings: var(--features-none);
+}
+.label { color: var(--color-muted); }   /* "Time Zone", "EMAIL", years */
+.muted { color: var(--color-muted); }
+.strong { color: var(--color-white); }
+
+/* UI: Inter */
+.ui { font-family: var(--font-ui); font-feature-settings: var(--features-ui); }
+
+/* Wrapping, as Framer sets it per text block */
+.balance { text-wrap: balance; }
+.nowrap { white-space: pre; }

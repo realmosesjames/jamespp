@@ -1,0 +1,31 @@
+---
+/** Full-bleed case-study hero (image or video, 3:2) with a slight scroll drift. */
+import Media from '@components/Media.astro';
+import type { Work } from '@utils/works';
+
+interface Props { work: Work }
+const d = Astro.props.work.data;
+---
+<section class="hero">
+  <div class="hero-frame" data-hero-shift>
+    <Media kind={d.hero.kind} src={d.hero.src} alt={`${d.title} hero`} sizes="100vw" eager />
+  </div>
+</section>
+
+<style>
+  /* Measured: 220px from the top at every width; the frame is 3:2 and full-bleed (1440×960, 1024×682.7, 390×260). */
+  .hero { padding-top: 220px; overflow: hidden; }
+  .hero-frame { aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-surface-placeholder); }
+  .hero-frame :global(img), .hero-frame :global(video) {
+    width: 100%; height: 100%; object-fit: cover;
+    transform: translateX(var(--shift, 26px)) scale(var(--hero-scale, 1.05)); will-change: transform;
+  }
+  @media (max-width: 809.98px) {
+    .hero-frame { --hero-scale: 1.1026; }
+  }
+</style>
+
+<script>
+  import { initHeroShift } from '@scripts/hero-shift';
+  initHeroShift();
+</script>

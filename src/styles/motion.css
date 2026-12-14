@@ -1,0 +1,18 @@
+/* Motion presets (MIGRATION.md §8). JS adds .is-in; without JS everything is visible. */
+html.js [data-appear] { opacity: 0.001; transform: translateY(var(--appear-distance)); }
+html.js [data-appear].is-in {
+  opacity: 1; transform: none;
+  transition: opacity var(--duration-appear) var(--ease-out), transform var(--duration-appear) var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+html.js [data-reveal] { opacity: 0.001; transform: translateY(var(--reveal-distance)); }
+html.js [data-reveal].is-in {
+  opacity: 1; transform: none;
+  transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-appear], html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

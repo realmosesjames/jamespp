@@ -1,0 +1,21 @@
+---
+/** Fixed bar 42px above the viewport bottom: scroll hint on the left, availability on the right. */
+import Availability from '@components/ui/Availability.astro';
+---
+<div class="status">
+  <p class="scroll-hint balance">(Scroll for more)</p>
+  <Availability />
+</div>
+
+<style>
+  .status {
+    position: fixed; left: 0; right: 0; bottom: var(--status-bottom); z-index: 15; pointer-events: none;
+    display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px;
+  }
+  .scroll-hint { color: var(--color-dim); transition: opacity var(--duration-menu-item); }
+  :global(body.scrolled) .scroll-hint { opacity: 0; }
+  @media (max-width: 809.98px) {
+    /* The live site shows no status bar on phones; the availability line sits in the footer instead. */
+    .status { display: none; }
+  }
+</style>

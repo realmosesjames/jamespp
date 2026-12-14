@@ -1,0 +1,44 @@
+---
+/** One testimonial: headline, avatar with name and role, rule, balanced quote. */
+import { Image } from 'astro:assets';
+import { image } from '@utils/media';
+import Rule from './ui/Rule.astro';
+interface Props {
+  heading: string; name: string; meta: string; avatar: string; quote: string;
+  /** Phones: avatar above the name (49px). The original keeps the first card's row layout, so it can opt out. */
+  stackOnMobile?: boolean;
+}
+const { heading, name, meta, avatar, quote, stackOnMobile = true } = Astro.props;
+---
+<figure class:list={['t-card', stackOnMobile && 't-card--stack']}>
+  <p class="t-heading title">{heading}</p>
+  <figcaption class="person">
+    <Image src={image(avatar)} alt="" width={68} height={68} widths={[68, 136]} sizes="68px" fit="cover" />
+    <span class="who">
+      <span class="name title">{name}</span>
+      <span class="meta">{meta}</span>
+    </span>
+  </figcaption>
+  <div class="quote-block">
+    <Rule />
+    <blockquote class="quote body-lg balance">{quote}</blockquote>
+  </div>
+</figure>
+
+<style>
+  /* Measured: 32px top and 24px right padding, 24px between heading, person and quote. */
+  .t-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 32px 24px 0 0; overflow: clip; }
+  /* Subtle hairline across the top of each card, drawn over the padding like Framer's border. */
+  .t-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: var(--color-line); }
+  .t-heading { color: var(--color-white); white-space: pre-wrap; }
+  .person { display: flex; align-items: center; gap: 10px; width: 100%; }
+  .person :global(img) { flex: none; width: 68px; height: 68px; border-radius: var(--radius-pill); object-fit: cover; }
+  .who { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+  .name, .meta { display: block; white-space: pre-wrap; }
+  .quote-block { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  @media (max-width: 809.98px) {
+    .t-card--stack .person { flex-direction: column; align-items: flex-start; }
+    .t-card--stack .person :global(img) { width: 49px; height: 49px; }
+    .t-card--stack .who { width: 100%; }
+  }
+</style>

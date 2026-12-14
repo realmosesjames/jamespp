@@ -1,0 +1,6 @@
+---
+/** Section heading: Alumni Sans 36px uppercase, as used for "Creative brands I've helped", "About me", etc. */
+interface Props { as?: 'h2' | 'h3'; class?: string; [key: string]: unknown }
+const { as: H = 'h2', class: cls, ...rest } = Astro.props;
+---
+<H class:list={['section-title', cls]} {...rest}><slot /></H>

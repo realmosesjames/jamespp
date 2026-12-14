@@ -1,0 +1,20 @@
+---
+/**
+ * CTA link: a large Alumni chip over a 254px underline track ("Book a 15 mins discovery call",
+ * "Over 4.8 Reviews on Contra"). The track is the subtle line colour with a cream line drawn over it.
+ */
+import Chip from './Chip.astro';
+interface Props { href: string; class?: string }
+const { href, class: cls } = Astro.props;
+---
+<div class:list={['cta-link', cls]}>
+  <Chip href={href} variant="lg" block class="balance"><slot /></Chip>
+  <span class="track" aria-hidden="true"><span class="fill"></span></span>
+</div>
+
+<style>
+  .cta-link { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 254px; padding-bottom: 12px; }
+  .cta-link :global(.chip-line) { width: 100%; white-space: pre-wrap; }
+  .track { position: relative; display: block; width: 100%; height: 1px; overflow: hidden; background: var(--color-line); }
+  .fill { position: absolute; inset: 0; background: var(--color-fg); }
+</style>

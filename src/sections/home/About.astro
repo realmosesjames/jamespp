@@ -1,0 +1,66 @@
+---
+/** Home "About me": photo, bio, stats and the client-logo marquee. */
+import { Image } from 'astro:assets';
+import { image } from '@utils/media';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Rule from '@components/ui/Rule.astro';
+import Stat from '@components/Stat.astro';
+import { about } from '@data/site';
+---
+<section class="about" id="about">
+  <Rule variant="subtle" />
+  <div class="row">
+    <div class="left">
+      <SectionHeading>About me</SectionHeading>
+      <Image class="photo" src={image(about.photo)} alt="James Moses" width={299} height={369}
+        widths={[299, 598]} sizes="(max-width: 809px) 200px, 299px" fit="cover" data-reveal />
+    </div>
+    <div class="right">
+      <div class="copy body-lg">
+        {about.paragraphs.map((p) => <p class="balance" data-reveal>{p}</p>)}
+      </div>
+      <div class="stats" data-reveal>
+        <dl class="stats-grid">
+          {about.stats.map((s) => <Stat value={s.value} label={s.label} />)}
+        </dl>
+        <div class="stats-rule" role="presentation"></div>
+      </div>
+      <div class="logos" role="group" aria-label="Clients and partners">
+        <ul class="logos-track">
+          {[0, 1].map((dup) => about.logos.map((l) => (
+            <li aria-hidden={dup ? 'true' : undefined}><img src={l.src} width={l.w} height={l.h} alt="" loading="lazy" /></li>
+          )))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Measured: 82/42px padding, subtle rule 20px above two 668px columns; photo pinned to the column bottom. */
+  .about { display: flex; flex-direction: column; gap: 20px; padding: 82px var(--inset); }
+  .row { position: relative; display: flex; gap: 20px; align-items: stretch; }
+  .left, .right { flex: 1 1 0; min-width: 0; }
+  .left { position: relative; }
+  .left :global(.photo) {
+    position: absolute; left: 0; bottom: 0; width: 299px; height: auto; aspect-ratio: 299 / 368.6;
+    object-fit: cover; border-radius: var(--radius-photo);
+  }
+  .right { display: flex; flex-direction: column; gap: 20px; }
+  .copy { display: flex; flex-direction: column; gap: 20px; }
+  .stats { display: flex; flex-direction: column; gap: 20px; overflow: hidden; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
+  .stats-rule { height: 1px; border-top: var(--border-hairline) solid var(--color-rule); }
+  .logos { height: 50px; overflow: hidden; margin-left: -20px; }
+  .logos-track { display: flex; align-items: center; gap: 80px; height: 100%; width: max-content; animation: marquee var(--duration-marquee) linear infinite; }
+  .logos-track li { flex: none; }
+  .logos-track img { width: auto; max-width: none; }
+  @keyframes marquee { to { transform: translateX(calc(-50% - 40px)); } }
+
+  @media (max-width: 809.98px) {
+    .about { padding: 32px var(--inset); }
+    .row { flex-direction: column; gap: 40px; }
+    .left { display: flex; flex-direction: column; gap: 40px; }
+    .left :global(.photo) { position: static; width: 205px; aspect-ratio: 205 / 272.9; }
+  }
+</style>

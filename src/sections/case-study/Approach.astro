@@ -1,0 +1,44 @@
+---
+/** The shared "Approach" block shown on every case study. */
+import Rule from '@components/ui/Rule.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import { approach } from '@data/site';
+---
+<section class="approach">
+  <div class="grid">
+    <Rule class="approach-rule" />
+    <SectionHeading class="approach-title">Approach</SectionHeading>
+    <div class="copy">
+      <p class="body-lg balance" data-reveal>
+        {approach.map((p, i) => <Fragment>{i > 0 && <Fragment><br /><br /></Fragment>}{p}</Fragment>)}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /*
+   * Measured: an 8-column grid (4 on mobile), 20px gaps, inside 42px side padding (12px on mobile).
+   * Padding 180px/60px (tablet 80px/50px, mobile 30+20px / 20+32px). Rule across, then the title in column 1
+   * and the copy from column 5 (tablet: column 4; mobile: full width under the title, 5px lower) with 50px right padding.
+   * The title is the section-title style at 32px, sentence case.
+   */
+  .approach { padding: 0 var(--inset) 9px; }
+  .grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 20px; padding: 180px 0 60px; }
+  .grid :global(.approach-rule) { grid-column: 1 / -1; }
+  .grid :global(.approach-title) {
+    grid-column: 1; justify-self: start; font-size: 32px; line-height: 32px; font-weight: 500;
+    letter-spacing: normal; text-transform: none; white-space: nowrap;
+  }
+  .copy { grid-column: 5 / -1; padding-right: 50px; }
+
+  @media (max-width: 1199.98px) {
+    .grid { padding: 80px 0 50px; }
+    .copy { grid-column: 4 / -1; padding-right: 0; }
+  }
+  @media (max-width: 809.98px) {
+    .approach { padding: 30px var(--inset) 32px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px 0; }
+    .copy { grid-column: 1 / -1; padding-top: 5px; }
+  }
+</style>

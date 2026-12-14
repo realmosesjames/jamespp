@@ -1,0 +1,10 @@
+---
+/**
+ * Rule: Framer's divider, a 5px box with a 1px line along its top.
+ * default: light grey (#dadada) under service titles, stats and testimonial people.
+ * subtle: white at 8% (the line above "About me").
+ */
+interface Props { variant?: 'default' | 'subtle'; class?: string }
+const { variant = 'default', class: cls } = Astro.props;
+---
+<div class:list={['rule', variant === 'subtle' && 'rule--subtle', cls]} role="presentation"></div>

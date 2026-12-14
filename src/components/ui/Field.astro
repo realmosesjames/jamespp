@@ -1,0 +1,39 @@
+---
+/**
+ * Form field, as on the original contact form: no box, just a 1px underline (white 15%, cream on focus),
+ * Inter 16px text with a #9b9b9b placeholder. The label is visually hidden; the placeholder carries it,
+ * as on the original.
+ */
+import type { HTMLAttributes } from 'astro/types';
+type Common = { label: string; name: string; class?: string };
+type InputProps = Common & { multiline?: false } & Omit<HTMLAttributes<'input'>, 'name' | 'class'>;
+type AreaProps = Common & { multiline: true } & Omit<HTMLAttributes<'textarea'>, 'name' | 'class'>;
+type Props = InputProps | AreaProps;
+const { label, name, multiline = false, class: cls, ...rest } = Astro.props as Common & { multiline?: boolean } & Record<string, unknown>;
+---
+<label class:list={['field', multiline && 'field--multiline', cls]}>
+  <span class="sr-only">{label}</span>
+  {multiline
+    ? <textarea name={name} placeholder={label} {...rest}></textarea>
+    : <input name={name} placeholder={label} {...rest} />}
+</label>
+
+<style>
+  .field { position: relative; display: block; padding: 12px 0; }
+  .field::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--color-field-line); pointer-events: none;
+  }
+  .field:focus-within::after { background: var(--color-field-line-focus); }
+  input, textarea {
+    display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+    font-family: var(--font-ui); font-feature-settings: var(--features-ui); font-weight: var(--weight-regular);
+    font-size: var(--fs-field); line-height: var(--lh-field); color: var(--color-fg); outline: none;
+  }
+  /* Measured: single-line fields are 40px tall (12px padding around a 16px input); the message box is 100px. */
+  input { height: 16px; }
+  .field--multiline { height: 100px; }
+  textarea { height: 100%; resize: none; }
+  input::placeholder, textarea::placeholder { color: var(--color-muted); opacity: 1; }
+  .field:has(:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+</style>

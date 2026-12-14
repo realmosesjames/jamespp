@@ -1,0 +1,46 @@
+---
+/** Home testimonials: heading, Contra reviews link and the two-column quote grid. */
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import CtaLink from '@components/ui/CtaLink.astro';
+import TestimonialCard from '@components/TestimonialCard.astro';
+import { site, testimonials } from '@data/site';
+---
+<section class="testimonials">
+  <div class="inner">
+    <div class="row head">
+      <SectionHeading class="balance" data-reveal>See what founders are saying about working with me.</SectionHeading>
+      <span class="spacer" aria-hidden="true"></span>
+    </div>
+    <div class="row" data-reveal>
+      <span class="spacer" aria-hidden="true"></span>
+      <CtaLink href={site.contraUrl}>Over 4.8 Reviews on Contra</CtaLink>
+    </div>
+    <div class="grid">
+      {testimonials.map((t, i) => <div data-reveal><TestimonialCard {...t} stackOnMobile={i > 0} /></div>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Measured: 82/42px padding, three blocks 120px apart, two 662px columns 32px apart in equal-height rows. */
+  .testimonials { padding: 82px var(--inset); }
+  .inner { display: flex; flex-direction: column; gap: 120px; }
+  .row { display: flex; gap: 40px; }
+  .head > :global(.section-title) { flex: 1 1 0; min-width: 0; }
+  .spacer { flex: 0 0 40%; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 32px; }
+
+  @media (max-width: 1199.98px) {
+    .spacer { flex-basis: 180px; }
+  }
+  /* Phones: one column; the original's spacer boxes collapse to thin strips that still add height. */
+  @media (max-width: 809.98px) {
+    .testimonials { padding: 32px var(--inset); }
+    .inner { gap: 32px; }
+    .row { flex-direction: column; gap: 0; }
+    .row:not(.head) { gap: 40px; }
+    .spacer { flex: none; width: 40%; height: 1.7px; }
+    .row:not(.head) .spacer { width: 100%; height: 4.3px; }
+    .grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  }
+</style>

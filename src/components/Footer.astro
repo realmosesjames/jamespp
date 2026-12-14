@@ -1,0 +1,110 @@
+---
+/** Site footer: contact links, the closing CTA, the fitted "James Moses®" wordmark, acknowledgement and badge. */
+import { Image } from 'astro:assets';
+import { image } from '@utils/media';
+import LinkList from '@components/ui/LinkList.astro';
+import CtaLink from '@components/ui/CtaLink.astro';
+import Availability from '@components/ui/Availability.astro';
+import { site, socials, cta, acknowledgement } from '@data/site';
+---
+<footer class="footer">
+  <div class="inner">
+    <div class="contact" data-reveal>
+      <span class="spacer-a" aria-hidden="true"></span>
+      <LinkList class="block" titleStyle="label" title="EMAIL" gap={0} links={[{ label: site.email, href: `mailto:${site.email}` }]} />
+      <LinkList class="block" titleStyle="label" title="SOCIALS" gap={0} links={socials} />
+      <span class="spacer-b" aria-hidden="true"></span>
+    </div>
+
+    <div class="cta" data-reveal>
+      <div class="row">
+        <span class="spacer" aria-hidden="true"></span>
+        <h2 class="cta-title balance">{cta.title[0]}<br />{cta.title[1]}</h2>
+      </div>
+      <div class="row">
+        <span class="spacer" aria-hidden="true"></span>
+        <div class="cta-body">
+          <CtaLink href={site.calUrl}>{cta.button}</CtaLink>
+          <p class="balance">{cta.note}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="end">
+      <!-- Fitted wordmark: same technique as Framer (text scaled to the container via an SVG viewBox). -->
+      <svg class="wordmark" viewBox="0 0 1187.87 237" role="img" aria-label="James Moses">
+        <foreignObject width="100%" height="100%" style="overflow:visible">
+          <p class="wordmark-text">James Moses®</p>
+        </foreignObject>
+      </svg>
+      <div class="bottom">
+        <div class="ack">
+          <p class="label">{acknowledgement.title}</p>
+          <p class="balance">{acknowledgement.lines.join(' ')}</p>
+        </div>
+        <span class="spacer-b" aria-hidden="true"></span>
+        <!-- Phones: the fixed status bar is hidden, so its availability line sits here instead (as on the live site). -->
+        <Availability class="m-status" />
+        <Image class="badge" src={image(site.badge)} alt="Not another Framer developer" width={232} widths={[232, 464]} sizes="232px" />
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /*
+   * Measured on the live site at 1280, 1440 and 1920: 80/20/20 padding, three blocks 120px apart.
+   * Desktop widths are proportions of the content width (350/308/252px and 560px at 1440):
+   * contact row 25% / 22% / 22% / 18%, CTA spacer 40%; the acknowledgement takes what the 18% spacer and badge leave.
+   */
+  .footer { display: flex; align-items: flex-end; padding: 80px var(--gutter) 20px; overflow: clip; }
+  .inner { display: flex; flex-direction: column; gap: 120px; width: 100%; padding-top: 20px; }
+
+  .contact { display: flex; justify-content: center; flex-wrap: wrap; gap: 60px 32px; }
+  .spacer-a { width: 25%; }
+  .spacer-b { width: 18%; flex: none; }
+  .contact :global(.block) { width: 22%; }
+
+  .cta { display: flex; flex-direction: column; gap: 24px; }
+  .row { display: flex; gap: 40px; }
+  .spacer { width: 40%; flex: none; }
+  .cta-title, .cta-body { width: 520px; }
+  .cta-body { display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
+
+  .end { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .wordmark { width: 100%; height: auto; overflow: visible; opacity: var(--opacity-wordmark); }
+  .wordmark-text {
+    margin: 0; font-family: var(--font-display); font-weight: var(--weight-regular);
+    font-size: var(--fs-wordmark); line-height: var(--lh-wordmark); letter-spacing: var(--ls-wordmark);
+    text-transform: uppercase; white-space: nowrap; color: var(--color-wordmark);
+  }
+  .bottom { display: flex; justify-content: center; align-items: flex-end; width: 100%; }
+  .ack { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; }
+  .badge { width: 232px; height: auto; flex: none; }
+  .bottom :global(.m-status) { display: none; }
+
+  @media (max-width: 1199.98px) {
+    .spacer-a, .spacer-b, .spacer { width: 180px; }
+    .contact :global(.block:nth-of-type(1)) { width: 43%; }
+    .contact :global(.block:nth-of-type(2)) { width: 44%; }
+    .contact { flex-wrap: nowrap; }
+    .contact > :global(*) { flex: none; }
+  }
+  /* Phones: everything stacks; the original's spacer boxes collapse to thin strips that still add height. */
+  @media (max-width: 809.98px) {
+    .footer { padding-top: 32px; }
+    .inner { gap: 25px; }
+    .contact { flex-direction: column; gap: 24px; }
+    .contact :global(.block:nth-of-type(n)) { width: 100%; }
+    .spacer-a { display: none; }
+    .spacer-b { width: 63px; height: 0.8px; }
+    .row { flex-direction: column; gap: 0; }
+    .row + .row { gap: 40px; }
+    .spacer { width: 140px; height: 1.7px; }
+    .row + .row .spacer { width: 159px; height: 1.9px; }
+    .cta-title, .cta-body { width: 100%; }
+    .bottom { flex-direction: column; align-items: flex-start; gap: 60px; }
+    .ack { width: 100%; flex: none; }
+    .bottom :global(.m-status) { display: flex; }
+  }
+</style>

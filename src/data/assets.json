@@ -1,0 +1,2359 @@
+[
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-400-full.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd9OO9QrVsJ3C8qng.woff2",
+  "family": "Alumni Sans",
+  "weight": "400",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 33388,
+  "sha256": "bab711c5194f0359521475b1be246559866b38b2070bee6b9cb03c50a0c1d9ef",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-400-italic-full.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpBtKqkOwdO2aOIwhWudG-g9QMylBJAV3Bo8Ky461EI_io6npfB.woff2",
+  "family": "Alumni Sans",
+  "weight": "400",
+  "style": "italic",
+  "subset": "full",
+  "bytes": 35560,
+  "sha256": "997c94366b1f5f40b7ece6ee60226299846142afee780b9e0ad60b44ad710078",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-500-full.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd9Cu9QrVsJ3C8qng.woff2",
+  "family": "Alumni Sans",
+  "weight": "500",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 33756,
+  "sha256": "75746d45f15915ea3bb5868623dc252c80b92830ff52baa140889edb16357765",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-600-cyrillic-ext.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd95uhgolEI7C8.woff2",
+  "family": "Alumni Sans",
+  "weight": "600",
+  "style": "normal",
+  "subset": "cyrillic-ext",
+  "bytes": 1096,
+  "sha256": "bb3fba48598b61058d7438a9b72d70777cba7a4c61787a0329775597e190cbdd",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-600-cyrillic.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd95uhgq1EI7C8.woff2",
+  "family": "Alumni Sans",
+  "weight": "600",
+  "style": "normal",
+  "subset": "cyrillic",
+  "bytes": 6276,
+  "sha256": "8dfaa26d8ff7e20d82dd68bd4a324bda7091fdf63e1aeb34724e2fbec83eac06",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-600-latin-ext.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd95uhgoVEI7C8.woff2",
+  "family": "Alumni Sans",
+  "weight": "600",
+  "style": "normal",
+  "subset": "latin-ext",
+  "bytes": 10900,
+  "sha256": "14c8c4d94ceb89e134b27573d281f6622acc412445c77fc0033b5c96329eb2ca",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-600-latin.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd95uhgr1EI.woff2",
+  "family": "Alumni Sans",
+  "weight": "600",
+  "style": "normal",
+  "subset": "latin",
+  "bytes": 12156,
+  "sha256": "0e110523ab3eccc0908e348b39210fe11ae4aa32f5b4f4161f6a592f4a450964",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-600-vietnamese.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd95uhgoFEI7C8.woff2",
+  "family": "Alumni Sans",
+  "weight": "600",
+  "style": "normal",
+  "subset": "vietnamese",
+  "bytes": 4784,
+  "sha256": "d67a2ef97f340497818d6f54ee97b7c3dcc972294b19b12648094474d09e87c5",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-700-full.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpHtKqkOwdO2aOIwhWudEWpx_zq_Xna-Xd93-hQrVsJ3C8qng.woff2",
+  "family": "Alumni Sans",
+  "weight": "700",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 33900,
+  "sha256": "2acef6ef9779587afaa16319ee6509d6020e6078579c362f87c5f54840484005",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "alumni-sans",
+  "file": "public/assets/fonts/alumni-sans/alumni-sans-700-italic-full.woff2",
+  "source": "https://fonts.gstatic.com/s/alumnisans/v20/nwpBtKqkOwdO2aOIwhWudG-g9QMylBJAV3Bo8Kxf7FEI_io6npfB.woff2",
+  "family": "Alumni Sans",
+  "weight": "700",
+  "style": "italic",
+  "subset": "full",
+  "bytes": 36100,
+  "sha256": "d2b22341405a38e0a2a56af82a0b36a9dfa8913e4adca024a19db845628e4a3a",
+  "licence": "SIL Open Font License 1.1 (Google Fonts)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "cabinet-grotesk",
+  "file": "public/assets/fonts/cabinet-grotesk/cabinet-grotesk-400-full.woff2",
+  "source": "https://framerusercontent.com/third-party-assets/fontshare/wf/J6PPRPKWXDUIYA47IXLEQB4R4OPVYDQH/N2ZXAXWEHVMLISD2TIXJC7EF4GOY43L4/NXM4Z4TDCMYWBZ7AVI2N6DQ5VMWNENMU.woff2",
+  "family": "Cabinet Grotesk",
+  "weight": "400",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 20332,
+  "sha256": "90ef3ec3532a1ba9c6809fe97bb991d90fa0466e56697ba28370209410fd7e3d",
+  "licence": "ITF Free Font License (Fontshare, Indian Type Foundry). The embedded licence asks you to credit ITF as the owner of the font.",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "cabinet-grotesk",
+  "file": "public/assets/fonts/cabinet-grotesk/cabinet-grotesk-500-full.woff2",
+  "source": "https://framerusercontent.com/third-party-assets/fontshare/wf/CKQBK2QBTCDREE7L3MXZ3PPW7LDNJCWU/OTOY7FQFSFOJVZKJWKO2EHUJLOGBDN4Q/4CO2ETY7NITKLUDKMYJ75RHJSPHOJ7XT.woff2",
+  "family": "Cabinet Grotesk",
+  "weight": "500",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 20260,
+  "sha256": "b641ecaaeda27cf0d560bf26058e9bc9997ac7bfdc58414f9df2d4d58a32c34b",
+  "licence": "ITF Free Font License (Fontshare, Indian Type Foundry). The embedded licence asks you to credit ITF as the owner of the font.",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "cabinet-grotesk",
+  "file": "public/assets/fonts/cabinet-grotesk/cabinet-grotesk-700-full.woff2",
+  "source": "https://framerusercontent.com/third-party-assets/fontshare/wf/XMXWOHABYLQDJ42L65EFRYNVRY37HQCB/B2O4O6V3JMFM2WDCYQI3A47L5U4THDUL/WN5274VQ3AUBDFP74GB4EC4XYJ3EKVNE.woff2",
+  "family": "Cabinet Grotesk",
+  "weight": "700",
+  "style": "normal",
+  "subset": "full",
+  "bytes": 20300,
+  "sha256": "52208453fddad17efb2ec2d98729e18556d6c5b64ad22171f8e8b071802314d3",
+  "licence": "ITF Free Font License (Fontshare, Indian Type Foundry). The embedded licence asks you to credit ITF as the owner of the font.",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-cyrillic-ext.woff2",
+  "source": "https://framerusercontent.com/assets/5vvr9Vy74if2I6bQbJvbw7SY1pQ.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "cyrillic-ext",
+  "bytes": 8896,
+  "sha256": "68cf5b575705c54b915a806a6666344a65b010388b588311629a8009af66b87a",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-cyrillic.woff2",
+  "source": "https://framerusercontent.com/assets/EOr0mi4hNtlgWNn9if640EZzXCo.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "cyrillic",
+  "bytes": 7116,
+  "sha256": "af9fa49a46e2b4bb090462e8222f43b426593ce31aca150401aa8ebf5c5b5929",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-greek-ext.woff2",
+  "source": "https://framerusercontent.com/assets/Y9k9QrlZAqio88Klkmbd8VoMQc.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "greek-ext",
+  "bytes": 4504,
+  "sha256": "8d68edfec2489a4cf7478dfeb1bceae1d4661fe42d887ec5e01e5e3f0e12d2fd",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-greek.woff2",
+  "source": "https://framerusercontent.com/assets/OYrD2tBIBPvoJXiIHnLoOXnY9M.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "greek",
+  "bytes": 6652,
+  "sha256": "3d9aaa88875ebe3c7140cc0a43dfd88f844008e24720bb5095157b66c3a15a52",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-latin-ext.woff2",
+  "source": "https://framerusercontent.com/assets/JeYwfuaPfZHQhEG8U5gtPDZ7WQ.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "latin-ext",
+  "bytes": 25348,
+  "sha256": "88f8b52e9e88c8334d8a644d652c94df6bdf25c836729609e9a8f83d35189d11",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-latin.woff2",
+  "source": "https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "latin",
+  "bytes": 27380,
+  "sha256": "362b168da82d69bc67d2a358fa20c59151cb4ceac8a5506be6baef5e6827fa42",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-400-vietnamese.woff2",
+  "source": "https://framerusercontent.com/assets/b6Y37FthZeALduNqHicBT6FutY.woff2",
+  "family": "Inter",
+  "weight": "400",
+  "style": "normal",
+  "subset": "vietnamese",
+  "bytes": 4168,
+  "sha256": "f2207c07c5ac395d1d8c33f46655ded6aea7e66269431e3f943693c0318441dc",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-cyrillic-ext.woff2",
+  "source": "https://framerusercontent.com/assets/5A3Ce6C9YYmCjpQx9M4inSaKU.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "cyrillic-ext",
+  "bytes": 8956,
+  "sha256": "5c1619dc61ac73f6beff6e0de9d88567b9cf875b0ba5dad61f4cc0965c217686",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-cyrillic.woff2",
+  "source": "https://framerusercontent.com/assets/Qx95Xyt0Ka3SGhinnbXIGpEIyP4.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "cyrillic",
+  "bytes": 7176,
+  "sha256": "335e2d5d8dd32e517ff32559e2aa78d1fef8cfabf8d95d4a83e1ef7bd6b98a76",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-greek-ext.woff2",
+  "source": "https://framerusercontent.com/assets/6mJuEAguuIuMog10gGvH5d3cl8.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "greek-ext",
+  "bytes": 4644,
+  "sha256": "7c03fe0fd6cc9d3a1a4e617b199560466301adac078846525211898f245028b4",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-greek.woff2",
+  "source": "https://framerusercontent.com/assets/xYYWaj7wCU5zSQH0eXvSaS19wo.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "greek",
+  "bytes": 6676,
+  "sha256": "e207ee8db856b70ffdd9e3aeb2685f92177d10800c4c274ef27da9934c180761",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-latin-ext.woff2",
+  "source": "https://framerusercontent.com/assets/otTaNuNpVK4RbdlT7zDDdKvQBA.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "latin-ext",
+  "bytes": 26264,
+  "sha256": "6a45c62c6dcac1312a9af0c5662adb1d1806dcd0c30177a89cbb4a7a7680343f",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-latin.woff2",
+  "source": "https://framerusercontent.com/assets/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "latin",
+  "bytes": 27996,
+  "sha256": "216fcca1239e2ce6a2cc6009eac87e7a90ae36e3e0bf1992fdf712f83f58ef06",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": true
+ },
+ {
+  "type": "font",
+  "category": "inter",
+  "file": "public/assets/fonts/inter/inter-500-vietnamese.woff2",
+  "source": "https://framerusercontent.com/assets/DolVirEGb34pEXEp8t8FQBSK4.woff2",
+  "family": "Inter",
+  "weight": "500",
+  "style": "normal",
+  "subset": "vietnamese",
+  "bytes": 4288,
+  "sha256": "bbd985c4dabfdca96b510aecc70cfd44371e0589a6f8522cbc119eeb6ee7aac2",
+  "licence": "SIL Open Font License 1.1 (The Inter Project Authors)",
+  "usedIn": [
+   "src/styles/fonts.css (@font-face)"
+  ],
+  "loadedOnLive": false
+ },
+ {
+  "type": "image",
+  "category": "video-poster",
+  "file": "public/assets/videos/bloomrecep---clinical-ops-cover.poster.jpg",
+  "source": "derived: first frame of assets-source/videos/bloomrecep---clinical-ops-cover.mp4",
+  "bytes": 78779,
+  "usedIn": [
+   "Poster for public/assets/videos/bloomrecep---clinical-ops-cover.mp4"
+  ],
+  "liveOn": [
+   "/",
+   "/works",
+   "/works/bloomrecep---clinical-ops"
+  ],
+  "derived": true,
+  "note": "Not on the live site (Framer shows no poster). Generated so the frame isn’t blank before the lazy-loaded video starts."
+ },
+ {
+  "type": "image",
+  "category": "video-poster",
+  "file": "public/assets/videos/navena-framer-portfolio-cover.poster.jpg",
+  "source": "derived: first frame of assets-source/videos/navena-framer-portfolio-cover.mp4",
+  "bytes": 80021,
+  "usedIn": [
+   "Poster for public/assets/videos/navena-framer-portfolio-cover.mp4"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/navena-framer-portfolio"
+  ],
+  "derived": true,
+  "note": "Not on the live site (Framer shows no poster). Generated so the frame isn’t blank before the lazy-loaded video starts."
+ },
+ {
+  "type": "image",
+  "category": "video-poster",
+  "file": "public/assets/videos/ta-scan-powered-by-anju-gallery-01.poster.jpg",
+  "source": "derived: first frame of assets-source/videos/ta-scan-powered-by-anju-gallery-01.mp4",
+  "bytes": 11873,
+  "usedIn": [
+   "Poster for public/assets/videos/ta-scan-powered-by-anju-gallery-01.mp4"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ],
+  "derived": true,
+  "note": "Not on the live site (Framer shows no poster). Generated so the frame isn’t blank before the lazy-loaded video starts."
+ },
+ {
+  "type": "image",
+  "category": "brand",
+  "file": "src/assets/images/brand/badge-not-another-framer-developer.png",
+  "source": "https://framerusercontent.com/images/RgOK2GvUNS2nn4FXDbSDjPHoA.png",
+  "width": 986,
+  "height": 240,
+  "bytes": 6959,
+  "sha256": "c9f0948a32250ee82550b6ad7304238d93a377a5e74ec84f95a951fedf51e9c3",
+  "usedIn": [
+   "Barcode badge in the home hero and the footer (all pages) · index.astro, Footer.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/contact",
+   "/this-page-does-not-exist",
+   "/works",
+   "/works/archway-capital",
+   "/works/bloomrecep---clinical-ops",
+   "/works/capi-tal-wears",
+   "/works/claio-pets",
+   "/works/claio.ai",
+   "/works/colbart-holdings",
+   "/works/crestline-insure",
+   "/works/dream-os",
+   "/works/navena-framer-portfolio",
+   "/works/precision-labs",
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "brand",
+  "file": "src/assets/images/brand/favicon-jm-mo-monogram.png",
+  "source": "https://framerusercontent.com/images/69CLlqfZFMqWFY2qpnrEy4OeHQ.png",
+  "width": 8192,
+  "height": 8192,
+  "bytes": 6516717,
+  "sha256": "719c8170312cb92687f753736eddc0491db3e0f189215a3fe5992fddf576dee6",
+  "usedIn": [
+   "Favicon and apple-touch icon (all pages) · Base.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/contact",
+   "/this-page-does-not-exist",
+   "/works",
+   "/works/archway-capital",
+   "/works/bloomrecep---clinical-ops",
+   "/works/capi-tal-wears",
+   "/works/claio-pets",
+   "/works/claio.ai",
+   "/works/colbart-holdings",
+   "/works/crestline-insure",
+   "/works/dream-os",
+   "/works/navena-framer-portfolio",
+   "/works/precision-labs",
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "brand",
+  "file": "src/assets/images/brand/logo-jm-mo.png",
+  "source": "https://framerusercontent.com/images/d6Oir4jKkADduJdl3ubrVg3sm4.png",
+  "width": 285,
+  "height": 155,
+  "bytes": 3277,
+  "sha256": "edd401b23fe521da5f8aa238ece2f330129df61c84d03b82c2336143278f80a0",
+  "usedIn": [
+   "Navbar logo (all pages) · Navbar.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/contact",
+   "/this-page-does-not-exist",
+   "/works",
+   "/works/archway-capital",
+   "/works/bloomrecep---clinical-ops",
+   "/works/capi-tal-wears",
+   "/works/claio-pets",
+   "/works/claio.ai",
+   "/works/colbart-holdings",
+   "/works/crestline-insure",
+   "/works/dream-os",
+   "/works/navena-framer-portfolio",
+   "/works/precision-labs",
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "og",
+  "file": "src/assets/images/og/default-share.jpg",
+  "source": "generated by scripts/make-og.mjs (the live site has no og:image)",
+  "width": 1200,
+  "height": 630,
+  "bytes": 47232,
+  "usedIn": [
+   "Default og:image / twitter:image for pages without their own · Base.astro"
+  ],
+  "liveOn": [],
+  "derived": true
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-01.png",
+  "source": "https://framerusercontent.com/images/1RK7AsHOH0pXIAvwpyoC5oRxVWo.png",
+  "width": 222,
+  "height": 222,
+  "bytes": 11996,
+  "sha256": "db3320b025f38ce0969403a81f28976d9acf1fe7bdc8432a88efbb048dc80d5e",
+  "usedIn": [
+   "Home hero flip-book, frame 1 · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-02.jpg",
+  "source": "https://framerusercontent.com/images/AGft3zLGF2HwRm8DFlZMcxXy5w.jpg",
+  "width": 1024,
+  "height": 1024,
+  "bytes": 268534,
+  "sha256": "575192106cedfd531ec1f0b89ed52ee4acaa01b03e66e4a51b618e1902344595",
+  "usedIn": [
+   "Home hero flip-book, frame 2 · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-03.jpg",
+  "source": "https://framerusercontent.com/images/WvZTi07Jw2D6hAyUizbzUNvmehc.jpeg",
+  "width": 2316,
+  "height": 3088,
+  "bytes": 1339743,
+  "sha256": "ad9ed2f0a4ccfd50371a1b3f46fcb24e9795fb90d36c7e16cb3488d1f6a5f42c",
+  "usedIn": [
+   "Home hero flip-book, frame 3 · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-04.jpg",
+  "source": "https://framerusercontent.com/images/H6lG3sDv1Z7NobhTF8quh6xPx7c.jpg",
+  "width": 1080,
+  "height": 720,
+  "bytes": 159954,
+  "sha256": "5677070d6f1db2c3e4f9d2c0b86c809ad8551dc8611e6085d2311e9c6f476b2e",
+  "usedIn": [
+   "Home hero flip-book, frame 4 · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-05.jpg",
+  "source": "https://framerusercontent.com/images/nysL2OyUM33PzF3LlpgHZJ8ojg.jpeg",
+  "width": 800,
+  "height": 800,
+  "bytes": 72662,
+  "sha256": "a48ec83f59847f722d70a97a91996f5e412b136bb263284e24cd3b17a73c0ca2",
+  "usedIn": [
+   "Home hero flip-book, frame 5 · index.astro",
+   "Home “About me” photo · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "portraits",
+  "file": "src/assets/images/portraits/hero-flipbook-06.jpg",
+  "source": "https://framerusercontent.com/images/LUjl5nBK4kssZ5GlFNu7IMjoJc.jpeg",
+  "width": 3024,
+  "height": 4032,
+  "bytes": 864978,
+  "sha256": "aa1d5a421f92e0f4f3261e18615a33369b7408ccc359cd97019da6c11da6ed2b",
+  "usedIn": [
+   "Home hero flip-book, frame 6 · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-freddie-oa-brown.png",
+  "source": "https://framerusercontent.com/images/zbItx3CAJuaQanLYrYieYqncNQo.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 3556,
+  "sha256": "08731c9353664e300f255379d48d67979b337affbfbf46aee2ac834e4002f702",
+  "usedIn": [
+   "Home testimonial avatar (Freddie OA Brown) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-holden-killeen.png",
+  "source": "https://framerusercontent.com/images/ntRDdyg9e7uPvyWGEPdhOJ8xZk.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 1197,
+  "sha256": "13e6e3983cc5d1c72942bb12b5a5a134ab05a472eaf79b1059cda931704aa16e",
+  "usedIn": [
+   "Home testimonial avatar (Holden Killeen) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-michelle-hang-bui.png",
+  "source": "https://framerusercontent.com/images/LFuEvw94H2NHtv5tDerrUnokCN4.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 9039,
+  "sha256": "0199ba2cb1526853da0f654a916ac5d23c6d451eed00862dff5d16e1dcada69c",
+  "usedIn": [
+   "Home testimonial avatar (Michelle Hang Bui) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-moojan-asghari.png",
+  "source": "https://framerusercontent.com/images/eRfzyHYCgEeRmJCyoe4F24Dfw.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 8698,
+  "sha256": "56fa02280b71c6dcdd0ea384635d2d5d10afaf020e3748ea4faa8f8be7925892",
+  "usedIn": [
+   "Home testimonial avatar (Moojan Asghari) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-nelson-malath.png",
+  "source": "https://framerusercontent.com/images/ZP8puXrPx8SR2qxNG8oSQgcKzUY.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 3839,
+  "sha256": "ab979a4272a584b4b3725ce09f52ee51268e29519274f526fe1fc819d83c4144",
+  "usedIn": [
+   "Home testimonial avatar (Nelson Malath) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "testimonials",
+  "file": "src/assets/images/testimonials/avatar-nevena-meier.png",
+  "source": "https://framerusercontent.com/images/5sP0FAymGCfkEy7xALMlDGxeZWM.png",
+  "width": 100,
+  "height": 100,
+  "bytes": 5537,
+  "sha256": "4063378c241b051767a73d9895072b8064a90045cfa49a8c61f0d3a47f56c9bc",
+  "usedIn": [
+   "Home testimonial avatar (Nevena Meier) · index.astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/cover.png",
+  "source": "https://framerusercontent.com/images/qMPZbHBt1cM3oC9itAfZVEJdu74.png",
+  "width": 5240,
+  "height": 2978,
+  "bytes": 2798780,
+  "sha256": "31c88681ff8f2b05b9e04d4dcedfa55326ecb0e6ab31ff6e6c31e6429f6fe983",
+  "usedIn": [
+   "Archway Capital: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Archway Capital: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "Archway Capital: “Next Project” card on /works/crestline-insure · works/[slug].astro",
+   "Archway Capital: case-study hero on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works",
+   "/works/archway-capital",
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-01.png",
+  "source": "https://framerusercontent.com/images/80n3Eeh92L0Uix7LkyoySDmbkM.png",
+  "width": 5240,
+  "height": 2978,
+  "bytes": 3111604,
+  "sha256": "e5957d1ecb21c9977df5060c73776cffb533f08d6bf0cd1ba3754955b43c7045",
+  "usedIn": [
+   "Archway Capital: gallery item 1 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-02.png",
+  "source": "https://framerusercontent.com/images/afSzkIBEl7jCsZQJpZItPanPjhk.png",
+  "width": 5240,
+  "height": 2978,
+  "bytes": 29812,
+  "sha256": "d0a10aeffce050e059e985ad4ba2c4c9a97cddd87c39cea610725bfb55459c6e",
+  "usedIn": [
+   "Archway Capital: gallery item 2 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-03.png",
+  "source": "https://framerusercontent.com/images/cF2ha86rHkjs63SCcHuXXNgsmQ.png",
+  "width": 5240,
+  "height": 2978,
+  "bytes": 47454,
+  "sha256": "378f84466a5c57f7202290cd652752fcc5b530e26ac95efb67e96739b8b6c251",
+  "usedIn": [
+   "Archway Capital: gallery item 3 (full width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-04.png",
+  "source": "https://framerusercontent.com/images/8qG9ZRtnoyW4oA0R7MOSle1NrM.png",
+  "width": 5240,
+  "height": 2978,
+  "bytes": 83855,
+  "sha256": "788de57d8cd456dbf1839ea8dffece50435c2bce9a2dba07afd9a5eab965b1a4",
+  "usedIn": [
+   "Archway Capital: gallery item 4 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-05.png",
+  "source": "https://framerusercontent.com/images/jHGjEmIEKmLU2RRRreothwYk.png",
+  "width": 2620,
+  "height": 1489,
+  "bytes": 114452,
+  "sha256": "df652640aee32cfd768c204781d5467d3546248761a55e04aefe1d78ba4b5eb6",
+  "usedIn": [
+   "Archway Capital: gallery item 5 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-06.png",
+  "source": "https://framerusercontent.com/images/kBk8DqkCQN0qgCdQsajn0AFCXNw.png",
+  "width": 2620,
+  "height": 1489,
+  "bytes": 582572,
+  "sha256": "4d59cd0dbb97c82d03ca606944f2b57cf2429bdca3ec4be04b32f0ab97fc912f",
+  "usedIn": [
+   "Archway Capital: gallery item 6 (full width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-07.png",
+  "source": "https://framerusercontent.com/images/4k5bpMbox0Ks9F6um1kf2keNXA.png",
+  "width": 2620,
+  "height": 1489,
+  "bytes": 554868,
+  "sha256": "d59eade280b8d9b8fe25dda3ded6abd9f2b75a5867eca6e42d4a4e80363acd20",
+  "usedIn": [
+   "Archway Capital: gallery item 7 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-08.png",
+  "source": "https://framerusercontent.com/images/4laD69VHGGICSzGov9I4OrVWmc.png",
+  "width": 2620,
+  "height": 1489,
+  "bytes": 583048,
+  "sha256": "0a8f276704f662d3b1824c864e98290280737d255bc03909eb72dac0e2c11089",
+  "usedIn": [
+   "Archway Capital: gallery item 8 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/archway-capital/gallery-09.png",
+  "source": "https://framerusercontent.com/images/pYdjH8OI6VMMNNKdYFfMsI10KU4.png",
+  "width": 2620,
+  "height": 1489,
+  "bytes": 706065,
+  "sha256": "8f9d1b4b45d534ecb2a5e0936c41b811d73b23f166a5a89792d8d03519fda86d",
+  "usedIn": [
+   "Archway Capital: gallery item 9 (half width) on /works/archway-capital · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/bloomrecep---clinical-ops/cover-home.png",
+  "source": "https://framerusercontent.com/images/N1ahrXx36gxe2IBTqc8CTYJ4U.png",
+  "width": 9050,
+  "height": 6789,
+  "bytes": 14971292,
+  "sha256": "dddb085616095886e551fad4512618b2f08afa179c6049bba8c025fba538d191",
+  "usedIn": [
+   "Bloomrecep - Clinical ops: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "Bloomrecep - Clinical ops: “Next Project” card on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/bloomrecep---clinical-ops/gallery-01.png",
+  "source": "https://framerusercontent.com/images/FhiHSxVFg9syrL59v3w2GJnK9do.png",
+  "width": 2238,
+  "height": 1268,
+  "bytes": 568165,
+  "sha256": "972cf604fd9ec68595161d81d93d2d045efdf56f694734f3d61e5afb742362a5",
+  "usedIn": [
+   "Bloomrecep - Clinical ops: gallery item 1 (half width) on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/bloomrecep---clinical-ops"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/bloomrecep---clinical-ops/gallery-02.png",
+  "source": "https://framerusercontent.com/images/R7vR1XYV07GxcDUNUhaefBbl5Q4.png",
+  "width": 2238,
+  "height": 1268,
+  "bytes": 292140,
+  "sha256": "fe351aab79e488ffa658442d1446f66c333e3ae72888e619d7b19b758b6e5041",
+  "usedIn": [
+   "Bloomrecep - Clinical ops: gallery item 2 (half width) on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/bloomrecep---clinical-ops"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/bloomrecep---clinical-ops/gallery-03.png",
+  "source": "https://framerusercontent.com/images/TrvNY6lQEeC1Q9nApuj7ZceK8.png",
+  "width": 2238,
+  "height": 1268,
+  "bytes": 87066,
+  "sha256": "b86f963e3a698d6e608eb2ed0ac26e51138864592010d14a65ba2c5d32996019",
+  "usedIn": [
+   "Bloomrecep - Clinical ops: gallery item 3 (full width) on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/bloomrecep---clinical-ops"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/bloomrecep---clinical-ops/gallery-04.png",
+  "source": "https://framerusercontent.com/images/0XNFWrJ3YeAJsLMkAOp3hEuFTg.png",
+  "width": 2238,
+  "height": 1268,
+  "bytes": 935741,
+  "sha256": "46c18a5c87595bb74e9b53ad1a8ac5ae7da4dfed0acaa7ad6be84afdee38beac",
+  "usedIn": [
+   "Bloomrecep - Clinical ops: gallery item 4 (half width) on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/bloomrecep---clinical-ops"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/capi-tal-wears/cover.png",
+  "source": "https://framerusercontent.com/images/KdWqpghocWEbdNKJLWcGfLDl4hI.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1264209,
+  "sha256": "e7b999f4e1c4ae123220919962e62ec08acf375f5dfcd21314b9298a54c0c507",
+  "usedIn": [
+   "Capi-tal Wears - Shopify store: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Capi-tal Wears - Shopify store: case-study hero on /works/capi-tal-wears · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/capi-tal-wears"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio-pets/cover.png",
+  "source": "https://framerusercontent.com/images/DFC9Mu7rXb5Fp2zYfy4kKmhIo.png",
+  "width": 6101,
+  "height": 3430,
+  "bytes": 651725,
+  "sha256": "bcebd642ce49428b92f226be4e777b586cf4b2042737f9f9d0282af1ef119a29",
+  "usedIn": [
+   "Claio Pets (AI Scribe): card cover on /works · works/index.astro → ProjectCard.astro",
+   "Claio Pets (AI Scribe): “Next Project” card on /works/bloomrecep---clinical-ops · works/[slug].astro",
+   "Claio Pets (AI Scribe): case-study hero on /works/claio-pets · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/bloomrecep---clinical-ops",
+   "/works/claio-pets"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio-pets/gallery-01.png",
+  "source": "https://framerusercontent.com/images/OStZPbEzDYA21puRZYBFOChwXyw.png",
+  "width": 2880,
+  "height": 1619,
+  "bytes": 1291732,
+  "sha256": "afdf34dea545050bff0fb148b1af80fde4bfbb21f177770b6af608df8b17a5d2",
+  "usedIn": [
+   "Claio Pets (AI Scribe): gallery item 1 (half width) on /works/claio-pets · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio-pets"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio-pets/gallery-02.png",
+  "source": "https://framerusercontent.com/images/cxKIDp667ADojGge1dTKn3BzrEc.png",
+  "width": 2880,
+  "height": 1619,
+  "bytes": 49547,
+  "sha256": "f54dc615af93aad8e09750735e2eefb0f1e60f6f2f762862985ae28eccd85611",
+  "usedIn": [
+   "Claio Pets (AI Scribe): gallery item 2 (half width) on /works/claio-pets · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio-pets"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio-pets/gallery-03.png",
+  "source": "https://framerusercontent.com/images/Rc81jgOKRNUvw4JHizyWDHpkwsg.png",
+  "width": 2880,
+  "height": 1619,
+  "bytes": 40826,
+  "sha256": "8c0b485b54205c6cc4c7ee6ac897a586314a079e5921e9cd597304ea2848ceb5",
+  "usedIn": [
+   "Claio Pets (AI Scribe): gallery item 3 (full width) on /works/claio-pets · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio-pets"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio.ai/cover.png",
+  "source": "https://framerusercontent.com/images/3xcpqTUnWXiOXJkacvO6F6AUGJ0.png",
+  "width": 1920,
+  "height": 1440,
+  "bytes": 502073,
+  "sha256": "2d998eef5e845b8c75c264ed727ebf1b5b496ee17db83ce2c577cabf8ac9f2f5",
+  "usedIn": [
+   "Claio.ai: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Claio.ai: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "Claio.ai: “Next Project” card on /works/capi-tal-wears · works/[slug].astro",
+   "Claio.ai: case-study hero on /works/claio.ai · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works",
+   "/works/capi-tal-wears",
+   "/works/claio.ai"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio.ai/gallery-01.png",
+  "source": "https://framerusercontent.com/images/STSNhyM6fFGAshzeuUSOwpVrQ.png",
+  "width": 4320,
+  "height": 2922,
+  "bytes": 1549609,
+  "sha256": "7a38c657cd52cf2ce5c6c8a7145442af4c8ff24c12603aa2329f85990e6f5785",
+  "usedIn": [
+   "Claio.ai: gallery item 1 (half width) on /works/claio.ai · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio.ai"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio.ai/gallery-02.png",
+  "source": "https://framerusercontent.com/images/9kYkHHwGy3jBZ8Q8jLL0Ch5qXCA.png",
+  "width": 2880,
+  "height": 2964,
+  "bytes": 852122,
+  "sha256": "98cc65dddc3da3c92054404405da44e08493ae7719782eb9d2e13f8d620f965e",
+  "usedIn": [
+   "Claio.ai: gallery item 2 (half width) on /works/claio.ai · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio.ai"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio.ai/gallery-03.png",
+  "source": "https://framerusercontent.com/images/WLNX86tV0XnqmYrUgu1YuCK8ztk.png",
+  "width": 2880,
+  "height": 1744,
+  "bytes": 683023,
+  "sha256": "aaf7d282a183ca18591b625c6a8e139a28f53bbeff61de744af8b2fc617bf71f",
+  "usedIn": [
+   "Claio.ai: gallery item 3 (full width) on /works/claio.ai · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio.ai"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/claio.ai/gallery-04.png",
+  "source": "https://framerusercontent.com/images/hqKNBhQ8xoYgY8h3uOpfU1drs.png",
+  "width": 8400,
+  "height": 6300,
+  "bytes": 2664633,
+  "sha256": "7292947255434c69af286bd6a8a43f3d07c59efde0cfc649914945f661c1e07e",
+  "usedIn": [
+   "Claio.ai: gallery item 4 (half width) on /works/claio.ai · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/claio.ai"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/cover.png",
+  "source": "https://framerusercontent.com/images/KNDYZ0oEjqpmDoJj2ecGDFQic.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 251156,
+  "sha256": "157047f9e5e97cd0c99556730ae3e0c716922f4b31e6ea8c3bf4ca7949c790ef",
+  "usedIn": [
+   "Colbart Holdings: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Colbart Holdings: “Next Project” card on /works/claio.ai · works/[slug].astro",
+   "Colbart Holdings: case-study hero on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/claio.ai",
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-01.png",
+  "source": "https://framerusercontent.com/images/mHdLG97ojO0zoMjaXyYvm1uc.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 451526,
+  "sha256": "098ac8da2ae9b62c2bde496ff4dbfde097c19a4381073e8f400523cb72e6dca2",
+  "usedIn": [
+   "Colbart Holdings: gallery item 1 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-02.png",
+  "source": "https://framerusercontent.com/images/W5zsbe7ZBB5hOzyCWb1MdQw1A.png",
+  "width": 25387,
+  "height": 21868,
+  "bytes": 40089589,
+  "sha256": "11c80823fb0de336ace910d229c24ac30f10afe8b7da8cbe0cac05e9e810e563",
+  "usedIn": [
+   "Colbart Holdings: gallery item 2 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-03.png",
+  "source": "https://framerusercontent.com/images/MASP7w52Ui1I8VmtpV9GYY6NNno.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 3543020,
+  "sha256": "6f715da27fc593d6da5054425e3c6d559dfad2bf3518e00a3c727e053e527a6e",
+  "usedIn": [
+   "Colbart Holdings: gallery item 3 (full width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-04.png",
+  "source": "https://framerusercontent.com/images/zkpSjmHJeQOMsQ7nYqQg46Sx84.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 1445906,
+  "sha256": "42e488c7d7ab1f973568fcd9868bdc1343d1dd28e7968edd91f0413df7592204",
+  "usedIn": [
+   "Colbart Holdings: gallery item 4 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-05.png",
+  "source": "https://framerusercontent.com/images/rFuHDRlHzx8y53POPOiKnQwE.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 304771,
+  "sha256": "110867d231d0be90b3630c7c5039020750dde5c5f883d73225161ad2faf32f0c",
+  "usedIn": [
+   "Colbart Holdings: gallery item 5 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-06.png",
+  "source": "https://framerusercontent.com/images/P5WNceo6VDOf68REeSEJDm2UK8.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 1404896,
+  "sha256": "cfcecf7e3dc7bd56cbaa711c14df2d7926b9971f2624a24168874e390566f796",
+  "usedIn": [
+   "Colbart Holdings: gallery item 6 (full width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-07.png",
+  "source": "https://framerusercontent.com/images/F3zM0JKghpkbBWiydivinpeTWQE.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 163999,
+  "sha256": "88c2c874bc0b99062e62b052511d03157162c45b6ce01ebab752080cb194cd49",
+  "usedIn": [
+   "Colbart Holdings: gallery item 7 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-08.png",
+  "source": "https://framerusercontent.com/images/BsvZUtBOSyYG5DmLew5AGolC2wY.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 2662901,
+  "sha256": "ee516ca78446602e56153a8b536ae6312e6a39161ecd0f320400ccb504fd577d",
+  "usedIn": [
+   "Colbart Holdings: gallery item 8 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-09.png",
+  "source": "https://framerusercontent.com/images/b34yxjJpfuSUhcvirjWyjjDMzr0.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 1561098,
+  "sha256": "e27258b2312c14fd537cdb3d04caccee0a491c8b199e39dd770febcdd24c4aed",
+  "usedIn": [
+   "Colbart Holdings: gallery item 9 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-10.png",
+  "source": "https://framerusercontent.com/images/8eeERUyKveAc1MIBF33zpjb550.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 595061,
+  "sha256": "6a22c43981338401b7e7285504c868628b9b934b04565cc900f35b34d466936c",
+  "usedIn": [
+   "Colbart Holdings: gallery item 10 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-11.png",
+  "source": "https://framerusercontent.com/images/2pc5gMH28tWDv0Dok3xkBT7gelc.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 308554,
+  "sha256": "8f6bc4770be2830e2fc81ba8d123381b07dec6a07308f2afb108c7de14efcbbb",
+  "usedIn": [
+   "Colbart Holdings: gallery item 11 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/colbart-holdings/gallery-12.png",
+  "source": "https://framerusercontent.com/images/PuSUJxxeMHVUzJGaZxVIMi3T2b8.png",
+  "width": 6029,
+  "height": 3394,
+  "bytes": 1329245,
+  "sha256": "c42c2e460960608e3235fdb38bbb8f8e0736483cd496023f07c43fde91e671ec",
+  "usedIn": [
+   "Colbart Holdings: gallery item 12 (half width) on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/cover.png",
+  "source": "https://framerusercontent.com/images/VoNIuM9dFRQUYOV99riP4ezcyuw.png",
+  "width": 7680,
+  "height": 4320,
+  "bytes": 4536462,
+  "sha256": "4d34dac2aa6d3a096a8fc88ada10093bc53eac4d7eb47d95dfacd8b2c311eea9",
+  "usedIn": [
+   "Crestline Insure: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Crestline Insure: “Next Project” card on /works/navena-framer-portfolio · works/[slug].astro",
+   "Crestline Insure: case-study hero on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/crestline-insure",
+   "/works/navena-framer-portfolio",
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-01.png",
+  "source": "https://framerusercontent.com/images/pd2vd0Vs3vlfSAuvQuZCdTSwhYs.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 14069,
+  "sha256": "0de5e2b363727f49f644beeb0d422118393fa7dffaa31685208e2c1af380a655",
+  "usedIn": [
+   "Crestline Insure: gallery item 1 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-02.png",
+  "source": "https://framerusercontent.com/images/N7WB9cR5dwcOJjUxN9DYXreh9nc.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 443180,
+  "sha256": "050e4a470232369199c6f0e31bdf6f9fbfa7bed329abd37a154c38129c5119ea",
+  "usedIn": [
+   "Crestline Insure: gallery item 2 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-03.png",
+  "source": "https://framerusercontent.com/images/ekBt3iJinJxjwVsudxKO9YcQOxw.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 252744,
+  "sha256": "5350f6b3f616213a55ef6e5434971706f8110921e1ebe62aeb3bf4e1939de7f0",
+  "usedIn": [
+   "Crestline Insure: gallery item 3 (full width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-04.png",
+  "source": "https://framerusercontent.com/images/0DSKRiu081XQrcqEThEplXBTlCU.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 636341,
+  "sha256": "49c96d71f1561a5ff2394be520bf2ec53c543740cf5160e305dee7549e5853ff",
+  "usedIn": [
+   "Crestline Insure: gallery item 4 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-05.png",
+  "source": "https://framerusercontent.com/images/pgVmAHAVe992h3SyyeqoxTyDU.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 611665,
+  "sha256": "9f2ffacd8c540a8ac11f0c60ffbcdf47a8e0a53988014cc0fc3f9f291d3b904d",
+  "usedIn": [
+   "Crestline Insure: gallery item 5 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-06.png",
+  "source": "https://framerusercontent.com/images/Rb8bsDrzq0UZORQm4QAtZQDDCug.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 813321,
+  "sha256": "780b31a4b229dafa2c797e095193779257d8ba7a2e9e07ca2d33731107b88ae4",
+  "usedIn": [
+   "Crestline Insure: gallery item 6 (full width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-07.png",
+  "source": "https://framerusercontent.com/images/KGe3F3Y3reCXsUoTfhU0ejifQ4.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 640869,
+  "sha256": "609c9ceb7d22bb32dd809cad2ba9522c75b608e822696032f4528c390a0d808c",
+  "usedIn": [
+   "Crestline Insure: gallery item 7 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-08.png",
+  "source": "https://framerusercontent.com/images/E1muXzHKfJGMQkxKAYPP8YtYUUo.png",
+  "width": 2560,
+  "height": 1440,
+  "bytes": 622633,
+  "sha256": "364967d866bc1cb8e729d15c7f4921682932872d50176936c1ed68e9a158bc3a",
+  "usedIn": [
+   "Crestline Insure: gallery item 8 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/crestline-insure/gallery-09.png",
+  "source": "https://framerusercontent.com/images/FMS3zQQ89PziVnBpHrMfMRt2BW8.png",
+  "width": 7680,
+  "height": 4320,
+  "bytes": 4454536,
+  "sha256": "de94c21c0d040e74923420cb71ab690cd55f27cc9dafd636f0249d73171ced5d",
+  "usedIn": [
+   "Crestline Insure: gallery item 9 (half width) on /works/crestline-insure · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/crestline-insure"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/cover.png",
+  "source": "https://framerusercontent.com/images/6bfBoATAPVPCtaRGY27q0FKWcRw.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 842211,
+  "sha256": "5e3655cd122a98745603c9dc7c6b768bda5c400611f4161d769801a378d92856",
+  "usedIn": [
+   "PCP Growth: card cover on /works · works/index.astro → ProjectCard.astro",
+   "PCP Growth: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "PCP Growth: “Next Project” card on /works/claio-pets · works/[slug].astro",
+   "PCP Growth: case-study hero on /works/dream-os · works/[slug].astro",
+   "PCP Growth: gallery item 7 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works",
+   "/works/claio-pets",
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-01.png",
+  "source": "https://framerusercontent.com/images/MYWsWQjvX6KmLix5PqzYwIw4s.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 3352111,
+  "sha256": "8af5b30850315d388b188b54e169bde529aed261d6e37e1995fd0e58984713c8",
+  "usedIn": [
+   "PCP Growth: gallery item 1 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-02.png",
+  "source": "https://framerusercontent.com/images/v8KquohS4ovopCmJNTtfEsYyJJE.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 698751,
+  "sha256": "6fb7f013a1b0302cc214fffba18d99965644b9ce6ce141fc85238464e918f846",
+  "usedIn": [
+   "PCP Growth: gallery item 2 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-03.png",
+  "source": "https://framerusercontent.com/images/h1NKqs35P1irC7MhyUgMI0A74gA.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 26117,
+  "sha256": "77778dea99f2e615550a183435a25631fec34ce52c6982492b49617393b9d157",
+  "usedIn": [
+   "PCP Growth: gallery item 3 (full width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-04.png",
+  "source": "https://framerusercontent.com/images/14fornW01SHrvjJjAssigOIsVhQ.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 513235,
+  "sha256": "ebe158fb218e509819d30db0ae5df7327dfeb390e7b8ad23acc8789c1f685039",
+  "usedIn": [
+   "PCP Growth: gallery item 4 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-05.png",
+  "source": "https://framerusercontent.com/images/cjgR9RYwlyMoBnS8DEvFfeNFAQ.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1153327,
+  "sha256": "4e5158fb7fad297e4d336091f162dbfc8f9fa1a50b2137c158a079b3c8db7a31",
+  "usedIn": [
+   "PCP Growth: gallery item 5 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-06.png",
+  "source": "https://framerusercontent.com/images/EE7zhZ0XscxrgCtpcZvTTl34r0.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 649232,
+  "sha256": "2863387c82c958c43346205642a8d4b4c914771d0404beb47dd49c377cb82e31",
+  "usedIn": [
+   "PCP Growth: gallery item 6 (full width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/dream-os/gallery-08.png",
+  "source": "https://framerusercontent.com/images/CU6CiGi4VJnoDdG3k3Y6Uo2c6xw.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1491808,
+  "sha256": "3a14024aa89ff7646b3e6be01353ca56133cdf48c40ff852dfc674794a29bdd7",
+  "usedIn": [
+   "PCP Growth: gallery item 8 (half width) on /works/dream-os · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/dream-os"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/navena-framer-portfolio/cover-next-project.png",
+  "source": "https://framerusercontent.com/images/COmcLoiwEGDuRJY5TRQouh8V0.png",
+  "width": 4096,
+  "height": 3072,
+  "bytes": 1376635,
+  "sha256": "71bf4540cbe36c5ca9ee3847fd6b4760b0bbb8a70880226615ce477c81323387",
+  "usedIn": [
+   "Navena Framer Portfolio: “Next Project” card on /works/colbart-holdings · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/colbart-holdings"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/navena-framer-portfolio/gallery-01.png",
+  "source": "https://framerusercontent.com/images/GwyAcJPSJtkzTvm6kIUP2l7D5k.png",
+  "width": 2880,
+  "height": 1794,
+  "bytes": 229465,
+  "sha256": "c5f3ac69420f2a3b31e2b48f52cce87cd14bd78aaeb611ba342948e9dd992750",
+  "usedIn": [
+   "Navena Framer Portfolio: gallery item 1 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/navena-framer-portfolio"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/navena-framer-portfolio/gallery-02.png",
+  "source": "https://framerusercontent.com/images/viaQ2yjgWWLrS29DNIhHB9LjWg.png",
+  "width": 1535,
+  "height": 995,
+  "bytes": 245722,
+  "sha256": "559c2854634a7bb91dfa39ab8d0d2df256d8114d7567f1d9884cf4fedda5de75",
+  "usedIn": [
+   "Navena Framer Portfolio: gallery item 2 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/navena-framer-portfolio"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/navena-framer-portfolio/gallery-03.png",
+  "source": "https://framerusercontent.com/images/YbDpXRMBZL8f4I0vJ4UsnS3aD68.png",
+  "width": 2880,
+  "height": 2173,
+  "bytes": 572113,
+  "sha256": "f79ecf27aa4523bd224ced19d5a955bbb23e12717c9dd4bcd0d630a090261fe6",
+  "usedIn": [
+   "Navena Framer Portfolio: gallery item 3 (full width) on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/navena-framer-portfolio"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/navena-framer-portfolio/gallery-04.png",
+  "source": "https://framerusercontent.com/images/GK1wLJbRH6dTlvm6vClKzI6S8E.png",
+  "width": 2880,
+  "height": 2538,
+  "bytes": 945221,
+  "sha256": "d3e32c7b788645c3de722eafe1b77dfad21f5da0c8774cbedb220f9460823f5b",
+  "usedIn": [
+   "Navena Framer Portfolio: gallery item 4 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/navena-framer-portfolio"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/cover.png",
+  "source": "https://framerusercontent.com/images/4cXsbyy3g48quA9CZauKmtpgFU0.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 437809,
+  "sha256": "04cb54859f84e0e6b98e5188d928f605e7571da788038d895c22f75c7e6975dd",
+  "usedIn": [
+   "Precision Labs: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Precision Labs: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "Precision Labs: “Next Project” card on /works/archway-capital · works/[slug].astro",
+   "Precision Labs: case-study hero on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works",
+   "/works/archway-capital",
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-01.png",
+  "source": "https://framerusercontent.com/images/1nKKe3XXJjFSjEVsHFLkDHl96Y.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1883838,
+  "sha256": "977330c413bf37569eacc32cb2d30c3ff6e29151eb48fb8664e9e30370fb2d7e",
+  "usedIn": [
+   "Precision Labs: gallery item 1 (half width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-02.png",
+  "source": "https://framerusercontent.com/images/OMuFWIVJZUTYm7D5eAluVfADBI.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1203465,
+  "sha256": "2a06d5f7927983b3e633cc8845e3da55e01858407a14943ee91bc91bbd1df0ca",
+  "usedIn": [
+   "Precision Labs: gallery item 2 (half width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-03.png",
+  "source": "https://framerusercontent.com/images/3iQBFIeqhsqFIzbT7623h0i40.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1306287,
+  "sha256": "f3127e9ed529701c73d420232d0802d777ea58ae2b7fbfa7f11dc63f24f7b191",
+  "usedIn": [
+   "Precision Labs: gallery item 3 (full width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-04.png",
+  "source": "https://framerusercontent.com/images/cUbnnsHiG87enLFVEWMg3qDDE.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 924924,
+  "sha256": "d5a7bbdd8e4143f4e65a70a59efeaad70d6b3613f41ae705d1de831a2ec9620c",
+  "usedIn": [
+   "Precision Labs: gallery item 4 (half width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-05.png",
+  "source": "https://framerusercontent.com/images/ysoRbeikfU77NJo7A9KZpTYNQc.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1743200,
+  "sha256": "4e68314446f4442c43e7a560fad8e86c44a0594d4ff41f0a8465701afb4fc724",
+  "usedIn": [
+   "Precision Labs: gallery item 5 (half width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/precision-labs/gallery-06.png",
+  "source": "https://framerusercontent.com/images/OxH7if02svwwhTzP3iBCwsGWns.png",
+  "width": 2880,
+  "height": 2048,
+  "bytes": 1510410,
+  "sha256": "b135768e61bff483718cdb9d4dce2af387be73b48a5e97086c33b8bfd55e20c1",
+  "usedIn": [
+   "Precision Labs: gallery item 6 (full width) on /works/precision-labs · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/precision-labs"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/cover.png",
+  "source": "https://framerusercontent.com/images/j5LEcUdvc6TV4O4lsiF1B2P6jSc.png",
+  "width": 7306,
+  "height": 6165,
+  "bytes": 2760891,
+  "sha256": "e5ed1bbbb6e9561b501aadc7dbb7a8faf503593afb2a893d094127690953bfe4",
+  "usedIn": [
+   "TA Scan - Powered by Anju: card cover on /works · works/index.astro → ProjectCard.astro",
+   "TA Scan - Powered by Anju: featured card on the home page (/) · index.astro → ProjectCard.astro",
+   "TA Scan - Powered by Anju: “Next Project” card on /works/dream-os · works/[slug].astro",
+   "TA Scan - Powered by Anju: case-study hero on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/ (quick menu)",
+   "/works",
+   "/works/dream-os",
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-02.png",
+  "source": "https://framerusercontent.com/images/OqrIexd6g7O5zUYFq17xVRDss.png",
+  "width": 6000,
+  "height": 4500,
+  "bytes": 8770545,
+  "sha256": "a74f896296acfadfe66d4fd06ac61e20cb7a49ebadcfca9ff991b68242f54644",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 2 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-03.png",
+  "source": "https://framerusercontent.com/images/fnnCEIwi8tBWQbttpdRxF0DoCY.png",
+  "width": 6336,
+  "height": 4299,
+  "bytes": 1101633,
+  "sha256": "58664139e36ba574dd788bab6a0a644666bb5249c92715c6d9343652641c4dda",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 3 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-04.png",
+  "source": "https://framerusercontent.com/images/Q9sYT4NSwhmWBDWFUYpoSGsHA.png",
+  "width": 12672,
+  "height": 8598,
+  "bytes": 3800393,
+  "sha256": "69b61c1379896d204593e6fdd6e410ecb2144ed1443f3ae919e290a519097f71",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 4 (full width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-05.png",
+  "source": "https://framerusercontent.com/images/tWsfEqwAQGOIA7CFgJ6PSdrAJ7c.png",
+  "width": 6000,
+  "height": 4500,
+  "bytes": 7852266,
+  "sha256": "3c4ab5d44f103aa68f88f663880a80e0aaccf068b004906bd6697907e3129ab9",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 5 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-06.png",
+  "source": "https://framerusercontent.com/images/iX9qjDbwyY2UrOG69rcZtCnuQ.png",
+  "width": 3134,
+  "height": 2292,
+  "bytes": 107393,
+  "sha256": "e2ef444c97aab6f225eed220df559a7ba564a23fe21e2bd5aeb2988525dcd93b",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 6 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-07.png",
+  "source": "https://framerusercontent.com/images/aO714U4iV1yrt9KkJlkJZzFlU.png",
+  "width": 1674,
+  "height": 1184,
+  "bytes": 42180,
+  "sha256": "d476c606b0fdb3113a2d0e87087d230dcdb27031894756afb00d19c262624d43",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 7 (full width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-08.png",
+  "source": "https://framerusercontent.com/images/9WbdfUHlRH57IxhEAcF0Zdzw.png",
+  "width": 6336,
+  "height": 4299,
+  "bytes": 760226,
+  "sha256": "bde3cd14a77e105e900d25c5f5807aa92ff71024927815c9331895a5df5bf72f",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 8 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-09.png",
+  "source": "https://framerusercontent.com/images/KvcUYpvlfj9U3mTj3RJEMCstxyg.png",
+  "width": 6336,
+  "height": 4299,
+  "bytes": 151923,
+  "sha256": "c9aac21f96008a4610fba710791bcfb5819a2511c61431d544ae0fd0eb99563e",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 9 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "image",
+  "category": "works",
+  "file": "src/assets/images/works/ta-scan-powered-by-anju/gallery-10.png",
+  "source": "https://framerusercontent.com/images/sZUwW9xcoy9Yy1DvUJOdZvlXNOo.png",
+  "width": 19008,
+  "height": 12897,
+  "bytes": 3474058,
+  "sha256": "8d81ba14a8aab48956e513abf6cd4d0273a64faf6856af5649aaeb065fdcd94e",
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 10 (half width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ]
+ },
+ {
+  "type": "svg",
+  "category": "unused",
+  "file": "assets-source/unused/framer-placeholder-ring-20.svg",
+  "source": "https://framerusercontent.com/images/pGiXYozQ3mE4cilNOItfe2L2fUA.svg",
+  "bytes": 199,
+  "usedIn": [],
+  "liveOn": [
+   "/works"
+  ],
+  "note": "Grey 20px ring requested by Framer’s runtime on /works (a built-in placeholder, never visible in the design). Kept for completeness; not used by the Astro site."
+ },
+ {
+  "type": "svg",
+  "category": "icons",
+  "file": "public/assets/icons/icon-arrow-up-right.svg",
+  "source": "inline on every case study: “Default” data-URI SVG background (viewBox 16.351×16.324)",
+  "bytes": 300,
+  "sha256": "a1cb3aff8012f210fb6614f5de7a49cfaad68336ff1d911c7c59e32f834a9b5b",
+  "usedIn": [
+   "Arrow on “Visit website” links and “Return Home” · works/[slug].astro, 404.astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital",
+   "/works/precision-labs"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "icons",
+  "file": "public/assets/icons/icon-verified-badge.svg",
+  "source": "inline on every case study: “Year” data-URI SVG background (viewBox 15.934×15.787, gradient check badge)",
+  "bytes": 1758,
+  "sha256": "4308c815aadaae54329ca513bae25dbc3b86c393237887b571bcb22a84c4f476",
+  "usedIn": [
+   "Case-study “Verify on contra” label · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/archway-capital",
+   "/works/precision-labs"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "logos",
+  "file": "public/assets/logos/client-contra.svg",
+  "source": "inline on /: Inline SVG sprite #svg10800735780 “Contra” (viewBox 158×30)",
+  "bytes": 4507,
+  "sha256": "eeb0cd58c4282a546c6986809e2bedda4f4fbad84031c4656c05006909f6b674",
+  "usedIn": [
+   "Home “About me” client logo marquee (Contra) · index.astro"
+  ],
+  "liveOn": [
+   "/"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "logos",
+  "file": "public/assets/logos/client-framer.svg",
+  "source": "inline on /: “Framer” data-URI SVG background (viewBox 112×38)",
+  "bytes": 3084,
+  "sha256": "77210a43278be6b34e1bdca3415a9e9f3abd6bb97dc96d409468865bc6e1cc1b",
+  "usedIn": [
+   "Home “About me” client logo marquee (Framer) · index.astro"
+  ],
+  "liveOn": [
+   "/"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "logos",
+  "file": "public/assets/logos/client-reshape-clinic.svg",
+  "source": "inline on /: “Cream_Reshape_Logo” data-URI SVG background (viewBox 117×42)",
+  "bytes": 5387,
+  "sha256": "31d28a4fe0962f0f134ac91f52937e5cb2b42c6048acd9ff7103af4028f6e607",
+  "usedIn": [
+   "Home “About me” client logo marquee (Reshape Clinic) · index.astro"
+  ],
+  "liveOn": [
+   "/"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "logos",
+  "file": "public/assets/logos/client-superphonic.svg",
+  "source": "inline on /: “Vector” data-URI SVG background (viewBox 176×37)",
+  "bytes": 12022,
+  "sha256": "36f8490e606bbcd5b09427dba9f42b8244ff7291cbb6f7de06e40ae0177e266a",
+  "usedIn": [
+   "Home “About me” client logo marquee (Superphonic) · index.astro"
+  ],
+  "liveOn": [
+   "/"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "svg",
+  "category": "logos",
+  "file": "public/assets/logos/client-thousand-faces.svg",
+  "source": "inline on /: “Thousand Faces” data-URI SVG background (viewBox 204×24)",
+  "bytes": 13343,
+  "sha256": "b17bd980d25d0bc24b89f5f94be14ab25d2f1e08aaca04123168e5c357cbb31b",
+  "usedIn": [
+   "Home “About me” client logo marquee (Thousand Faces) · index.astro"
+  ],
+  "liveOn": [
+   "/"
+  ],
+  "note": "Extracted from markup (no downloadable URL); path data verified identical to the live SVG."
+ },
+ {
+  "type": "video",
+  "category": "original",
+  "file": "assets-source/videos/bloomrecep---clinical-ops-cover.mp4",
+  "source": "https://framerusercontent.com/assets/dNoJ2WRKu3o9opQS9yLQN0aXgKg.mp4",
+  "width": 1920,
+  "height": 1088,
+  "duration": 3.0,
+  "bytes": 1468012,
+  "sha256": "979a2dd08718f15609ce7ab3a784a142db1ebbc1abc83cfa373206fe3a4c4a55",
+  "usedIn": [
+   "Quality master for public/assets/videos/bloomrecep---clinical-ops-cover.mp4",
+   "Bloomrecep - Clinical ops: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Bloomrecep - Clinical ops: case-study hero on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/works",
+   "/works/bloomrecep---clinical-ops"
+  ],
+  "note": "Untouched original as served by Framer (not deployed; kept as the quality master)."
+ },
+ {
+  "type": "video",
+  "category": "original",
+  "file": "assets-source/videos/navena-framer-portfolio-cover.mp4",
+  "source": "https://framerusercontent.com/assets/2Iv2lkbIfpZEqX2sRjkQOqlNPGY.mp4",
+  "width": 1920,
+  "height": 1322,
+  "duration": 4.79,
+  "bytes": 1188703,
+  "sha256": "65778f481612b2dfe6baca6ae29ee9a4cd654144811d314f3cfaba378057b074",
+  "usedIn": [
+   "Quality master for public/assets/videos/navena-framer-portfolio-cover.mp4",
+   "Navena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Navena Framer Portfolio: case-study hero on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/navena-framer-portfolio"
+  ],
+  "note": "Untouched original as served by Framer (not deployed; kept as the quality master)."
+ },
+ {
+  "type": "video",
+  "category": "original",
+  "file": "assets-source/videos/ta-scan-powered-by-anju-gallery-01.mp4",
+  "source": "https://framerusercontent.com/assets/rCcQG9XSwhBINWcnnRTaNRxqBw.mp4",
+  "width": 1920,
+  "height": 1080,
+  "duration": 50.3,
+  "bytes": 12848373,
+  "sha256": "3e7d6f1d8cdb442f9d275386e29bd58592f1936bc8b438bced885e16171afabb",
+  "usedIn": [
+   "Quality master for public/assets/videos/ta-scan-powered-by-anju-gallery-01.mp4",
+   "TA Scan - Powered by Anju: gallery item 1 (full width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ],
+  "note": "Untouched original as served by Framer (not deployed; kept as the quality master)."
+ },
+ {
+  "type": "video",
+  "category": "web",
+  "file": "public/assets/videos/bloomrecep---clinical-ops-cover.mp4",
+  "source": "derived from assets-source/videos/bloomrecep---clinical-ops-cover.mp4",
+  "width": 1920,
+  "height": 1088,
+  "bytes": 1468013,
+  "usedIn": [
+   "Bloomrecep - Clinical ops: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Bloomrecep - Clinical ops: case-study hero on /works/bloomrecep---clinical-ops · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/",
+   "/works",
+   "/works/bloomrecep---clinical-ops"
+  ],
+  "derived": true,
+  "note": "Delivery copy used by the site: audio track removed (the video always plays muted), moov atom moved to the front for fast start, video stream copied without re-encoding."
+ },
+ {
+  "type": "video",
+  "category": "web",
+  "file": "public/assets/videos/navena-framer-portfolio-cover.mp4",
+  "source": "derived from assets-source/videos/navena-framer-portfolio-cover.mp4",
+  "width": 1920,
+  "height": 1322,
+  "bytes": 1188704,
+  "usedIn": [
+   "Navena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Navena Framer Portfolio: case-study hero on /works/navena-framer-portfolio · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works",
+   "/works/navena-framer-portfolio"
+  ],
+  "derived": true,
+  "note": "Delivery copy used by the site: audio track removed (the video always plays muted), moov atom moved to the front for fast start, video stream copied without re-encoding."
+ },
+ {
+  "type": "video",
+  "category": "web",
+  "file": "public/assets/videos/ta-scan-powered-by-anju-gallery-01.mp4",
+  "source": "derived from assets-source/videos/ta-scan-powered-by-anju-gallery-01.mp4",
+  "width": 1920,
+  "height": 1080,
+  "bytes": 4047251,
+  "usedIn": [
+   "TA Scan - Powered by Anju: gallery item 1 (full width) on /works/ta-scan-powered-by-anju · works/[slug].astro"
+  ],
+  "liveOn": [
+   "/works/ta-scan-powered-by-anju"
+  ],
+  "derived": true,
+  "note": "Delivery copy used by the site: audio track removed (the video always plays muted), moov atom moved to the front for fast start, re-encoded H.264 CRF 27 (12.8 MB → 4.0 MB)."
+ }
+]

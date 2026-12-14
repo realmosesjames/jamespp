@@ -1,0 +1,15 @@
+---
+/** One stat in the About grid: big Alumni number over an 18px label. */
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+---
+<div class="stat">
+  <dt class="stat-value nowrap">{value}</dt>
+  <dd class="stat-label">{label}</dd>
+</div>
+
+<style>
+  /* dt/dd order is visual order; the number reads first, as on the live site. */
+  .stat { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; padding: 45px 0 25px; }
+  .stat-label { width: 100%; white-space: pre-wrap; overflow-wrap: break-word; } /* long words break in narrow columns (320px), as on live */
+</style>

@@ -1,0 +1,94 @@
+---
+/**
+ * Asset catalogue: every file listed in src/data/assets.json (see ASSETS.md).
+ * Image previews are small WebP thumbnails, so the full-resolution originals are never shipped by this page.
+ */
+import { getImage } from 'astro:assets';
+import Base from '@layouts/Base.astro';
+import assets from '@data/assets.json';
+import { site } from '@data/site';
+import { image } from '@utils/media';
+
+type Asset = {
+  type: 'image' | 'video' | 'svg' | 'font'; category: string; file: string; source: string;
+  width?: number; height?: number; bytes: number; usedIn: string[]; note?: string; derived?: boolean;
+  family?: string; weight?: string; style?: string; subset?: string; licence?: string;
+};
+const all = assets as Asset[];
+const groups = [
+  { key: 'image', title: 'Images' },
+  { key: 'video', title: 'Videos' },
+  { key: 'svg', title: 'Logos and icons (SVG)' },
+  { key: 'font', title: 'Fonts' },
+] as const;
+const mb = (b: number) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.round(b / 1e3)} KB`);
+const deployed = (a: Asset) => !a.file.startsWith('assets-source/');
+const publicUrl = (a: Asset) => '/' + a.file.replace(/^public\//, '');
+
+const previews = new Map<string, string>();
+for (const a of all) {
+  if (a.type === 'image' && a.file.startsWith('src/assets/images/')) {
+    const img = await getImage({ src: image(a.file.replace('src/assets/images/', '')), width: 480, format: 'webp', quality: 70 });
+    previews.set(a.file, img.src);
+  } else if (a.type === 'image' || (a.type === 'svg' && deployed(a))) {
+    previews.set(a.file, publicUrl(a));
+  }
+}
+---
+<Base title={`Assets - ${site.titleSuffix}`} description="Every image, video, font and icon used on the site." noindex>
+  <section class="resources">
+    <h1 class="page-title">Assets</h1>
+    <p class="lead">
+      {all.length} files, catalogued in <code>src/data/assets.json</code> and documented in <code>ASSETS.md</code>.
+      Images are the full-resolution originals. The previews here are small thumbnails.
+    </p>
+    <nav class="jump">
+      {groups.map((g) => <a class="chip" href={`#${g.key}`}>{g.title} ({all.filter((r) => r.type === g.key).length})</a>)}
+    </nav>
+
+    {groups.map((g) => (
+      <section class="group" id={g.key}>
+        <h2 class="section-title">{g.title}</h2>
+        <div class:list={['items', g.key]}>
+          {all.filter((r) => r.type === g.key).map((r) => (
+            <figure class="item">
+              <div class="preview">
+                {previews.get(r.file) ? (
+                  <img src={previews.get(r.file)} alt={r.file.split('/').pop()} loading="lazy" />
+                ) : g.key === 'video' && deployed(r) ? (
+                  <video src={publicUrl(r)} muted loop playsinline preload="none" controls poster={publicUrl(r).replace(/\.mp4$/, '.poster.jpg')}></video>
+                ) : g.key === 'font' ? (
+                  <span class="font-sample" style={`font-family:'${r.family}';font-weight:${r.weight};font-style:${r.style}`}>Aa</span>
+                ) : (
+                  <span class="muted">not deployed</span>
+                )}
+              </div>
+              <figcaption>
+                <code>{r.file}</code>
+                <span class="muted">{r.width ? `${r.width}×${r.height} · ` : ''}{mb(r.bytes)}{r.derived ? ' · derived' : ''}</span>
+                {r.usedIn.length > 0 && <span class="muted">{r.usedIn.join(' / ')}</span>}
+                {r.licence && <span class="muted">{r.licence}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .resources { padding: 220px var(--gutter) 160px; }
+  .lead { margin-top: 20px; max-width: 760px; font-size: 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .group { margin-top: 96px; scroll-margin-top: 40px; }
+  .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; margin-top: 32px; }
+  .items.video { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .item { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .preview { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #161616; border: 1px solid var(--color-line); overflow: hidden; }
+  .preview img, .preview video { width: 100%; height: 100%; object-fit: contain; }
+  .svg .preview img { width: 70%; height: 70%; }
+  .font-sample { font-size: 64px; }
+  figcaption { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+</style>

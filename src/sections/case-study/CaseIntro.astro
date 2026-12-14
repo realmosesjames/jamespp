@@ -1,0 +1,85 @@
+---
+/** Case-study title, meta row (services, industry, year, Contra link) and the "Infos" write-up. */
+import { render } from 'astro:content';
+import PageTitle from '@components/ui/PageTitle.astro';
+import Chip from '@components/ui/Chip.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import type { Work } from '@utils/works';
+
+interface Props { work: Work }
+const { work } = Astro.props;
+const d = work.data;
+const { Content } = await render(work);
+---
+<section class="intro">
+  <PageTitle class="case-title" data-reveal><span>(→)</span> <span class="case-name">{d.title}</span></PageTitle>
+
+  <div class="meta" data-reveal>
+    <p class="scroll muted">Scroll down</p>
+    <dl class="meta-list">
+      <div class="item">
+        <dt class="muted">Services</dt>
+        <dd><ul>{d.services.map((s) => <li>{s}</li>)}</ul></dd>
+      </div>
+      <div class="item">
+        <dt class="muted">Industry</dt>
+        <dd>{d.industry}</dd>
+      </div>
+      <div class="item">
+        <dt class="muted">Year</dt>
+        <dd>{d.year}</dd>
+      </div>
+      <div class="item">
+        <dt class="muted verify"><img src="/assets/icons/icon-verified-badge.svg" alt="" width="16" height="16" /> Verify on contra</dt>
+        <dd><Chip href={d.contraUrl}>Visit Here</Chip></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+{(work.body || d.live) && (
+  <section class="infos" data-reveal>
+    {work.body && (
+      <div class="infos-text">
+        <h2 class="infos-title muted">(→) Infos</h2>
+        <div class="desc body-lg balance"><Content /></div>
+      </div>
+    )}
+    {d.live && <ArrowLink href={d.live.url} label={d.live.label} />}
+  </section>
+)}
+
+<style>
+  /*
+   * Measured on live (1440 / 1024 / 390):
+   * title block 20px under the hero, padding 82px 20px 62px (mobile 20px); title and meta 40px apart;
+   * title "(→)" and name 12px apart in a row (column on mobile), the name in a 720px box;
+   * meta: five equal columns 24px apart, each label/value pair 4px apart (mobile: one column, 24px apart, no "Scroll down").
+   * Infos: padding 100px 20px 60px (mobile 42px 20px 20px); heading and text 82px apart (mobile 32px); link 32px below.
+   */
+  .intro { display: flex; flex-direction: column; gap: 40px; padding: 102px var(--gutter) 62px; }
+  .intro :global(.case-title) { display: flex; column-gap: 12px; row-gap: 12px; }
+  .case-name { width: 720px; max-width: 100%; }
+  .meta { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .meta-list { display: contents; }
+  .item { display: flex; flex-direction: column; gap: 4px; }
+  .verify { display: flex; align-items: center; gap: 8px; }
+  .verify img { width: 16px; height: 16px; }
+
+  .infos { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; padding: 100px var(--gutter) 60px; }
+  .infos-text { display: flex; flex-direction: column; gap: 82px; }
+  .infos-title { font-size: var(--fs-live-link); letter-spacing: var(--ls-live-link); line-height: var(--lh-live-link); text-transform: capitalize; }
+  .desc { color: var(--color-white); display: flex; flex-direction: column; gap: 20px; }
+  .desc :global(p) { text-wrap: balance; }
+  .desc :global(ul) { list-style: disc; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+  .desc :global(a) { text-decoration: underline; text-underline-offset: 4px; }
+
+  @media (max-width: 809.98px) {
+    .intro { padding: 40px var(--gutter) 20px; }
+    .intro :global(.case-title) { flex-direction: column; }
+    .meta { display: flex; flex-direction: column; gap: 24px; }
+    .scroll { display: none; }
+    .infos { padding: 42px var(--gutter) 20px; }
+    .infos-text { gap: 32px; }
+  }
+</style>

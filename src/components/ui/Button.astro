@@ -1,0 +1,18 @@
+---
+/**
+ * Button: the full-width light bar ("Not bad, huh? Let’s show you more →").
+ * Cream fill, near-black 24px text, 56px tall. The original has no hover change, so neither does this.
+ */
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> { href: string; class?: string }
+const { href, class: cls, ...rest } = Astro.props;
+---
+<a class:list={['button', cls]} href={href} {...rest}><span class="nowrap"><slot /></span></a>
+
+<style>
+  .button {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    height: 56px; padding: 10px; background: var(--color-button-bg); color: var(--color-button-fg);
+    font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title);
+  }
+</style>

@@ -1,0 +1,57 @@
+/*
+ * Shared component classes. The Astro components in src/components/ui render these, and pages that
+ * are not yet rebuilt on the components use the same classes directly.
+ */
+
+/* Chip: highlighted text link. Inline (not inline-block) like the original, so the highlight is the
+   glyph box plus 2px/4px padding and the line height comes from the surrounding text. */
+.chip {
+  background: var(--color-chip-bg); color: var(--color-chip-fg);
+  padding: 2px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: color var(--duration-hover) var(--ease-framer), background-color var(--duration-hover) var(--ease-framer);
+}
+a.chip:hover, a:hover > .chip { color: var(--color-chip-fg-hover); }
+.chip--display {
+  font-family: var(--font-display); font-weight: var(--weight-medium);
+  font-size: var(--fs-chip-display); line-height: var(--lh-chip-display); text-transform: uppercase;
+}
+.chip--lg {
+  font-family: var(--font-display); font-weight: var(--weight-regular);
+  font-size: var(--fs-cta-button); line-height: var(--lh-cta-button);
+}
+
+/* Tag: grey pill used for categories, years and service keywords. */
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.tag {
+  display: inline-flex; align-items: center; background: var(--color-dim); color: var(--color-fg);
+  font-family: var(--font-ui); font-feature-settings: var(--features-ui); font-weight: var(--weight-medium);
+  font-size: var(--fs-tag); line-height: var(--lh-tag); white-space: pre;
+  padding: 3px 14px; border-radius: var(--radius-tag);
+}
+
+/* Rule: Framer's 5px divider box with a 1px top border. */
+.rule { height: 5px; border-top: var(--border-hairline) solid var(--color-rule); }
+.rule--subtle { border-top-color: var(--color-line); }
+
+/* Underlined link with ↗ (case-study live link, Return Home, Checkout Work). */
+.arrow-link {
+  position: relative; display: inline-flex; flex-direction: column; padding-bottom: 8px; overflow: hidden;
+  font-size: var(--fs-live-link); letter-spacing: var(--ls-live-link); line-height: var(--lh-live-link);
+  text-transform: capitalize; color: var(--color-fg);
+}
+.arrow-link__row { display: flex; align-items: center; gap: 10px; }
+.arrow-link__window { display: flex; flex-direction: column; gap: 4px; height: 32px; /* measured: 32px at every width */ overflow: hidden; }
+.arrow-link__text { flex: none; transition: transform var(--duration-menu) var(--ease-out); }
+.arrow-link:hover .arrow-link__text { transform: translateY(calc(-1lh - 4px)); }
+.arrow-link img { flex: none; width: 17px; height: 17px; }
+.arrow-link::before, .arrow-link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transition: transform var(--duration-menu) var(--ease-out);
+}
+.arrow-link::after { transform: translateX(-101%); }
+.arrow-link:hover::before { transform: translateX(101%); }
+.arrow-link:hover::after { transform: translateX(0); transition-delay: 0.1s; }
+
+/* Media frame: dark placeholder while an image or video loads. */
+.frame { position: relative; overflow: hidden; background: var(--color-surface-placeholder); }
+.frame > img, .frame > video, .frame > picture > img { width: 100%; height: 100%; object-fit: cover; }

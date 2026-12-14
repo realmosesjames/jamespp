@@ -1,0 +1,23 @@
+---
+/**
+ * A row of tags, 4px apart. `grid` switches to the two-column layout the original uses for service and
+ * card tags on smaller screens: tablet (services only) and mobile.
+ */
+import Tag from './Tag.astro';
+interface Props { tags: string[]; label?: string; class?: string; grid?: 'none' | 'tablet' | 'mobile' }
+const { tags, label, class: cls, grid = 'none' } = Astro.props;
+---
+<ul class:list={['tags', grid !== 'none' && `tags--grid-${grid}`, tags.length > 3 && 'tags--many', cls]} aria-label={label}>
+  {tags.map((t) => <li><Tag>{t}</Tag></li>)}
+</ul>
+<style>
+  li { display: flex; }
+  /* Measured: two columns, 12px apart (4px when there are four tags), rows 12px apart. */
+  @media (max-width: 1199.98px) {
+    .tags--grid-tablet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .tags--grid-tablet.tags--many { column-gap: 4px; }
+  }
+  @media (max-width: 809.98px) {
+    .tags--grid-tablet, .tags--grid-mobile { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 4px; }
+  }
+</style>

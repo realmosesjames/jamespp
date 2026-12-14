@@ -1,0 +1,176 @@
+---
+/**
+ * Fixed navbar (hides on scroll down, returns on scroll up) + Quick Menu overlay.
+ * Desktop: 4 columns. Tablet: time-zone column dropped. Mobile: logo, Herox chip, menu button.
+ */
+import { Image } from 'astro:assets';
+import { image } from '@utils/media';
+import Chip from '@components/ui/Chip.astro';
+import LinkList from '@components/ui/LinkList.astro';
+import { site, navigation, stayConnected, menuLinks } from '@data/site';
+
+const ext = (href: string) => href.startsWith('http');
+---
+<header class="nav" data-nav>
+  <div class="brand">
+    <a href="/" class="logo" aria-label="James Moses, home">
+      <Image src={image(site.logo)} alt="" width={94} height={51} widths={[94, 188]} sizes="94px" loading="eager" />
+    </a>
+    <div class="partner">
+      <Chip variant="display" block href={site.partner.href}>{site.partner.label}</Chip>
+      <p class="label nowrap sub">{site.partner.sub}</p>
+    </div>
+  </div>
+
+  <div class="col tz">
+    <Chip variant="display" block href="/">Homepage</Chip>
+    <div class="tz-info">
+      <p class="label nowrap">Time Zone</p>
+      <p class="tz-line nowrap">{site.timezoneLabel} <time class="clock" data-clock>--:--:--</time></p>
+    </div>
+  </div>
+
+  <LinkList class="col links" as="nav" ariaLabel="Navigation" title="Navigation" links={navigation} />
+  <LinkList class="col links" title="Stay connected" links={stayConnected} />
+
+  <button class="qm-btn" type="button" aria-expanded="false" aria-controls="quick-menu" data-menu-toggle>
+    <span class="qm-icon" aria-hidden="true"><span></span><span></span></span>
+    <span class="qm-label ui"><span class="open">Quick Menu</span><span class="close">Close</span></span>
+  </button>
+</header>
+
+<div class="menu-backdrop" data-menu-backdrop aria-hidden="true"></div>
+<div class="menu-panel" id="quick-menu" role="dialog" aria-modal="true" aria-label="Quick menu" data-menu-panel inert>
+  <nav aria-label="Main">
+    <ul>
+      {menuLinks.map((l) => (
+        <li><a href={l.href} target={ext(l.href) ? '_blank' : undefined} rel={ext(l.href) ? 'noopener' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="menu-mail">
+    <p class="muted">Write me an email</p>
+    <Chip block href={`mailto:${site.email}`}>{site.email}</Chip>
+  </div>
+</div>
+
+<style>
+  /* Measured on the live site: 20px padding, five blocks spread with space-between; link columns are 20% of the content width (280px at 1440), 25% on tablet. */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 30;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 20px var(--gutter); pointer-events: none;
+    transition: transform var(--duration-nav) var(--ease-out);
+  }
+  .nav > * { pointer-events: auto; }
+  :global(body.nav-hidden:not(.menu-open)) .nav { transform: translateY(calc(-1 * var(--nav-h))); }
+  .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .logo :global(img) { width: 94px; height: auto; }
+  .partner { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .col, .nav :global(.col) { width: 20%; }
+  .tz { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .tz-info { display: flex; flex-direction: column; gap: 4px; }
+  .tz-line { display: flex; align-items: center; gap: 10px; }
+  .clock { font-size: var(--fs-clock); line-height: var(--lh-clock); color: var(--color-white); font-variant-numeric: tabular-nums; }
+
+  .qm-btn {
+    z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px; background: none; border: 0;
+    font-weight: var(--weight-regular); font-size: var(--fs-ui); line-height: var(--lh-ui); letter-spacing: var(--ls-ui);
+    color: var(--color-fg);
+  }
+  .qm-icon { position: relative; width: 24px; height: 24px; overflow: hidden; color: var(--color-white); }
+  .qm-icon span { position: absolute; background: currentColor; transition: transform var(--duration-menu) var(--ease-out), opacity var(--duration-nudge); }
+  .qm-icon span:first-child { left: 0; right: 0; top: 11.5px; height: 1px; }
+  .qm-icon span:last-child { top: 0; bottom: 0; left: 11.5px; width: 1px; }
+  :global(body.menu-open) .qm-icon span:last-child { transform: scaleY(0); opacity: 0; }
+  .qm-label { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; height: 16px; overflow: hidden; white-space: pre; text-align: left; }
+  .qm-label > span { transition: transform var(--duration-menu) var(--ease-out); }
+  :global(body.menu-open) .qm-label > span { transform: translateY(-26px); }
+
+  /* Overlay: blurred page behind, panel on the right (desktop/tablet) or full width (mobile). */
+  .menu-backdrop {
+    position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: rgba(10, 10, 10, 0.35);
+    transition: opacity var(--duration-backdrop) var(--ease-out);
+  }
+  .menu-panel {
+    position: fixed; z-index: 25; top: 0; left: 55%; width: 45%; height: 504px;
+    padding: 124px 40px 40px; background: var(--color-bg);
+    display: flex; flex-direction: column; justify-content: space-between;
+    opacity: 0; transform: translateY(-24px); pointer-events: none;
+    transition: opacity var(--duration-menu) var(--ease-out), transform var(--duration-nav) var(--ease-out);
+  }
+  :global(body.menu-open) .menu-backdrop { opacity: 1; pointer-events: auto; }
+  :global(body.menu-open) .menu-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .menu-panel ul { display: flex; flex-direction: column; }
+  .menu-panel li a {
+    display: inline-block; font-family: var(--font-display); font-weight: var(--weight-medium);
+    font-size: var(--fs-menu); line-height: var(--lh-menu); letter-spacing: var(--ls-menu); color: var(--color-fg);
+    transition: color var(--duration-hover), transform var(--duration-menu-item) var(--ease-out);
+  }
+  .menu-panel li a:hover { color: var(--color-white); transform: translateX(6px); }
+  .menu-mail { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  /* Tablet */
+  @media (max-width: 1199.98px) {
+    .tz, .nav :global(.tz) { display: none; }
+    .col, .nav :global(.col) { width: 25%; }
+  }
+  /* Mobile */
+  @media (max-width: 809.98px) {
+    .nav :global(.links), .sub { display: none; }
+    .logo :global(img) { width: 51px; }
+    .menu-panel { left: 0; width: 100%; height: 662px; max-height: 100dvh; padding: 140px 20px 56px; }
+  }
+  /*
+   * Below 360px the partner chip (166px) and the Quick Menu button (142px) no longer fit side by side.
+   * The live site clips the button there; here the brand column shrinks and the chip wraps instead.
+   */
+  @media (max-width: 359.98px) {
+    .brand { flex: 1 1 0; min-width: 0; }
+    .partner { max-width: 100%; }
+    .partner :global(.chip-line) { white-space: normal; }
+    .qm-btn { flex: none; }
+  }
+</style>
+
+<script>
+  import { setScrollEnabled } from '@scripts/smooth-scroll';
+
+  const body = document.body;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+  const panel = document.querySelector<HTMLElement>('[data-menu-panel]')!;
+  const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]')!;
+
+  const setOpen = (open: boolean) => {
+    body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+    setScrollEnabled(!open);
+    if (open) panel.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+  };
+  toggle.addEventListener('click', () => setOpen(!body.classList.contains('menu-open')));
+  backdrop.addEventListener('click', () => setOpen(false));
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && body.classList.contains('menu-open')) { setOpen(false); toggle.focus(); }
+  });
+
+  // Headroom: hide on scroll down, show on scroll up.
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 4) return;
+    body.classList.toggle('nav-hidden', y > lastY && y > 120);
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // Live Lagos clock
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: 'Africa/Lagos',
+  });
+  const tick = () => document.querySelectorAll('[data-clock]').forEach((el) => (el.textContent = fmt.format(new Date())));
+  tick();
+  setInterval(tick, 1000);
+</script>

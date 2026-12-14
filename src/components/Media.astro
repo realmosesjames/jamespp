@@ -1,0 +1,42 @@
+---
+/**
+ * Renders a content media item: optimised <picture> for images (AVIF source, WebP <img> fallback;
+ * every browser that runs this site's JS supports WebP, and PNG/JPEG fallbacks were ~6× the bytes),
+ * or a muted looping <video> that only loads when it nears the viewport.
+ */
+import { Picture } from 'astro:assets';
+import { image, video } from '@utils/media';
+
+interface Props {
+  kind?: 'image' | 'video';
+  src: string;
+  alt?: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { kind = 'image', src, alt = '', sizes, eager = false, class: cls } = Astro.props;
+
+// Originals can be huge (one is 25387px wide), so the plain `src` fallback is capped at 2048px like
+// the srcset; otherwise the build would emit a full-size WebP copy of every original.
+const MAX = 2048;
+let meta, widths: number[] = [], width = 0, height = 0;
+if (kind === 'image') {
+  meta = image(src);
+  width = Math.min(meta.width, MAX);
+  height = Math.round((meta.height * width) / meta.width);
+  widths = [480, 768, 1080, 1440, MAX].filter((w) => w < width);
+  widths.push(width);
+}
+const videoSrc = kind === 'video' ? video(src) : '';
+const poster = videoSrc.replace(/\.mp4$/, '.poster.jpg');
+---
+{kind === 'video' ? (
+  <video class={cls} poster={poster} data-src={videoSrc} src={eager ? videoSrc : undefined}
+    autoplay muted loop playsinline preload={eager ? 'auto' : 'none'} aria-hidden={alt ? undefined : 'true'}
+    aria-label={alt || undefined}></video>
+) : (
+  <Picture src={meta!} alt={alt} width={width} height={height} widths={[...new Set(widths)]} sizes={sizes} formats={['avif']}
+    fallbackFormat="webp" class={cls} loading={eager ? 'eager' : 'lazy'} decoding="async"
+    fetchpriority={eager ? 'high' : undefined} />
+)}

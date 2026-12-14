@@ -1,0 +1,5 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.associations": { "*.css": "css" },
+  "search.exclude": { "dist": true, ".vercel": true, ".astro": true, "assets-source": true }
+}

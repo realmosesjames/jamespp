@@ -1,0 +1,82 @@
+---
+import Base from '@layouts/Base.astro';
+import ProjectCard from '@components/ProjectCard.astro';
+import { getWorks, SERVICE_FILTERS, SERVICE_ALIASES } from '@utils/works';
+import { site } from '@data/site';
+
+const works = await getWorks();
+const jsonLd = [{
+  '@type': 'CollectionPage',
+  name: 'Selected Works',
+  url: `${site.url}/works`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/works/${w.id}`, name: w.data.title })),
+  },
+}];
+---
+<Base title={`Works - ${site.titleSuffix}`} jsonLd={jsonLd}>
+  <section class="works">
+    <h1 class="page-title" data-appear>Selected Works</h1>
+    <nav class="filters" aria-label="Filter projects by service" data-appear style="--delay:.1s">
+      <a href="/works" class="filter" aria-current="true" data-filter="">All works</a>
+      {SERVICE_FILTERS.map((f) => (
+        <a href={`/works?service=${f.slug}`} class="filter" data-filter={f.slug}>{f.label}</a>
+      ))}
+    </nav>
+    <div class="grid" data-works-grid data-aliases={JSON.stringify(SERVICE_ALIASES)}>
+      {works.map((w) => <ProjectCard work={w} variant="compact" heading="h2" />)}
+    </div>
+    <p class="empty muted" data-empty hidden>No projects in this category yet.</p>
+  </section>
+</Base>
+
+<style>
+  /* Measured on live: tabs are 36.8px boxes (4px vertical padding), 16px apart; 50px between card rows. */
+  .works { padding: 220px var(--gutter) 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+  .filter {
+    display: block; padding: 4px 0; line-height: var(--lh-body); color: var(--color-muted);
+    box-shadow: inset 0 -1px 0 transparent; transition: color 0.25s var(--ease-framer), box-shadow 0.25s var(--ease-framer);
+  }
+  .filter:hover { color: var(--color-fg); }
+  .filter[aria-current='true'] { color: var(--color-fg); box-shadow: inset 0 -1px 0 var(--color-fg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; row-gap: 50px; }
+  .empty { margin-top: 24px; }
+  @media (max-width: 809.98px) {
+    .filters { margin-bottom: 15px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  // Filters keep the live site's URL format (/works?service=brand-identity).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-works-grid] .card')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+
+  const apply = (slug: string) => {
+    links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.filter === slug)));
+    let shown = 0;
+    cards.forEach((c) => {
+      const match = !slug || (c.dataset.services ?? '').split(' ').includes(slug);
+      c.hidden = !match;
+      if (match) { shown++; c.classList.add('is-in'); }
+    });
+    empty.hidden = shown > 0;
+  };
+
+  links.forEach((l) =>
+    l.addEventListener('click', (e) => {
+      e.preventDefault();
+      const slug = l.dataset.filter ?? '';
+      history.replaceState(null, '', slug ? `/works?service=${slug}` : '/works');
+      apply(slug);
+    }),
+  );
+  const aliases: Record<string, string> = JSON.parse(document.querySelector<HTMLElement>('[data-works-grid]')!.dataset.aliases ?? '{}');
+  const requested = new URLSearchParams(location.search).get('service') ?? '';
+  const initial = aliases[requested] ?? requested;
+  if (initial !== requested) history.replaceState(null, '', `/works?service=${initial}`);
+  apply(initial);
+</script>

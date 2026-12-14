@@ -1,0 +1,115 @@
+---
+/**
+ * Home hero (two Framer sections): portrait flip-book, fitted headline, tagline row and the first intro
+ * line, one viewport tall on desktop and phones; then the rest of the intro copy.
+ */
+import { Image } from 'astro:assets';
+import FitText from '@components/FitText.astro';
+import { image } from '@utils/media';
+import { site, hero } from '@data/site';
+
+const [lead, ...more] = hero.intro;
+const body = more.slice(0, -1);
+const closing = more.at(-1);
+---
+<section class="hero">
+  <div class="top">
+    <div class="photo" data-appear style="--delay:.1s">
+      <div class="flipbook" data-flipbook aria-hidden="true">
+        {hero.photos.map((p, i) => (
+          <Image src={image(p)} alt="" width={203} height={233} widths={[203, 406]} sizes="(max-width: 1199px) 162px, 203px"
+            fit="cover" class={i === 0 ? 'on' : ''} loading="eager" fetchpriority={i === 0 ? 'high' : 'low'} />
+        ))}
+      </div>
+      <p class="eyebrow balance">{hero.eyebrow}</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <h1 class="sr-only">James Moses, nocode / digital designer</h1>
+    <div class="head">
+      <div class="headline" data-appear style="--delay:.2s">
+        <FitText viewBox="0 0 1162.9 111" size={110.935} weight={500} letterSpacing="0.1px"
+          color="var(--color-heading)" label="Nocode / Digital Designer" aria-hidden="true">
+          (→)&nbsp;&nbsp;&nbsp;{hero.headline}
+        </FitText>
+      </div>
+      <div class="tagline-row" data-appear style="--delay:.3s">
+        <p class="balance"><span class="strong">{hero.taglineStrong}</span> {hero.tagline}</p>
+        <p class="audience balance">{hero.audience}</p>
+      </div>
+    </div>
+
+    <div class="intro">
+      <div class="badge" data-appear style="--delay:.4s">
+        <Image src={image(site.badge)} alt="Not another Framer developer" width={258} widths={[258, 516]} sizes="(max-width: 809px) 203px, (max-width: 1199px) 164px, 258px" />
+      </div>
+      <p class="copy body-lg balance" data-appear style="--delay:.3s">{lead}</p>
+    </div>
+  </div>
+</section>
+
+<section class="hero-more">
+  <div class="intro">
+    <span class="badge-slot" aria-hidden="true"></span>
+    <div class="copy body-lg">
+      <!-- One paragraph with a blank line, as in the original (this also keeps its line wrapping). -->
+      <p class="balance" data-reveal>{body.map((t, i) => (i ? <><br /><br />{t}</> : t))}</p>
+      <p class="balance" data-reveal style="--delay:.05s">{closing}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Desktop: one viewport tall, content pinned to the bottom, anything taller clipped (as on the live site). */
+  .hero {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    height: 100vh; padding-top: 160px; overflow: clip;
+  }
+  .top { display: flex; flex-direction: column; align-items: flex-end; padding-right: var(--gutter); }
+  .photo { display: flex; flex-direction: column; gap: 24px; width: 203px; }
+  .flipbook { position: relative; width: 100%; aspect-ratio: 203 / 233; overflow: hidden; background: var(--color-surface-placeholder); }
+  .flipbook :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+  .flipbook :global(img.on) { visibility: visible; }
+  .eyebrow { color: var(--color-eyebrow); }
+
+  .bottom { display: flex; flex-direction: column; justify-content: flex-end; gap: 120px; padding: 0 var(--gutter) 40px; }
+  .head { display: flex; flex-direction: column; gap: 80px; }
+  .headline { color: var(--color-heading); }
+  .tagline-row { display: flex; justify-content: space-between; }
+
+  .intro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 40px; align-items: start; }
+  .badge :global(img) { width: 258px; height: auto; }
+  .copy { grid-column: 2 / span 2; max-width: var(--measure-copy); }
+
+  .hero-more { padding: 20px var(--gutter) 40px; }
+  .hero-more .copy { display: flex; flex-direction: column; gap: 20px; }
+
+  @media (max-width: 1199.98px) {
+    .hero { height: auto; }
+    .photo { width: 120px; }
+    .badge :global(img) { width: 164px; }
+    .copy { max-width: none; }
+  }
+
+  @media (max-width: 809.98px) {
+    .hero { height: 100vh; gap: 40px; }
+    .top { padding-left: 32px; }
+    .photo { width: 100%; align-items: flex-start; }
+    .flipbook { width: 162px; }
+    .bottom { gap: 40px; }
+    .head { gap: 24px; }
+    .tagline-row { flex-direction: column; gap: 40px; }
+    .audience { display: none; }
+    .intro { display: flex; flex-direction: column; gap: 40px; }
+    .badge :global(img) { width: 203px; }
+    .badge-slot { height: 63px; }
+    /* Measured at 768: the copy keeps its 620px measure on phones and small tablets in portrait. */
+    .copy { max-width: var(--measure-copy); }
+  }
+</style>
+
+<script>
+  import { initFlipbook } from '@scripts/flipbook';
+  initFlipbook();
+</script>

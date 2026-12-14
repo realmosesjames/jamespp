@@ -1,0 +1,31 @@
+---
+/** Home "Creative brands I've helped": the featured case studies as cards, then a link to /works. */
+import ProjectCard from '@components/ProjectCard.astro';
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import Button from '@components/ui/Button.astro';
+import { getWorks } from '@utils/works';
+
+const featured = (await getWorks()).filter((w) => w.data.featured);
+---
+<section class="projects" id="project">
+  <SectionHeading class="projects-title" data-reveal>Creative brands I've helped</SectionHeading>
+  <div class="grid">
+    {featured.map((w) => <ProjectCard work={w} />)}
+  </div>
+  <Button href="/works" class="more" data-reveal>Not bad, huh? Let’s show you more →</Button>
+</section>
+
+<style>
+  /* Measured: 82px section padding, heading 82px above the grid, 32px gaps, button 64px below the cards. */
+  .projects { display: flex; flex-direction: column; gap: 82px; padding: 82px var(--gutter); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .projects :global(.more) { margin-top: -18px; }
+
+  @media (max-width: 809.98px) {
+    .projects { gap: 20px; padding: 40px var(--inset); }
+    .projects :global(.more) { display: none; }
+    /* Hidden on phones like the live site, but kept for screen readers (heading order). */
+    .projects :global(.projects-title) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

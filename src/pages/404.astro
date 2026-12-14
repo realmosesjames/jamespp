@@ -1,0 +1,19 @@
+---
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import ArrowLink from '@components/ui/ArrowLink.astro';
+import { site } from '@data/site';
+---
+<Base title={`Page not found - ${site.titleSuffix}`} description="This page does not exist." noindex>
+  <section class="not-found">
+    <!-- The live site renders this heading in an invisible colour; here it is visible (documented deviation, MIGRATION.md §16). -->
+    <PageTitle class="nf-title">Page not found</PageTitle>
+    <ArrowLink href="/" label="Return home" />
+  </section>
+</Base>
+
+<style>
+  /* Measured on live: 220px top padding, page-title heading full width, the link centred 40px below; the footer follows. */
+  .not-found { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 220px var(--gutter) 0; }
+  .not-found :global(.nf-title) { align-self: stretch; }
+</style>

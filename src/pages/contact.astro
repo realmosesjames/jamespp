@@ -1,0 +1,96 @@
+---
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import Field from '@components/ui/Field.astro';
+import { site } from '@data/site';
+---
+<Base title={`Contact - ${site.titleSuffix}`}
+  description="Tell James Moses about your project: Framer websites, brand identity and creative direction for B2B SaaS and venture-backed teams."
+  jsonLd={[{ '@type': 'ContactPage', name: 'Contact', url: `${site.url}/contact`, about: { '@id': `${site.url}/#person` } }]}>
+  <section class="contact">
+    <PageTitle data-appear>Got an idea we can explore?</PageTitle>
+
+    <!--
+      Posts to the Vercel function at /api/contact, which emails the message through Resend.
+      Without JavaScript the function answers with a redirect back here (?sent=1 or ?error=…);
+      with JavaScript the form submits in place and shows the status below the button.
+    -->
+    <form class="form" id="contact-form" method="post" action="/api/contact" data-appear style="--delay:.15s">
+      <Field label="Name" name="name" type="text" required maxlength="120" autocomplete="name" />
+      <Field label="Email" name="email" type="email" required maxlength="200" autocomplete="email" />
+      <Field label="Message" name="message" multiline required maxlength="5000" />
+      <!-- Honeypot: hidden from people and screen readers; bots tend to fill it. -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <button type="submit">Submit</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</Base>
+
+<style>
+  /*
+   * Measured on live: 220px top padding, title and form 48px apart, the section at least one screen tall;
+   * the 540px form sits flush right (full width on mobile); fields 20px apart, then "Submit" 20px below.
+   */
+  .contact { display: flex; flex-direction: column; gap: 48px; min-height: 100vh; padding: 220px var(--gutter) 0; }
+  .form { align-self: flex-end; width: 540px; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .form :global(.field) { align-self: stretch; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  button {
+    padding: 0; background: none; border: 0; cursor: pointer;
+    font: var(--weight-medium) var(--fs-body) / var(--lh-body) var(--font-body); font-feature-settings: var(--features-text);
+    color: var(--color-fg); transition: color var(--duration-hover) var(--ease-framer);
+  }
+  button:hover { color: var(--color-muted); }
+  button[disabled] { opacity: 0.5; }
+  .status { min-height: 1.6em; color: var(--color-muted); }
+  .status:empty { display: none; }
+  .status.ok { color: var(--color-fg); }
+  .status.err { color: var(--color-error); }
+
+  @media (max-width: 809.98px) {
+    .form { align-self: stretch; width: auto; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('form-status')!;
+  const button = form.querySelector('button')!;
+
+  const show = (msg: string, kind: 'ok' | 'err' | '') => {
+    status.textContent = msg;
+    status.className = `status ${kind}`;
+  };
+
+  // Result of a no-JS submission (the function redirected back here).
+  const params = new URLSearchParams(location.search);
+  if (params.has('sent')) show('Thanks, your message is on its way. I will reply within a day or two.', 'ok');
+  else if (params.has('error')) show('Sorry, your message could not be sent. Please email me instead.', 'err');
+  if (params.has('sent') || params.has('error')) history.replaceState(null, '', location.pathname);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    button.disabled = true;
+    show('Sending…', '');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'send failed');
+      form.reset();
+      show('Thanks, your message is on its way. I will reply within a day or two.', 'ok');
+    } catch (err) {
+      const msg = err instanceof Error && err.message !== 'send failed' && err.message !== 'Failed to fetch'
+        ? err.message : 'Sorry, your message could not be sent. Please email me instead.';
+      show(msg, 'err');
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

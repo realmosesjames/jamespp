@@ -1,0 +1,13 @@
+---
+/** Availability dot: an 8px green dot centred on a 12px translucent green halo. */
+interface Props { class?: string }
+---
+<span class:list={['status-dot', Astro.props.class]} aria-hidden="true"><span></span></span>
+
+<style>
+  .status-dot {
+    position: relative; display: inline-flex; flex: none; justify-content: center; align-items: center;
+    width: 12px; height: 12px; border-radius: var(--radius-dot); background: var(--color-status-halo);
+  }
+  .status-dot > span { width: 8px; height: 8px; border-radius: var(--radius-dot); background: var(--color-status); }
+</style>

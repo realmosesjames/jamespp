@@ -1,0 +1,20 @@
+---
+/**
+ * Live link with a ↗ arrow (case-study "Visit website", 404 "Return Home").
+ * Measured on live: text and 17px arrow 10px apart, 8px under the text to a 1px line, text window clipped to one line.
+ * Hover: the label rolls up to an identical copy and the underline sweeps out to the right while a new one enters from the left.
+ */
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> { href: string; class?: string; label: string }
+const { href, class: cls, label, ...rest } = Astro.props;
+const external = href.startsWith('http');
+---
+<a class:list={['arrow-link', cls]} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} {...rest}>
+  <span class="arrow-link__row">
+    <span class="arrow-link__window">
+      <span class="arrow-link__text">{label}</span>
+      <span class="arrow-link__text" aria-hidden="true">{label}</span>
+    </span>
+    <img src="/assets/icons/icon-arrow-up-right.svg" alt="" width="17" height="17" />
+  </span>
+</a>

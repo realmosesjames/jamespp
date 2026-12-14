@@ -1,0 +1,33 @@
+---
+/** Home "What can JM/MO do for you": sticky title beside the numbered service list. */
+import SectionHeading from '@components/ui/SectionHeading.astro';
+import ServiceItem from '@components/ServiceItem.astro';
+import { services } from '@data/site';
+---
+<section class="services" id="approach">
+  <div class="inner">
+    <div class="side"><SectionHeading>What can JM/MO do for you</SectionHeading></div>
+    <ol class="list">
+      {services.map((s, i) => (
+        <ServiceItem index={i + 1} title={s.title} body={s.body} tags={s.tags} tagGap={i >= 3 ? 12 : 32} />
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Measured: 82/42px padding, two 668px columns 20px apart; rows share the tallest item's height. */
+  .services { padding: 82px var(--inset); }
+  .inner { display: flex; gap: 20px; align-items: flex-start; }
+  .side, .list { flex: 1 1 0; min-width: 0; }
+  .side { position: sticky; top: 160px; }
+  .list { display: grid; grid-auto-rows: 1fr; row-gap: 32px; }
+  .list :global(.service) { align-self: start; }
+
+  @media (max-width: 809.98px) {
+    .services { padding: 32px var(--inset); }
+    .inner { flex-direction: column; gap: 40px; }
+    .side { position: static; }
+    .side, .list { flex: none; width: 100%; }
+  }
+</style>

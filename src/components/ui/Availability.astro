@@ -1,0 +1,18 @@
+---
+/** "Digital Nomad / Hire me (Available …)" with the status dot, as in the fixed status bar and the mobile footer. */
+import StatusDot from './StatusDot.astro';
+import { site } from '@data/site';
+interface Props { class?: string }
+---
+<p class:list={['availability', Astro.props.class]}>
+  <span class="text"><span class="muted">Digital Nomad /</span> {site.availability}</span>
+  <StatusDot />
+</p>
+
+<style>
+  .availability {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: var(--weight-regular); font-size: var(--fs-status); line-height: var(--lh-status);
+    letter-spacing: var(--ls-status); color: var(--color-white); white-space: pre;
+  }
+</style>

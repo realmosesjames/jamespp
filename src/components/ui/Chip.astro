@@ -1,0 +1,37 @@
+---
+/**
+ * Chip: the original's highlighted text link (light grey highlight, dark text that dims on hover).
+ *
+ * The highlight is inline, as on the live site: it hugs the glyphs with 2px/4px padding and takes its
+ * line height from the surrounding text. `block` wraps it in its own line box with the variant's
+ * line height (26px display, 28.8px text, 33.6px large), which is how Framer lays out each chip.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+  href?: string;
+  /** text: Cabinet 16px. display: Alumni 20px uppercase (column headers). lg: Alumni 28px (CTA buttons). */
+  variant?: 'text' | 'display' | 'lg';
+  block?: boolean;
+  class?: string;
+}
+const { href, variant = 'text', block = false, class: cls, ...rest } = Astro.props;
+const external = href?.startsWith('http');
+const El = href ? 'a' : 'span';
+const linkAttrs = href ? { href, target: external ? '_blank' : undefined, rel: external ? 'noopener' : undefined } : {};
+const chip = { class: ['chip', variant !== 'text' && `chip--${variant}`, !block && cls].filter(Boolean).join(' ') };
+---
+{block ? (
+  <span class:list={['chip-line', `chip-line--${variant}`, cls]}>
+    <El {...chip} {...linkAttrs} {...rest}><slot /></El>
+  </span>
+) : (
+  <El {...chip} {...linkAttrs} {...rest}><slot /></El>
+)}
+
+<style>
+  .chip-line { display: block; white-space: pre; }
+  .chip-line--text { font-size: var(--fs-body); line-height: var(--lh-body); }
+  .chip-line--display { font-family: var(--font-display); font-size: var(--fs-chip-display); line-height: var(--lh-chip-display); }
+  .chip-line--lg { font-family: var(--font-display); font-size: var(--fs-cta-button); line-height: var(--lh-cta-button); }
+</style>

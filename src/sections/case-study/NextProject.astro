@@ -1,0 +1,29 @@
+---
+/** "Next Project": the following case study as a feature card (same card as the home page). */
+import ProjectCard from '@components/ProjectCard.astro';
+import type { Work } from '@utils/works';
+
+interface Props { next: Work }
+const { next } = Astro.props;
+---
+<section class="next">
+  <div class="head"><h2 class="cta-title next-title">Next Project</h2></div>
+  <ProjectCard class="next-card" work={next} sizes="(max-width: 809px) 100vw, 50vw"
+    tags={['Creative Direction', 'Web design', 'Framer']} />
+</section>
+
+<style>
+  /*
+   * Measured: a row 20px apart with 20px top padding, centred vertically; the card is half of (width − 60px)
+   * (690px at 1440, 482px at 1024) and sits flush right; the heading fills the rest with 20px side padding.
+   * Mobile: a column 20px apart, padding 20px 12px 0, heading inset a further 20px.
+   */
+  .next { display: flex; align-items: center; gap: 20px; padding-top: 20px; }
+  .head { flex: 1; min-width: 0; padding: 0 var(--gutter); }
+  .next :global(.next-card) { flex: none; width: calc((100% - 60px) / 2); }
+
+  @media (max-width: 809.98px) {
+    .next { flex-direction: column; align-items: stretch; padding: 20px var(--inset) 0; }
+    .next :global(.next-card) { width: 100%; }
+  }
+</style>

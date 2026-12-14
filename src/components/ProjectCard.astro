@@ -1,0 +1,64 @@
+---
+import Media from './Media.astro';
+import TagList from './ui/TagList.astro';
+import type { Work } from '@utils/works';
+import { serviceSlug } from '@utils/works';
+
+interface Props {
+  work: Work;
+  variant?: 'feature' | 'compact';
+  sizes?: string;
+  /** Heading level for the title: h3 under a section h2 (home), h2 directly under the page h1 (works). */
+  heading?: 'h2' | 'h3';
+  /** Same tags at every width (the case-study "Next Project" card). By default desktop and mobile differ, as on the home page. */
+  tags?: string[];
+  class?: string;
+}
+const { work, variant = 'feature', sizes = '(max-width: 809px) 100vw, 50vw', heading: H = 'h3', tags, class: cls } = Astro.props;
+const d = work.data;
+const cover = variant === 'feature' ? (d.homeCover ?? d.cover) : d.cover;
+---
+<a class:list={['card', variant, cls]} href={`/works/${work.id}`} data-cursor="explore" data-reveal
+   data-services={d.services.map(serviceSlug).join(' ')}>
+  <div class="frame">
+    <Media kind={cover.kind} src={cover.src} alt={`${d.title} project cover`} sizes={sizes} />
+  </div>
+  {variant === 'feature' ? (
+    <div class="info">
+      <div class="heading">
+        <H class="title">{d.title}</H>
+        <p class="tagline">{d.tagline}</p>
+      </div>
+      <TagList class="desktop-tags" label="Project details" tags={tags ?? [d.category, String(d.year), 'Brand/ Website / Framer']} />
+      <TagList class="mobile-tags" grid="mobile" label="Project details" tags={tags ?? ['Creative Direction', 'Web design', 'Framer']} />
+    </div>
+  ) : (
+    <div class="info compact-info">
+      <H class="title">{d.title}</H>
+      <p class="muted">{d.year}</p>
+    </div>
+  )}
+</a>
+
+<style>
+  /* Measured: media and info 24px apart; title and tagline 4px apart; tags 24px below; 24px bottom padding. */
+  .card { display: flex; flex-direction: column; }
+  .feature { gap: 24px; }
+  .feature .frame { aspect-ratio: 684 / 420.6; }
+  .compact .frame { aspect-ratio: 4 / 3; }
+  .frame :global(img), .frame :global(video) { transition: transform var(--duration-zoom) var(--ease-out); }
+  .card:hover .frame :global(img), .card:hover .frame :global(video) { transform: scale(1.02); }
+  .info { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 24px; }
+  .heading { display: flex; flex-direction: column; gap: 4px; }
+  .title { font-size: var(--fs-title); line-height: var(--lh-title); letter-spacing: var(--ls-title); color: var(--color-white); white-space: pre-wrap; }
+  .tagline { white-space: pre-wrap; }
+  .info :global(.mobile-tags) { display: none; }
+  .compact-info { margin-top: 10px; padding: 0; gap: 0; }
+  .compact .title { font-family: var(--font-ui); font-feature-settings: var(--features-ui); font-weight: 400; font-size: 16px; line-height: 1.3; letter-spacing: -0.04em; color: var(--color-fg); }
+  .compact .muted { line-height: 1.8; }
+  .card[hidden] { display: none; }
+  @media (max-width: 809.98px) {
+    .info :global(.desktop-tags) { display: none; }
+    .info :global(.mobile-tags) { display: grid; align-self: stretch; }
+  }
+</style>

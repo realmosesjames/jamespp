@@ -1,0 +1,11 @@
+/*
+ * Global stylesheet, imported once by src/layouts/Base.astro (every page inherits it).
+ * Order matters: tokens → fonts → element defaults → text styles → shared components → layout → motion.
+ */
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';
+@import './typography.css';
+@import './components.css';
+@import './layout.css';
+@import './motion.css';

@@ -1,0 +1,39 @@
+---
+/**
+ * Text scaled to fill its container width, the way Framer's "fit text" works:
+ * the text is laid out at a fixed size inside an SVG whose viewBox matches the
+ * text's natural box, so the SVG scales it to whatever width the container has.
+ */
+interface Props {
+  viewBox: string;          // natural width/height of the text at `size`, e.g. "0 0 1162.9 111"
+  size: number;             // font size in viewBox units
+  weight?: number;
+  letterSpacing?: string;
+  lineHeight?: string;
+  color?: string;
+  as?: 'h1' | 'h2' | 'p';
+  label: string;            // accessible text
+  class?: string;
+  [key: string]: unknown;
+}
+const {
+  viewBox, size, weight = 400, letterSpacing = 'normal', lineHeight = '1', color = 'currentColor',
+  as: Tag = 'p', label, class: cls, ...rest
+} = Astro.props;
+---
+<svg class:list={['fit', cls]} viewBox={viewBox} role="img" aria-label={label} {...rest}>
+  <foreignObject width="100%" height="100%" style="overflow:visible">
+    <Tag class="fit-text" aria-hidden="true"
+      style={`font-size:${size}px;font-weight:${weight};letter-spacing:${letterSpacing};line-height:${lineHeight};color:${color}`}>
+      <slot />
+    </Tag>
+  </foreignObject>
+</svg>
+
+<style>
+  .fit { width: 100%; height: auto; overflow: visible; }
+  .fit-text {
+    margin: 0; white-space: nowrap; font-family: var(--font-display); font-feature-settings: 'ss07' on;
+    text-transform: uppercase;
+  }
+</style>

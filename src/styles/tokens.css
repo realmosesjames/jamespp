@@ -1,0 +1,190 @@
+/*
+ * Design tokens for the James Moses site, recreated from the original Framer build.
+ *
+ * Every value is either a Framer `--token-*` variable or a computed style measured on the live site
+ * (MIGRATION.md §4–§8; re-measured Dec 2026). Values marked "estimate" come from motion that can only
+ * be sampled, not read. Nothing here is new: if the original doesn't have it, there is no token for it.
+ *
+ * Two layers:
+ *   1. Palette: raw colours, named by appearance. Don't use these in components.
+ *   2. Semantic: what a colour is for. Components use only these.
+ */
+
+:root {
+  /* ── 1. Palette ─────────────────────────────────────────────────────────────── */
+  --palette-ink-950: #0a0a0a;        /* page background */
+  --palette-ink-900: #141414;        /* media placeholder while an image or video loads */
+  --palette-ink-850: #1a1a1a;        /* text on light chips */
+  --palette-stone-600: #595757;      /* tag fill, chip hover text, "(Scroll for more)" */
+  --palette-stone-400: #9b9b9b;      /* labels */
+  --palette-stone-200: #dadada;      /* chip highlight */
+  --palette-cream-100: #e0deda;      /* display headings */
+  --palette-cream-200: #e1ded5;      /* body text, light button */
+  --palette-cream-50: #eae8e4;       /* hero eyebrow */
+  --palette-white: #ffffff;
+  --palette-white-a08: rgba(255, 255, 255, 0.08);
+  --palette-white-a15: rgba(255, 255, 255, 0.15);
+  --palette-cream-a35: rgba(225, 222, 213, 0.35);
+  --palette-red-600: #d90000;
+  --palette-green-600: #00b80c;
+  --palette-green-a20: rgba(0, 189, 22, 0.2);
+
+  /* ── 2. Semantic colours ────────────────────────────────────────────────────── */
+  --color-bg: var(--palette-ink-950);
+  --color-surface-placeholder: var(--palette-ink-900);
+  --color-fg: var(--palette-cream-200);             /* default text */
+  --color-white: var(--palette-white);              /* emphasis text, titles */
+  --color-heading: var(--palette-cream-100);        /* display headings, section titles */
+  --color-eyebrow: var(--palette-cream-50);
+  --color-muted: var(--palette-stone-400);          /* labels: "Time Zone", "Services", years */
+  --color-dim: var(--palette-stone-600);            /* tag fill, scroll hint */
+
+  --color-chip-bg: var(--palette-stone-200);        /* highlighted text links ("chips") */
+  --color-chip-fg: var(--palette-ink-850);
+  --color-chip-fg-hover: var(--palette-stone-600);  /* measured: chips darken their text on hover */
+  --color-button-bg: var(--palette-cream-200);      /* the full-width "Not bad, huh?" button */
+  --color-button-fg: var(--palette-ink-950);
+
+  --color-line: var(--palette-white-a08);           /* subtle hairlines: About top rule, underline tracks */
+  --color-rule: var(--palette-stone-200);           /* measured: rules under service titles, stats, testimonial people */
+  --color-line-strong: var(--palette-cream-a35);    /* case-study and works-page rules */
+  --color-field-line: var(--palette-white-a15);     /* form field underline at rest */
+  --color-field-line-focus: var(--palette-cream-200);
+
+  --color-accent: var(--palette-red-600);           /* custom cursor and EXPLORE bubble */
+  --color-status: var(--palette-green-600);         /* availability dot */
+  --color-status-halo: var(--palette-green-a20);
+  --color-wordmark: var(--palette-white);           /* footer "JAMES MOSES®", drawn at --opacity-wordmark */
+  --opacity-wordmark: 0.08;
+  --color-error: #ff6b6b;                           /* form error message (no equivalent on the live site) */
+
+  /* Keyboard focus. The original shows no focus style at all; a visible ring is kept for accessibility. */
+  --color-focus: var(--palette-red-600);
+
+  /* ── Typography ─────────────────────────────────────────────────────────────── */
+  /* Fallback is plain sans-serif, as on the original: glyphs the fonts lack (→, 🇳🇬) come from it. */
+  --font-display: 'Alumni Sans', sans-serif;  /* headlines, titles, chips, stats */
+  --font-body: 'Cabinet Grotesk', sans-serif;      /* body copy, labels, links */
+  --font-ui: 'Inter', sans-serif;                  /* tags, works-grid titles, Quick Menu, form fields */
+  /* OpenType features, as Framer applies them (measured per element on the live site). */
+  --features-text: 'ss07';                                    /* Cabinet Grotesk and Alumni Sans text */
+  --features-ui: 'blwf', 'cv03', 'cv04', 'cv09', 'cv11';      /* Inter text; also on section-title H2s */
+  --features-none: normal;                                    /* stat numbers and labels */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Type scale: size / line-height / letter-spacing, desktop ≥1200. Overridden per breakpoint below. */
+  --fs-wordmark: 296.642px;  --lh-wordmark: 0.8;    --ls-wordmark: -0.04em; /* SVG-fitted to the page width */
+  --fs-page-title: 88px;     --lh-page-title: 1.15; --ls-page-title: -3.52px;
+  --fs-cta-title: 64px;      --lh-cta-title: 1.15;
+  --fs-stat: 55px;           --lh-stat: 0.85;       --ls-stat: -1.65px;
+  --fs-section: 36px;        --lh-section: 1;       --ls-section: 0.1px;
+  --fs-menu: 36px;           --lh-menu: 1;          --ls-menu: -1.44px;
+  --fs-live-link: 32px;      --lh-live-link: 1.2;   --ls-live-link: -0.64px;
+  --fs-subtitle: 32px;       --lh-subtitle: 1;                          /* "Approach" */
+  --fs-cta-button: 28px;     --lh-cta-button: 1.2;
+  --fs-title: 24px;          --lh-title: 1.5;       --ls-title: -0.96px; /* card titles, service names, quotes */
+  --fs-body-lg: 24px;        --lh-body-lg: 1.5;     --ls-body-lg: -0.96px;
+  --fs-chip-display: 20px;   --lh-chip-display: 1.3;
+  --fs-stat-label: 18px;     --lh-stat-label: 1;
+  --fs-body: 16px;           --lh-body: 1.8;
+  --fs-status: 16px;         --lh-status: 1.4;      --ls-status: -0.64px; /* "Hire me (Available …)" */
+  --fs-ui: 16px;             --lh-ui: 1;            --ls-ui: -0.64px;    /* Quick Menu label */
+  --fs-tag: 16px;            --lh-tag: 1;
+  --fs-field: 16px;          --lh-field: 1.2;       /* Inter 400 */
+  --fs-clock: 15px;          --lh-clock: 1;
+
+  /* ── Spacing ────────────────────────────────────────────────────────────────── */
+  /* Recurring steps. Framer layouts are absolute, so one-off measured offsets stay literal in components. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-15: 60px;
+  --space-30: 120px;
+
+  /* ── Layout ─────────────────────────────────────────────────────────────────── */
+  --gutter: 20px;              /* page edge padding */
+  --inset: 42px;               /* left inset of services, about, testimonials, approach */
+  --container: calc(100vw - 2 * var(--gutter)); /* fluid content width: 1400px at 1440 */
+  --measure-intro: 500px;      /* hero intro paragraph */
+  --measure-copy: 620px;       /* service and approach copy */
+  --measure-about: 690px;      /* about column, next-project card */
+  --measure-case: 940px;       /* case-study description */
+  --form-width: 540px;         /* contact form column */
+  --nav-h: 170px;              /* how far the navbar slides away on scroll */
+  --status-bottom: 42px;       /* fixed status bar distance from the viewport bottom */
+
+  /* ── Radii ──────────────────────────────────────────────────────────────────── */
+  /* Square corners everywhere else. */
+  --radius-tag: 2px;
+  --radius-photo: 3px;         /* About photo */
+  --radius-pill: 42px;         /* testimonial avatars */
+  --radius-round: 50%;         /* status dot, cursor */
+  --radius-dot: 6px;           /* availability dot and its halo */
+
+  /* ── Borders ────────────────────────────────────────────────────────────────── */
+  --border-hairline: 1px;
+
+  /* ── Shadows ────────────────────────────────────────────────────────────────── */
+  /* The original has no shadows (no box-shadow or text-shadow on any page). Keep it that way. */
+  --shadow-none: none;
+  /* The availability dot's halo is a 12px disc behind the dot, not a shadow (see StatusDot.astro). */
+
+  /* ── Motion ─────────────────────────────────────────────────────────────────── */
+  --ease-framer: cubic-bezier(0.12, 0.23, 0.5, 1);  /* measured: Framer's default on chip colour changes */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);        /* estimate: appear, reveal, menu, media zoom */
+  --duration-hover: 0.2s;      /* measured: chip colour change */
+  --duration-nudge: 0.3s;      /* arrow nudge, icon fade */
+  --duration-cursor: 0.35s;    /* cursor growing into the EXPLORE bubble */
+  --duration-menu-item: 0.4s;  /* Quick Menu link nudge, scroll-hint fade */
+  --duration-menu: 0.45s;      /* Quick Menu panel and label */
+  --duration-backdrop: 0.5s;   /* Quick Menu blur */
+  --duration-nav: 0.6s;        /* navbar hide/show, menu panel slide */
+  --duration-reveal: 1s;       /* scroll reveal (estimate) */
+  --duration-appear: 1.2s;     /* load-in, measured over ~1.2s */
+  --duration-zoom: 1.2s;       /* card image zoom on hover */
+  --duration-marquee: 28s;     /* client-logo loop (estimate) */
+  --duration-flipbook: 500ms;  /* measured: hero photos, hard cuts */
+  --reveal-distance: 60px;     /* estimate */
+  --appear-distance: 180px;    /* measured */
+
+  /*
+   * ── Breakpoints ──────────────────────────────────────────────────────────────
+   * Framer's defaults, confirmed from its @media rules. Custom properties can't be used inside
+   * @media, so every stylesheet writes these literally:
+   *   tablet:  @media (max-width: 1199.98px)   → 810–1199px
+   *   mobile:  @media (max-width: 809.98px)    → up to 809px
+   * The same values are exported for scripts from src/styles/breakpoints.ts.
+   */
+}
+
+@media (max-width: 1199.98px) {
+  :root {
+    --fs-page-title: 64px;  --ls-page-title: -2.56px;
+    --fs-cta-title: 56px;
+    --fs-live-link: 24px;   --ls-live-link: -0.48px;
+    --fs-cta-button: 24px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  :root {
+    --inset: 12px;
+    --fs-page-title: 48px;  --ls-page-title: -1.92px;
+    --fs-cta-title: 32px;
+    --fs-live-link: 20px;   --ls-live-link: -0.4px;
+    --fs-body-lg: 22px;     --ls-body-lg: -0.88px;
+    --fs-title: 22px;       --ls-title: -0.88px;
+    --fs-menu: 56px;        --lh-menu: 1.15;  --ls-menu: -2.24px;
+    --fs-cta-button: 20px;
+    --nav-h: 110px;
+  }
+}

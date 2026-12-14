@@ -1,0 +1,35 @@
+---
+import Base from '@layouts/Base.astro';
+import Hero from '@sections/home/Hero.astro';
+import FeaturedProjects from '@sections/home/FeaturedProjects.astro';
+import Services from '@sections/home/Services.astro';
+import About from '@sections/home/About.astro';
+import Testimonials from '@sections/home/Testimonials.astro';
+import { site, services } from '@data/site';
+
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    publisher: { '@id': `${site.url}/#person` },
+  },
+  {
+    '@type': 'ProfessionalService',
+    name: `${site.name}, Framer design and development`,
+    url: site.url,
+    founder: { '@id': `${site.url}/#person` },
+    areaServed: 'Worldwide',
+    serviceType: services.map((s) => s.title),
+  },
+];
+---
+<Base jsonLd={jsonLd}>
+  <Hero />
+  <FeaturedProjects />
+  <Services />
+  <About />
+  <Testimonials />
+</Base>

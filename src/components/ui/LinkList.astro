@@ -1,0 +1,37 @@
+---
+/**
+ * Labelled list of chip links: a header (display chip or muted label) above links 4px apart.
+ * Used by the navbar columns and the footer EMAIL / SOCIALS blocks.
+ */
+import Chip from './Chip.astro';
+interface Link { label: string; href: string }
+interface Props {
+  title: string;
+  /** display: Alumni chip header, 12px above the list (navbar). label: muted text header, 4px above (footer). */
+  titleStyle?: 'display' | 'label';
+  /** Optional link for a display header ("Homepage"). */
+  titleHref?: string;
+  links: Link[];
+  /** Gap between links: 4px in the navbar, 0 in the footer. */
+  gap?: 0 | 4;
+  ariaLabel?: string;
+  as?: 'nav' | 'div';
+  class?: string;
+}
+const { title, titleStyle = 'display', titleHref, links, gap = 4, ariaLabel, as: El = 'div', class: cls } = Astro.props;
+---
+<El class:list={['link-list', `link-list--${titleStyle}`, cls]} aria-label={ariaLabel}>
+  {titleStyle === 'display'
+    ? <Chip variant="display" block href={titleHref} aria-hidden={titleHref ? undefined : 'true'}>{title}</Chip>
+    : <p class="label">{title}</p>}
+  <ul style={`gap:${gap}px`}>
+    {links.map((l) => <li><Chip block href={l.href}>{l.label}</Chip></li>)}
+  </ul>
+</El>
+
+<style>
+  .link-list { display: flex; flex-direction: column; align-items: flex-start; }
+  .link-list--display { gap: 12px; }
+  .link-list--label { gap: 4px; }
+  ul { display: flex; flex-direction: column; align-items: flex-start; }
+</style>
