@@ -21,8 +21,8 @@ Each page's titles and descriptions are set in one place: `src/data/seo.ts` (fix
 | `/works/claio.ai` | Same pattern | **Claio.ai website** | AI scribe website, AI SaaS website design | This project |
 | `/works/crestline-insure` | Same pattern | **Crestline Insure website** | insurance broker website design | This project |
 | `/works/claio-pets` | Same pattern | **Claio Pets website** | veterinary AI scribe website | This project |
-| `/works/colbart-holdings` | Same pattern | **CobaltVisions Holdings website** (name under review) | holding company website, VC website design | This project |
-| `/works/navena-framer-portfolio` | Same pattern | **Framer portfolio website for a design leader** | design manager portfolio, Framer CMS portfolio | This project |
+| `/works/cobaltvisions-holdings` | Same pattern | **CobaltVisions Holdings website** | holding company website, VC website design | This project |
+| `/works/nevena-framer-portfolio` | Same pattern | **Framer portfolio website for a design leader** | design manager portfolio, Framer CMS portfolio | This project |
 | `/works/capi-tal-wears` | Same pattern | **Capi-tal Wears store** | Framer e-commerce store (platform under review) | This project |
 
 Case studies target the client's name plus their category. They should not target the generic service terms; those belong to the service pages below. In each case study, link to the relevant service page instead.

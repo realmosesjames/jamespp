@@ -20,7 +20,7 @@ process:
     body: "From there, I explore ideas and prototype quickly with my stacks."
   - title: "Refine"
     body: "I refine until everything feels simple, functional, and visually sharp."
-caseStudies: ["dream-os", "archway-capital", "colbart-holdings"]
+caseStudies: ["dream-os", "archway-capital", "cobaltvisions-holdings"]
 testimonials: []
 related: ["brand-identity", "framer-development"]
 todo:

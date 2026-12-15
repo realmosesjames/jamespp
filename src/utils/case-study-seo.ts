@@ -10,7 +10,7 @@ import type { Work } from '@utils/works';
 import { ids, canonicalUrl, snippet, plainText, type JsonLdNode } from '@utils/seo';
 
 /** Client names that differ between the title, description and live link; left out of schema until confirmed. */
-export const CLIENT_UNDER_REVIEW = new Set(['colbart-holdings']);
+export const CLIENT_UNDER_REVIEW = new Set<string>([]);
 
 /** "TA Scan - Powered by Anju" → "TA Scan"; "Claio Pets (AI Scribe)" → "Claio Pets". */
 export const shortName = (title: string) => title.replace(/\s+-\s+.*$/, '').replace(/\s*\(.*\)\s*$/, '').trim();

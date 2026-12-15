@@ -10,6 +10,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/works/colbart-holdings",
+      "destination": "/works/cobaltvisions-holdings",
+      "permanent": true
+    },
+    {
+      "source": "/works/navena-framer-portfolio",
+      "destination": "/works/nevena-framer-portfolio",
+      "permanent": true
     }
   ],
   "headers": [

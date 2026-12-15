@@ -12,7 +12,7 @@ import Availability from '@components/ui/Availability.astro';
     position: fixed; left: 0; right: 0; bottom: var(--status-bottom); z-index: 15; pointer-events: none;
     display: flex; justify-content: space-between; align-items: flex-start; padding: 0 12px;
   }
-  .scroll-hint { color: var(--color-dim); transition: opacity var(--duration-menu-item); }
+  .scroll-hint { color: var(--color-dim-text); transition: opacity var(--duration-menu-item); }
   :global(body.scrolled) .scroll-hint { opacity: 0; }
   @media (max-width: 809.98px) {
     /* The live site shows no status bar on phones; the availability line sits in the footer instead. */

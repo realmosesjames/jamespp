@@ -24,8 +24,8 @@ There are 14 public routes. All are listed in `/sitemap.xml`, and every one retu
 │   ├── /works/claio.ai             ← slug contains a dot
 │   ├── /works/crestline-insure
 │   ├── /works/claio-pets
-│   ├── /works/colbart-holdings
-│   ├── /works/navena-framer-portfolio
+│   ├── /works/cobaltvisions-holdings
+│   ├── /works/nevena-framer-portfolio
 │   └── /works/capi-tal-wears
 ├── /contact                        Contact form
 └── (404)                           Custom “Page not found” page
@@ -229,16 +229,16 @@ There is one CMS collection, **Works**, with **11 items**. The case-study pages 
 | 3 | `/works/archway-capital` | Archway Capital | 2024 | Venture Capital | Creative Direction, Framer Development, Web Design | image | 9 | [Checkout Work](https://archwaycapital.framer.website) | `precision-labs` |
 | 4 | `/works/bloomrecep---clinical-ops` | Bloomrecep - Clinical ops | 2023 | Healthtech | Web Design, Framer Development, Brand Identity | video | 4 | [Check it out Live](http://bloomrecep.framer.website/) | `claio-pets` |
 | 5 | `/works/dream-os` | PCP Growth | 2024 | AI SaaS | Creative Direction, Web Design, Framer Development | image | 8 | [Visit website](http://pcpgrowth.com/) | `ta-scan-powered-by-anju` |
-| 6 | `/works/claio.ai` | Claio.ai | 2025 | AI SaaS | Creative Direction, Framer Development, Brand Identity | image | 4 | [Visit website](https://claio.ai/) | `colbart-holdings` |
+| 6 | `/works/claio.ai` | Claio.ai | 2025 | AI SaaS | Creative Direction, Framer Development, Brand Identity | image | 4 | [Visit website](https://claio.ai/) | `cobaltvisions-holdings` |
 | 7 | `/works/crestline-insure` | Crestline Insure | 2024 | Venture Capital | Creative Direction, Web Design, Framer Development | image | 9 | — | `archway-capital` |
 | 8 | `/works/claio-pets` | Claio Pets (AI Scripe) | 2024 | Ai scripe | Creative Direction, Framer Development, Web Design | image | 3 | [Visit website](https://framer.link/ludoviclosco) | `dream-os` |
-| 9 | `/works/colbart-holdings` | Colbart Holdings | 2024 | Venture Capital | Creative Direction, Web Design, Framer Development | image | 12 | [See it Live](https://www.cobaltvisions.com/) | `navena-framer-portfolio` |
-| 10 | `/works/navena-framer-portfolio` | Navena Framer Portfolio | 2025 | Portfolio | Creative Direction, Framer Development, Brand Identity | video | 4 | [Visit website](https://framer.link/ludoviclosco) | `crestline-insure` |
+| 9 | `/works/cobaltvisions-holdings` | CobaltVisions Holdings | 2024 | Venture Capital | Creative Direction, Web Design, Framer Development | image | 12 | [See it Live](https://www.cobaltvisions.com/) | `nevena-framer-portfolio` |
+| 10 | `/works/nevena-framer-portfolio` | Nevena Framer Portfolio | 2025 | Portfolio | Creative Direction, Framer Development, Brand Identity | video | 4 | [Visit website](https://framer.link/ludoviclosco) | `crestline-insure` |
 | 11 | `/works/capi-tal-wears` | Capi-tal wears - Shopify store | 2024 | Clothing | Web Design, Framer Development, Creative Direction | image | 0 | [Visit website](https://capitalwears-preview.framer.website/) | `claio.ai` |
 
 **Content issues found on the live site** (you chose to fix them under D5; see §16 for what changed):
 - “Hompage”, “I highly remmend him”, “Tintan Network”, “Snr Pricipal”, “marketting”, “Clinical trail”, “Claio Pets (AI Scripe)”, “Ai scripe”, “Have an brand idea?”.
-- `dream-os` is titled “PCP Growth”. Its description is a copy of Colbart Holdings' (“Identity and site for an Colbart Holdings…”).
+- `dream-os` is titled “PCP Growth”. Its description is a copy of CobaltVisions Holdings' (“Identity and site for an CobaltVisions Holdings…”).
 - The Claio.ai description reads “A brand and web redesign for a high-end jewelry studio…”, which looks like placeholder copy.
 - The live link on both **claio-pets** and **navena** points to `framer.link/ludoviclosco`, which looks like a template leftover.
 - **Crestline Insure** has no live link, and **capi-tal-wears** has no gallery.
@@ -391,7 +391,7 @@ These two descriptions on the live site were wrong: one was copied from another 
 | Services | Have an brand idea?, quick-turn around, stray “·” after “Page structure” | Have a brand idea?, quick turnaround |
 | About | marketting, grammar in the 8+ years paragraph | marketing, corrected sentence |
 | Stats | Project completed | Projects completed |
-| Works | Ta scan - Powered by anju, Claio Pets (AI Scripe), Capi-tal wears | TA Scan - Powered by Anju, Claio Pets (AI Scribe), Capi-tal Wears - Shopify store |
+| Works | Ta scan - Powered by anju, Claio Pets (AI Scripe), Capi-tal wears | TA Scan - Powered by Anju, Claio Pets (AI Scribe), Capi-tal Wears - Framer store |
 | Taglines | B2b Clinical trail…, Ai front desk + Ai scripe, Ai solutions… | B2B clinical trial…, AI front desk + AI Scribe, AI solutions… |
 | Industry | Crestline: Venture Capital (copied from another project); Claio Pets: Ai scripe | Insurance; AI SaaS |
 | Descriptions | TA Scan, Bloomrecep, Colbart, Navena, Crestline, Capi-tal Wears | Grammar and punctuation fixed; scope and impact lists formatted as lists |

@@ -67,7 +67,7 @@ The other options are:
   - The 404 page, drafts and every page of a Vercel **preview or development** build (`VERCEL_ENV`) get `noindex, follow`.
   - Local builds behave like production so they can be validated.
 - **Staging hosts.** `vercel.json` sends `X-Robots-Tag: noindex` for any `*.vercel.app` host. That covers preview URLs and the `jamespp.vercel.app` alias of production, so only the real domain can be indexed.
-  - **Framer staging:** `effective-decisions-986567.framer.app` is outside this codebase. Its canonicals point here. Unpublishing it needs your approval (audit M6).
+  - **Framer staging:** `effective-decisions-986567.framer.app` is outside this codebase. Its canonicals point here. Approved for unpublishing on 15 Dec 2026; James unpublishes it in Framer (audit M6).
 - **Internal pages.** `/design-system` and `/resources` exist in `astro dev` only, and `/api/contact` sends `X-Robots-Tag: noindex`.
 - **Status codes:**
   - Pages return 200 and unknown URLs return 404, with the 404 page.
@@ -106,7 +106,6 @@ So the Person is connected to:
 - `Review`/`AggregateRating` for testimonials. Self-serving review markup is not eligible for rich results and can be treated as spam, so testimonials stay as visible content only.
 - Location: "Global/Lagos GMT+1" is a time zone, and the site doesn't state where James is based.
 - Years of experience, awards and partner tier, all under review (below).
-- The client name for Colbart/CobaltVisions, under review.
 
 ### Claims flagged for manual review
 
@@ -120,10 +119,10 @@ None of these appear in structured data or `llms.txt` until they are resolved. P
 | "Over 4.8 Reviews on Contra" | Testimonials | A rating mixed with a count |
 | "30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads" | Footer, every page | No sources or named awards |
 | "Verified Framer Partner" / "GMT Framer Partner/Expert" / "Premium Framer Partner" | About, hero, old title | Profile link confirmed (framer.com/@realmosesjames, now in `sameAs`); still four wordings |
-| "Colbart Holdings" | Case study | All work and links say CobaltVisions Holdings |
+| ~~"Colbart Holdings"~~ | Case study | ✅ Resolved 15 Dec: CobaltVisions Holdings, URL renamed with a 308 |
 | "PCP Growth" | Case study | The work is branded Premier Capital Partners (PCP); industry says AI SaaS for a venture firm |
-| "Navena" | Case study | The portfolio and testimonial say Nevena |
-| "Shopify store" vs "Framer e-commerce store" | Capi-tal Wears | Platform contradiction |
+| ~~"Navena"~~ | Case study | ✅ Resolved 15 Dec: Nevena, URL renamed with a 308 |
+| ~~"Shopify store" vs "Framer e-commerce store"~~ | Capi-tal Wears | ✅ Resolved 15 Dec: Framer store |
 | Profile links (LinkedIn, X, Instagram, Contra, Herox Studio) | `sameAs` | Taken from the site. They could not be opened from the build environment (network allow-list), so please click each once |
 
 ---
@@ -136,7 +135,7 @@ None of these appear in structured data or `llms.txt` until they are resolved. P
 |---|---|---|
 | Search engines | Googlebot, Bingbot, DuckDuckBot, Applebot, YandexBot | Allow |
 | **AI search and answer engines** (fetch pages to show and cite them in answers) | OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot | Allow |
-| **AI model-training crawlers** (collect content to train models) | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider | Allow, unchanged from before. Set `ALLOW_AI_TRAINING = false` to disallow them. This does **not** affect Google Search, Bing, ChatGPT search, Perplexity or Claude answers |
+| **AI model-training crawlers** (collect content to train models) | GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, Meta-ExternalAgent, Bytespider | Allow: confirmed by James (15 Dec 2026). Set `ALLOW_AI_TRAINING = false` to disallow them. This does **not** affect Google Search, Bing, ChatGPT search, Perplexity or Claude answers |
 | Everyone else | `*` | Allow |
 
 **`/llms.txt`** is optional and supplementary; it is not a ranking mechanism. It is built from site data on every build:

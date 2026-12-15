@@ -37,7 +37,8 @@
   --color-heading: var(--palette-cream-100);        /* display headings, section titles */
   --color-eyebrow: var(--palette-cream-50);
   --color-muted: var(--palette-stone-400);          /* labels: "Time Zone", "Services", years */
-  --color-dim: var(--palette-stone-600);            /* tag fill, scroll hint */
+  --color-dim: var(--palette-stone-600);            /* tag fill */
+  --color-dim-text: #7a7878;                         /* dim text on ink: 4.5:1 contrast (WCAG AA); scroll hint. Approved Dec 2026 */
 
   --color-chip-bg: var(--palette-stone-200);        /* highlighted text links ("chips") */
   --color-chip-fg: var(--palette-ink-850);

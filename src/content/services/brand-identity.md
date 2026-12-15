@@ -20,7 +20,7 @@ process:
     body: "From there, I explore ideas and prototype quickly with my stacks."
   - title: "Refine"
     body: "I refine until everything feels simple, functional, and visually sharp."
-caseStudies: ["bloomrecep---clinical-ops", "claio.ai", "navena-framer-portfolio", "dream-os"]
+caseStudies: ["bloomrecep---clinical-ops", "claio.ai", "nevena-framer-portfolio", "dream-os"]
 testimonials: ["Moojan Asghari", "Nevena Meier"]
 related: ["b2b-saas-website-design", "venture-capital-website-design"]
 todo:

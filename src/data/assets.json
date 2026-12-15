@@ -486,7 +486,7 @@
   ],
   "liveOn": [
    "/works",
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ],
   "derived": true,
   "note": "Not on the live site (Framer shows no poster). Generated so the frame isn’t blank before the lazy-loaded video starts."
@@ -529,10 +529,10 @@
    "/works/capi-tal-wears",
    "/works/claio-pets",
    "/works/claio.ai",
-   "/works/colbart-holdings",
+   "/works/cobaltvisions-holdings",
    "/works/crestline-insure",
    "/works/dream-os",
-   "/works/navena-framer-portfolio",
+   "/works/nevena-framer-portfolio",
    "/works/precision-labs",
    "/works/ta-scan-powered-by-anju"
   ]
@@ -559,10 +559,10 @@
    "/works/capi-tal-wears",
    "/works/claio-pets",
    "/works/claio.ai",
-   "/works/colbart-holdings",
+   "/works/cobaltvisions-holdings",
    "/works/crestline-insure",
    "/works/dream-os",
-   "/works/navena-framer-portfolio",
+   "/works/nevena-framer-portfolio",
    "/works/precision-labs",
    "/works/ta-scan-powered-by-anju"
   ]
@@ -590,10 +590,10 @@
    "/works/capi-tal-wears",
    "/works/claio-pets",
    "/works/claio.ai",
-   "/works/colbart-holdings",
+   "/works/cobaltvisions-holdings",
    "/works/crestline-insure",
    "/works/dream-os",
-   "/works/navena-framer-portfolio",
+   "/works/nevena-framer-portfolio",
    "/works/precision-labs",
    "/works/ta-scan-powered-by-anju"
   ]
@@ -1077,8 +1077,8 @@
   "bytes": 1264209,
   "sha256": "e7b999f4e1c4ae123220919962e62ec08acf375f5dfcd21314b9298a54c0c507",
   "usedIn": [
-   "Capi-tal Wears - Shopify store: card cover on /works · works/index.astro → ProjectCard.astro",
-   "Capi-tal Wears - Shopify store: case-study hero on /works/capi-tal-wears · works/[slug].astro"
+   "Capi-tal Wears - Framer store: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Capi-tal Wears - Framer store: case-study hero on /works/capi-tal-wears · works/[slug].astro"
   ],
   "liveOn": [
    "/works",
@@ -1250,14 +1250,14 @@
   "bytes": 251156,
   "sha256": "157047f9e5e97cd0c99556730ae3e0c716922f4b31e6ea8c3bf4ca7949c790ef",
   "usedIn": [
-   "Colbart Holdings: card cover on /works · works/index.astro → ProjectCard.astro",
-   "Colbart Holdings: “Next Project” card on /works/claio.ai · works/[slug].astro",
-   "Colbart Holdings: case-study hero on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: card cover on /works · works/index.astro → ProjectCard.astro",
+   "CobaltVisions Holdings: “Next Project” card on /works/claio.ai · works/[slug].astro",
+   "CobaltVisions Holdings: case-study hero on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
    "/works",
    "/works/claio.ai",
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1270,10 +1270,10 @@
   "bytes": 451526,
   "sha256": "098ac8da2ae9b62c2bde496ff4dbfde097c19a4381073e8f400523cb72e6dca2",
   "usedIn": [
-   "Colbart Holdings: gallery item 1 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 1 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1286,10 +1286,10 @@
   "bytes": 40089589,
   "sha256": "11c80823fb0de336ace910d229c24ac30f10afe8b7da8cbe0cac05e9e810e563",
   "usedIn": [
-   "Colbart Holdings: gallery item 2 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 2 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1302,10 +1302,10 @@
   "bytes": 3543020,
   "sha256": "6f715da27fc593d6da5054425e3c6d559dfad2bf3518e00a3c727e053e527a6e",
   "usedIn": [
-   "Colbart Holdings: gallery item 3 (full width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 3 (full width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1318,10 +1318,10 @@
   "bytes": 1445906,
   "sha256": "42e488c7d7ab1f973568fcd9868bdc1343d1dd28e7968edd91f0413df7592204",
   "usedIn": [
-   "Colbart Holdings: gallery item 4 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 4 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1334,10 +1334,10 @@
   "bytes": 304771,
   "sha256": "110867d231d0be90b3630c7c5039020750dde5c5f883d73225161ad2faf32f0c",
   "usedIn": [
-   "Colbart Holdings: gallery item 5 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 5 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1350,10 +1350,10 @@
   "bytes": 1404896,
   "sha256": "cfcecf7e3dc7bd56cbaa711c14df2d7926b9971f2624a24168874e390566f796",
   "usedIn": [
-   "Colbart Holdings: gallery item 6 (full width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 6 (full width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1366,10 +1366,10 @@
   "bytes": 163999,
   "sha256": "88c2c874bc0b99062e62b052511d03157162c45b6ce01ebab752080cb194cd49",
   "usedIn": [
-   "Colbart Holdings: gallery item 7 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 7 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1382,10 +1382,10 @@
   "bytes": 2662901,
   "sha256": "ee516ca78446602e56153a8b536ae6312e6a39161ecd0f320400ccb504fd577d",
   "usedIn": [
-   "Colbart Holdings: gallery item 8 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 8 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1398,10 +1398,10 @@
   "bytes": 1561098,
   "sha256": "e27258b2312c14fd537cdb3d04caccee0a491c8b199e39dd770febcdd24c4aed",
   "usedIn": [
-   "Colbart Holdings: gallery item 9 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 9 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1414,10 +1414,10 @@
   "bytes": 595061,
   "sha256": "6a22c43981338401b7e7285504c868628b9b934b04565cc900f35b34d466936c",
   "usedIn": [
-   "Colbart Holdings: gallery item 10 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 10 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1430,10 +1430,10 @@
   "bytes": 308554,
   "sha256": "8f6bc4770be2830e2fc81ba8d123381b07dec6a07308f2afb108c7de14efcbbb",
   "usedIn": [
-   "Colbart Holdings: gallery item 11 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 11 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1446,10 +1446,10 @@
   "bytes": 1329245,
   "sha256": "c42c2e460960608e3235fdb38bbb8f8e0736483cd496023f07c43fde91e671ec",
   "usedIn": [
-   "Colbart Holdings: gallery item 12 (half width) on /works/colbart-holdings · works/[slug].astro"
+   "CobaltVisions Holdings: gallery item 12 (half width) on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1463,13 +1463,13 @@
   "sha256": "4d34dac2aa6d3a096a8fc88ada10093bc53eac4d7eb47d95dfacd8b2c311eea9",
   "usedIn": [
    "Crestline Insure: card cover on /works · works/index.astro → ProjectCard.astro",
-   "Crestline Insure: “Next Project” card on /works/navena-framer-portfolio · works/[slug].astro",
+   "Crestline Insure: “Next Project” card on /works/nevena-framer-portfolio · works/[slug].astro",
    "Crestline Insure: case-study hero on /works/crestline-insure · works/[slug].astro"
   ],
   "liveOn": [
    "/works",
    "/works/crestline-insure",
-   "/works/navena-framer-portfolio",
+   "/works/nevena-framer-portfolio",
    "/works/ta-scan-powered-by-anju"
   ]
  },
@@ -1763,10 +1763,10 @@
   "bytes": 1376635,
   "sha256": "71bf4540cbe36c5ca9ee3847fd6b4760b0bbb8a70880226615ce477c81323387",
   "usedIn": [
-   "Navena Framer Portfolio: “Next Project” card on /works/colbart-holdings · works/[slug].astro"
+   "Nevena Framer Portfolio: “Next Project” card on /works/cobaltvisions-holdings · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/colbart-holdings"
+   "/works/cobaltvisions-holdings"
   ]
  },
  {
@@ -1779,10 +1779,10 @@
   "bytes": 229465,
   "sha256": "c5f3ac69420f2a3b31e2b48f52cce87cd14bd78aaeb611ba342948e9dd992750",
   "usedIn": [
-   "Navena Framer Portfolio: gallery item 1 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: gallery item 1 (half width) on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ]
  },
  {
@@ -1795,10 +1795,10 @@
   "bytes": 245722,
   "sha256": "559c2854634a7bb91dfa39ab8d0d2df256d8114d7567f1d9884cf4fedda5de75",
   "usedIn": [
-   "Navena Framer Portfolio: gallery item 2 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: gallery item 2 (half width) on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ]
  },
  {
@@ -1811,10 +1811,10 @@
   "bytes": 572113,
   "sha256": "f79ecf27aa4523bd224ced19d5a955bbb23e12717c9dd4bcd0d630a090261fe6",
   "usedIn": [
-   "Navena Framer Portfolio: gallery item 3 (full width) on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: gallery item 3 (full width) on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ]
  },
  {
@@ -1827,10 +1827,10 @@
   "bytes": 945221,
   "sha256": "d3e32c7b788645c3de722eafe1b77dfad21f5da0c8774cbedb220f9460823f5b",
   "usedIn": [
-   "Navena Framer Portfolio: gallery item 4 (half width) on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: gallery item 4 (half width) on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ]
  },
  {
@@ -2272,12 +2272,12 @@
   "sha256": "65778f481612b2dfe6baca6ae29ee9a4cd654144811d314f3cfaba378057b074",
   "usedIn": [
    "Quality master for public/assets/videos/navena-framer-portfolio-cover.mp4",
-   "Navena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
-   "Navena Framer Portfolio: case-study hero on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Nevena Framer Portfolio: case-study hero on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
    "/works",
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ],
   "note": "Untouched original as served by Framer (not deployed; kept as the quality master)."
  },
@@ -2329,12 +2329,12 @@
   "height": 1322,
   "bytes": 1188704,
   "usedIn": [
-   "Navena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
-   "Navena Framer Portfolio: case-study hero on /works/navena-framer-portfolio · works/[slug].astro"
+   "Nevena Framer Portfolio: card cover on /works · works/index.astro → ProjectCard.astro",
+   "Nevena Framer Portfolio: case-study hero on /works/nevena-framer-portfolio · works/[slug].astro"
   ],
   "liveOn": [
    "/works",
-   "/works/navena-framer-portfolio"
+   "/works/nevena-framer-portfolio"
   ],
   "derived": true,
   "note": "Delivery copy used by the site: audio track removed (the video always plays muted), moov atom moved to the front for fast start, video stream copied without re-encoding."

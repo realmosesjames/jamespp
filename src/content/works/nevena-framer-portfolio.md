@@ -1,5 +1,5 @@
 ---
-title: "Navena Framer Portfolio"
+title: "Nevena Framer Portfolio"
 order: 10
 featured: false
 tagline: "Minimal Interactive build for a Design Manager"

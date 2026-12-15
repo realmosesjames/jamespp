@@ -1,5 +1,5 @@
 ---
-title: "Capi-tal Wears - Shopify store"
+title: "Capi-tal Wears - Framer store"
 order: 11
 featured: false
 tagline: "Framer Ecommerce store"

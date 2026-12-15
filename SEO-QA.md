@@ -49,7 +49,7 @@ Lighthouse 12 used its default throttling: simulated slow 4G and a 4× CPU slowd
 | Page | Form factor | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
 | `/` | mobile | 97 | 100 | 96 | 100 | 2.4 s | 0 ms | 0 |
-| `/` | desktop | 100 | 96 | 96 | 100 | 0.5 s | 0 ms | 0.001 |
+| `/` | desktop | 100 | 100 (was 96 before the 15 Dec contrast fix) | 96 | 100 | 0.5 s | 0 ms | 0.001 |
 | `/works` | mobile | 93 | 100 | 96 | 100 | 3.2 s | 0 ms | 0 |
 | `/works` | desktop | 100 | 96 | 96 | 100 | 0.6 s | 0 ms | 0.002 |
 | `/works/precision-labs` | mobile | 98 | 100 | 96 | 100 | 2.1 s | 0 ms | 0 |
@@ -71,7 +71,7 @@ Lighthouse 12 used its default throttling: simulated slow 4G and a 4× CPU slowd
   - **Fixed in this branch:** it was lazy-loaded; it is now `loading="eager" fetchpriority="high"`.
   - **What remains:** the observed load takes about 210 ms. The simulated 3.2 s mostly comes from the render-blocking stylesheet on slow 4G. Inlining critical CSS could close the gap, but it is a build-architecture change, left for your call.
 - **Best practices 96.** The cause is two console 404s for `/_vercel/insights` and `/_vercel/speed-insights`. Those scripts only exist on Vercel, so the errors only happen on a local server.
-- **Desktop accessibility 96.** One colour-contrast failure on the muted footer text (`#595757`). The proposed fix (`#7a7878`) changes the visual design, so it waits for approval (audit L6).
+- **Desktop accessibility 96.** One colour-contrast failure: the "(Scroll for more)" hint in the top status bar (`#595757` on `#0a0a0a`, 2.76:1). **Fixed 15 Dec** with your approval: now `#7a7878` (4.51:1, passes WCAG AA).
 - **Caching (lab).** Fonts are now served with `Cache-Control: max-age=31536000, immutable` (`vercel.json`). Images and JS under `/_astro/` are already content-hashed and immutable.
 - **JavaScript weight.** 21.8–24.2 KB per page, all first-party scripts plus analytics. That is everything that runs after load: no framework runtime.
 
@@ -89,10 +89,10 @@ Lighthouse 12 used its default throttling: simulated slow 4G and a 4× CPU slowd
 | `/works/capi-tal-wears` | 200 | 1 | 242 | 24 | 6 |
 | `/works/claio-pets` | 200 | 1 | 254 | 23 | 8 |
 | `/works/claio.ai` | 200 | 1 | 298 | 24 | 10 |
-| `/works/colbart-holdings` | 200 | 1 | 300 | 24 | 18 |
+| `/works/cobaltvisions-holdings` | 200 | 1 | 300 | 24 | 18 |
 | `/works/crestline-insure` | 200 | 1 | 246 | 23 | 14 |
 | `/works/dream-os` | 200 | 1 | 310 | 24 | 14 |
-| `/works/navena-framer-portfolio` | 200 | 1 | 254 | 23 | 8 |
+| `/works/nevena-framer-portfolio` | 200 | 1 | 254 | 23 | 8 |
 | `/works/precision-labs` | 200 | 1 | 263 | 24 | 12 |
 | `/works/ta-scan-powered-by-anju` | 200 | 1 | 394 | 24 | 15 |
 
@@ -217,8 +217,8 @@ Nothing below has been done on your behalf. Each step needs your accounts, and n
 | 2 | Claims under review and client names (SEO-IMPLEMENTATION.md §3; COPY-RECOMMENDATIONS.md) | You |
 | 3 | Thin case studies: challenge, role, outcomes with sources | You |
 | 4 | Service pages and journal: drafts only, until you approve the content | You |
-| 5 | Footer contrast (L6) | Approve the colour change |
+| 5 | ~~Dim-text contrast (L6)~~ | ✅ Fixed 15 Dec |
 | 6 | `/works` mobile lab LCP 3.2 s; critical-CSS inlining is optional | Your call |
 | 7 | Online Rich Results and Schema validators, and social previews: run after launch | After deploy |
-| 8 | AI training crawlers are allowed (`ALLOW_AI_TRAINING`) | Your call |
-| 9 | Framer staging site still live (canonicals point here) | Needs your approval to unpublish |
+| 8 | ~~AI training crawlers~~ | ✅ Decided: allow |
+| 9 | Framer staging site still live | Approved: unpublish it in Framer (no tool here can) |

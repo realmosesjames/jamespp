@@ -44,12 +44,12 @@ Keyword ownership per page is in [KEYWORD-MAP.md](KEYWORD-MAP.md).
 | # | Where | Current | Proposed | Evidence |
 |---|---|---|---|---|
 | C9 | Case-study H1 | "(→) TA Scan - Powered by Anju" | ✅ **Done (invisible change):** the arrow is now `aria-hidden`, so screen readers hear only the project name. It looks the same | Screen readers read "(→)" |
-| C10 | `/works/colbart-holdings`: title, H1, card | "Colbart Holdings" | "CobaltVisions Holdings". Keep the URL, or add a 301 from `/works/cobaltvisions-holdings` | Every gallery image, the description and the live link (cobaltvisions.com) say **CobaltVisions**. "Colbart" appears nowhere in the work. **Please confirm** |
+| C10 | `/works/cobaltvisions-holdings`: title, H1, card | "Colbart Holdings" | ✅ **Done (15 Dec), confirmed by James:** "CobaltVisions Holdings". New URL `/works/cobaltvisions-holdings`; the old `/works/colbart-holdings` 308-redirects to it | Every gallery image, the description and the live link say CobaltVisions |
 | C11 | Colbart tagline | "VC built on Integrity." (same as PCP Growth) | Use the client's own line: "Built on Integrity. Driven by Vision." (from their homepage in the gallery) | Duplicate tagline |
 | C12 | `/works/dream-os`: industry field | "AI SaaS" | "Venture Capital" | The case study itself says "a venture firm". Feeds the Industry label and schema |
-| C13 | PCP Growth name | "PCP Growth" | **Please confirm.** The gallery shows the brand as "**Premier Capital Partners (PCP)**", while the live link is pcpgrowth.com | Client name consistency |
-| C14 | `/works/navena-framer-portfolio` | "Navena" | "**Nevena**" | The portfolio's own hero reads "NEVENA", and the home testimonial is from **Nevena** Meier. **Please confirm** they are the same client |
-| C15 | Capi-tal Wears title | "Capi-tal Wears - Shopify store" | "Capi-tal Wears", with the platform stated once and correctly. **Needs facts:** Framer or Shopify? | Title says Shopify; tagline and description say Framer e-commerce |
+| C13 | PCP Growth name (still open: no answer yet) | "PCP Growth" | **Please confirm.** The gallery shows the brand as "**Premier Capital Partners (PCP)**", while the live link is pcpgrowth.com | Client name consistency |
+| C14 | `/works/nevena-framer-portfolio` | "Navena" | ✅ **Done (15 Dec), confirmed by James:** "Nevena Framer Portfolio". New URL `/works/nevena-framer-portfolio`; the old `/works/navena-framer-portfolio` 308-redirects to it | The portfolio's own hero reads "NEVENA" |
+| C15 | Capi-tal Wears title | "Capi-tal Wears - Shopify store" | ✅ **Done (15 Dec), confirmed by James:** it is a Framer store. Title now "Capi-tal Wears - Framer store" | Title said Shopify; tagline and description say Framer e-commerce |
 | C16 | "Bloomrecep" | "Bloomrecep - Clinical ops" | "BloomRecep" (title and card) | The client's own casing in its description and logo |
 | C17 | "Next Project" card tags | Always "Creative Direction / Web design / Framer" | Each project's own services | Hard-coded tags are wrong for some projects |
 | C18 | "Verify on Contra" link | Same generic Contra list on every case study | Link to each project's own Contra page (**needs the URLs**), or relabel "View on Contra" | The current link doesn't verify the specific project |
@@ -82,9 +82,9 @@ The fields exist in `src/content.config.ts` and render only when filled (`src/se
 | Claio.ai | — | ✓ | ✓ | ✓ 2025 | ✓ partial | — | — | ✓ partial | Framer ✓ | — (a client message screenshot exists; is it quotable, with permission?) | — | ✓ | ✓ | — |
 | Crestline Insure | — | ✓ | ✓ | ✓ 2024 | — | — | — | — | — | — | — | — none | ✓ | — |
 | Claio Pets | — | ✓ | ✓ | ✓ 2024 | — | — | — | — | — | — | — | — none | ✓ | — |
-| CobaltVisions | — | ⚠ C10 | ✓ | ✓ 2024 | — | — | — | ✓ partial | — | — | — | ✓ | ✓ | — |
-| Nevena portfolio | — | ⚠ C14 | ✓ | ✓ 2025 | — | — | — | ✓ partial | Framer CMS ✓ | — | ⚠ Nevena Meier's testimonial is on the home page; link it here if it's this project | — | ✓ | — |
-| Capi-tal Wears | — | ✓ | ✓ | ✓ 2024 | — | — | — | — | ⚠ C15 | — | — | ⚠ preview URL | ✓ | — |
+| CobaltVisions | — | ✓ | ✓ | ✓ 2024 | — | — | — | ✓ partial | — | — | — | ✓ | ✓ | — |
+| Nevena portfolio | — | ✓ | ✓ | ✓ 2025 | — | — | — | ✓ partial | Framer CMS ✓ | — | ⚠ Nevena Meier's testimonial is on the home page; link it here if it's this project | — | ✓ | — |
+| Capi-tal Wears | — | ✓ | ✓ | ✓ 2024 | — | — | — | — | Framer ✓ | — | — | ⚠ preview URL | ✓ | — |
 
 Testimonials on the home page that can be attached to case studies once you confirm the project:
 - Holden Killeen (Titan Network)
@@ -112,3 +112,19 @@ related: ["bloomrecep---clinical-ops", "claio.ai"]
 ```
 
 An outcome without a `source` fails the build, so unsupported results can't be published by accident.
+
+
+## Decisions recorded (15 December 2026)
+
+| Item | Decision | Status |
+|---|---|---|
+| Years of experience | 8+ | ✅ Stat corrected |
+| 98% conversion stat | Keep | ✅ Visible text unchanged; still left out of schema and llms.txt (no checkable source) |
+| Framer profile | https://www.framer.com/@realmosesjames/ | ✅ In `sameAs` and llms.txt |
+| CobaltVisions / Nevena / Capi-tal Wears (Framer store) | Confirmed | ✅ C10, C14, C15 done, with 308 redirects from the old URLs |
+| Low-contrast dim text (L6) | Approved | ✅ The "(Scroll for more)" hint in the top status bar is now `#7a7878` (4.5:1 on the dark background; was 2.76:1). Tag fills keep `#595757` |
+| AI training crawlers | Allow | ✅ No change (`ALLOW_AI_TRAINING = true`) |
+| Framer staging site | Unpublish | ⏳ Done by James in Framer; no tool here can unpublish a Framer site |
+| PCP Growth vs Premier Capital Partners | No answer | Open |
+| Awards and funding line, Contra review count, Framer wording, C2, C5–C7, C11–C13, C16–C22 | — | Open |
+| Case-study content (challenge, role, outcomes with sources) | Needs James's input | Open |
