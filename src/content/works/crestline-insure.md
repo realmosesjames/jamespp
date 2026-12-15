@@ -7,6 +7,7 @@ year: 2024
 industry: "Insurance"
 category: "Insurance"
 services: ["Creative Direction", "Web Design", "Framer Development"]
+role: "Multi-disciplinary designer"
 live: null
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/crestline-insure/cover.png"}

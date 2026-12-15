@@ -7,6 +7,7 @@ year: 2025
 industry: "Portfolio"
 category: "Portfolio"
 services: ["Creative Direction", "Framer Development", "Brand Identity"]
+role: "Multi-disciplinary designer"
 live: null
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "video", "src": "navena-framer-portfolio-cover.mp4"}

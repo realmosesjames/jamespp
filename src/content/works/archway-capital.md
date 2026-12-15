@@ -7,6 +7,7 @@ year: 2024
 industry: "Venture Capital"
 category: "Venture Capital"
 services: ["Creative Direction", "Framer Development", "Web Design"]
+role: "Multi-disciplinary designer"
 live: {"url": "https://archwaycapital.framer.website", "label": "Checkout Work"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/archway-capital/cover.png"}

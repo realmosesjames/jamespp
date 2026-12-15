@@ -17,7 +17,7 @@ Each page's titles and descriptions are set in one place: `src/data/seo.ts` (fix
 | `/works/ta-scan-powered-by-anju` | Same pattern | **TA Scan website** | clinical trial intelligence website, B2B healthtech website, Anju Software | This project |
 | `/works/archway-capital` | Same pattern | **Archway Capital website** | real estate venture capital website, VC brand identity | This project |
 | `/works/bloomrecep---clinical-ops` | Same pattern | **BloomRecep website** | clinical operations AI brand, healthtech brand identity | This project |
-| `/works/dream-os` | Same pattern | **PCP Growth website** | venture firm website, VC website design example | This project |
+| `/works/dream-os` | Same pattern | **Premier Capital Partners website** | venture firm website, VC website design example | This project |
 | `/works/claio.ai` | Same pattern | **Claio.ai website** | AI scribe website, AI SaaS website design | This project |
 | `/works/crestline-insure` | Same pattern | **Crestline Insure website** | insurance broker website design | This project |
 | `/works/claio-pets` | Same pattern | **Claio Pets website** | veterinary AI scribe website | This project |

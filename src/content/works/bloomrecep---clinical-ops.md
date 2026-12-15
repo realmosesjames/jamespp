@@ -7,6 +7,7 @@ year: 2023
 industry: "Healthtech"
 category: "Healthtech"
 services: ["Web Design", "Framer Development", "Brand Identity"]
+role: "Multi-disciplinary designer"
 live: {"url": "https://bloomrecep.framer.website/", "label": "Check it out Live"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "video", "src": "bloomrecep---clinical-ops-cover.mp4"}

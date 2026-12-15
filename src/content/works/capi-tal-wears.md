@@ -7,6 +7,7 @@ year: 2024
 industry: "Clothing"
 category: "Clothing"
 services: ["Web Design", "Framer Development", "Creative Direction"]
+role: "Multi-disciplinary designer"
 live: {"url": "https://capitalwears-preview.framer.website/", "label": "Visit website"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/capi-tal-wears/cover.png"}

@@ -7,6 +7,7 @@ year: 2024
 industry: "Venture Capital"
 category: "Venture Capital"
 services: ["Creative Direction", "Web Design", "Framer Development"]
+role: "Multi-disciplinary designer"
 live: {"url": "https://www.cobaltvisions.com/", "label": "See it Live"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/colbart-holdings/cover.png"}

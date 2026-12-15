@@ -20,7 +20,7 @@ There are 14 public routes. All are listed in `/sitemap.xml`, and every one retu
 │   ├── /works/ta-scan-powered-by-anju
 │   ├── /works/archway-capital
 │   ├── /works/bloomrecep---clinical-ops
-│   ├── /works/dream-os             ← titled “PCP Growth” (slug and title don't match)
+│   ├── /works/dream-os             ← titled “Premier Capital Partners” (slug and title don't match)
 │   ├── /works/claio.ai             ← slug contains a dot
 │   ├── /works/crestline-insure
 │   ├── /works/claio-pets
@@ -228,7 +228,7 @@ There is one CMS collection, **Works**, with **11 items**. The case-study pages 
 | 2 | `/works/ta-scan-powered-by-anju` | Ta scan - Powered by anju | 2025 | Healthtech | Creative Direction, Web Design, Framer Development | image | 10 | [Visit website Link](http://ta-scan.io/) | `crestline-insure` |
 | 3 | `/works/archway-capital` | Archway Capital | 2024 | Venture Capital | Creative Direction, Framer Development, Web Design | image | 9 | [Checkout Work](https://archwaycapital.framer.website) | `precision-labs` |
 | 4 | `/works/bloomrecep---clinical-ops` | Bloomrecep - Clinical ops | 2023 | Healthtech | Web Design, Framer Development, Brand Identity | video | 4 | [Check it out Live](http://bloomrecep.framer.website/) | `claio-pets` |
-| 5 | `/works/dream-os` | PCP Growth | 2024 | AI SaaS | Creative Direction, Web Design, Framer Development | image | 8 | [Visit website](http://pcpgrowth.com/) | `ta-scan-powered-by-anju` |
+| 5 | `/works/dream-os` | Premier Capital Partners | 2024 | AI SaaS | Creative Direction, Web Design, Framer Development | image | 8 | [Visit website](http://pcpgrowth.com/) | `ta-scan-powered-by-anju` |
 | 6 | `/works/claio.ai` | Claio.ai | 2025 | AI SaaS | Creative Direction, Framer Development, Brand Identity | image | 4 | [Visit website](https://claio.ai/) | `cobaltvisions-holdings` |
 | 7 | `/works/crestline-insure` | Crestline Insure | 2024 | Venture Capital | Creative Direction, Web Design, Framer Development | image | 9 | — | `archway-capital` |
 | 8 | `/works/claio-pets` | Claio Pets (AI Scripe) | 2024 | Ai scripe | Creative Direction, Framer Development, Web Design | image | 3 | [Visit website](https://framer.link/ludoviclosco) | `dream-os` |
@@ -238,7 +238,7 @@ There is one CMS collection, **Works**, with **11 items**. The case-study pages 
 
 **Content issues found on the live site** (you chose to fix them under D5; see §16 for what changed):
 - “Hompage”, “I highly remmend him”, “Tintan Network”, “Snr Pricipal”, “marketting”, “Clinical trail”, “Claio Pets (AI Scripe)”, “Ai scripe”, “Have an brand idea?”.
-- `dream-os` is titled “PCP Growth”. Its description is a copy of CobaltVisions Holdings' (“Identity and site for an CobaltVisions Holdings…”).
+- `dream-os` is titled “Premier Capital Partners”. Its description is a copy of CobaltVisions Holdings' (“Identity and site for an CobaltVisions Holdings…”).
 - The Claio.ai description reads “A brand and web redesign for a high-end jewelry studio…”, which looks like placeholder copy.
 - The live link on both **claio-pets** and **navena** points to `framer.link/ludoviclosco`, which looks like a template leftover.
 - **Crestline Insure** has no live link, and **capi-tal-wears** has no gallery.
@@ -329,7 +329,7 @@ Everything is self-hosted, so there is **no runtime dependency on any Framer dom
 | **D2** | Analytics | **Plausible** or **Vercel/Netlify Analytics**, or none → **Decided:** the host's built-in analytics, i.e. **Vercel Web Analytics** |
 | **D3** | Hosting | Netlify (the repo history suggests Netlify), Vercel, or Cloudflare Pages. Static output works on all of them. → **Decided: Vercel** |
 | **D4** | Custom cursor and hidden system cursor | Keep it for fidelity, with an automatic fallback to the normal cursor for touch devices and reduced-motion users → **Decided: keep** |
-| **D5** | Content fixes (typos, duplicate or placeholder descriptions, broken live links, X link on “Get an Estimate”) | Keep as-is for a 1:1 migration; send corrections separately if you want them → **Decided: fix them.** I drafted new copy for PCP Growth and Claio.ai, removed the template live links, and pointed “Get an Estimate” at cal.com (see §16). |
+| **D5** | Content fixes (typos, duplicate or placeholder descriptions, broken live links, X link on “Get an Estimate”) | Keep as-is for a 1:1 migration; send corrections separately if you want them → **Decided: fix them.** I drafted new copy for Premier Capital Partners and Claio.ai, removed the template live links, and pointed “Get an Estimate” at cal.com (see §16). |
 | **D6** | Add the missing `og:image` and JSON-LD (Person + CreativeWork) | **Yes.** It's a pure SEO gain with no visual change. → **Decided: yes** |
 | **D7** | Use the prototype as the base or start fresh | **Use the prototype as the base.** Its data and assets are verified; the components will be corrected to this audit. → **Decided: fix the prototype** |
 
@@ -370,8 +370,8 @@ Point `realmosesjames.com` DNS at the new host, set up form notifications, then 
 ### New copy I drafted (needs your approval)
 These two descriptions on the live site were wrong: one was copied from another project, the other was placeholder text. I wrote replacements from what the project images show. **Please check the facts before launch.** Edit them in `src/content/works/<slug>.md`, below the front matter.
 
-**PCP Growth** (`src/content/works/dream-os.md`)
-> Brand identity and website for PCP Growth, a venture firm built on integrity. The site leads with its conviction (“We believe in your vision before the market does”) and pairs confident editorial typography with real photography of the team and its founders, so partners and portfolio companies see the people behind the capital. Built in Framer on a CMS structure the team can update without a developer.
+**Premier Capital Partners** (`src/content/works/dream-os.md`)
+> Brand identity and website for Premier Capital Partners, a venture firm built on integrity. The site leads with its conviction (“We believe in your vision before the market does”) and pairs confident editorial typography with real photography of the team and its founders, so partners and portfolio companies see the people behind the capital. Built in Framer on a CMS structure the team can update without a developer.
 
 **Claio.ai** (`src/content/works/claio.ai.md`)
 > Website for Claio.ai, an AI front desk and AI scribe for clinics. Claio transcribes patient visits and generates SOAP notes that can be copied straight into the EHR. The redesign makes that promise clear on the first screen (“The AI Scribe for clinical ops”) and builds trust with HIPAA-compliance signals, live product previews and a clear free-trial path. Designed and built in Framer.
@@ -432,7 +432,7 @@ Each page is ticked once it is rebuilt on the shared layout, tokens and componen
 | --- | --- | --- | --- |
 | `/` | Static page | `sections/home/*` | ✅ Approved. Matches at all three widths; the only differences are the D5 copy fixes. |
 | `/works` | Static page + `works` collection | `ProjectCard` (compact), filter tabs | ✅ Matches at all three widths. Filter results match live for all four services, and the URLs use live's values (`?service=development` for Framer Development). |
-| `/works/[slug]` (11 pages) | `works` collection, one dynamic route (`src/pages/works/[slug].astro`) | `sections/case-study/*`, `ProjectCard` (Next Project), `ArrowLink`, `Chip`, `Rule`, `SectionHeading` | ✅ Precision Labs matches at all three widths. The other 10 were checked at 1440 and 390. Their only differences come from §16: rewritten descriptions (PCP Growth, Claio.ai), lists in the TA Scan and Bloomrecep descriptions, the removed framer.link links (Claio Pets, Navena), and the shorter TA Scan tagline in its Next Project card. Gallery heights can differ by up to 3px, because the stored aspect ratios are rounded. |
+| `/works/[slug]` (11 pages) | `works` collection, one dynamic route (`src/pages/works/[slug].astro`) | `sections/case-study/*`, `ProjectCard` (Next Project), `ArrowLink`, `Chip`, `Rule`, `SectionHeading` | ✅ Precision Labs matches at all three widths. The other 10 were checked at 1440 and 390. Their only differences come from §16: rewritten descriptions (Premier Capital Partners, Claio.ai), lists in the TA Scan and Bloomrecep descriptions, the removed framer.link links (Claio Pets, Navena), and the shorter TA Scan tagline in its Next Project card. Gallery heights can differ by up to 3px, because the stored aspect ratios are rounded. |
 | `/contact` | Static page | `PageTitle`, `Field` | ✅ Matches at all three widths, including field boxes (40/40/100px, 20px apart) and the Submit button. |
 | 404 | Static page | `PageTitle`, `ArrowLink` | ✅ Matches at all three widths. The heading is visible here (§16). |
 | `/resources` | Asset catalogue (not on the live site) | n/a | ➖ Not a live page: an internal catalogue of downloaded assets. Since SEO Phase 1 it is injected in `astro dev` only, like `/design-system`, and is not built or deployed. No fidelity target. |

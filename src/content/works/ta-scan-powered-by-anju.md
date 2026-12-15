@@ -7,7 +7,8 @@ year: 2025
 industry: "Healthtech"
 category: "Healthtech"
 services: ["Creative Direction", "Web Design", "Framer Development"]
-live: {"url": "https://ta-scan.io/", "label": "Visit website"}
+role: "Multi-disciplinary designer"
+live: {"url": "https://www.ta-scan.io/", "label": "Visit website"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/ta-scan-powered-by-anju/cover.png"}
 hero: {"kind": "image", "src": "works/ta-scan-powered-by-anju/cover.png"}

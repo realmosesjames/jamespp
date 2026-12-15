@@ -7,6 +7,7 @@ year: 2024
 industry: "AI SaaS"
 category: "AI SaaS"
 services: ["Creative Direction", "Framer Development", "Web Design"]
+role: "Multi-disciplinary designer"
 live: null
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/claio-pets/cover.png"}

@@ -7,6 +7,7 @@ year: 2023
 industry: "AI SaaS"
 category: "AI SaaS"
 services: ["Creative Direction", "Framer Development", "Web Design"]
+role: "Multi-disciplinary designer"
 live: {"url": "https://tryprecisioncare.com/", "label": "Visit website"}
 contraUrl: "https://contra.com/realmosesjames/work?r=realmosesjames"
 cover: {"kind": "image", "src": "works/precision-labs/cover.png"}
