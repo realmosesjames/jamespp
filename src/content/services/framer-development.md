@@ -24,7 +24,6 @@ caseStudies: ["claio.ai", "ta-scan-powered-by-anju", "precision-labs", "archway-
 testimonials: ["Holden Killeen", "Nelson Malath"]
 related: ["website-revamp", "website-migration", "b2b-saas-website-design"]
 todo:
-  - "Confirm the Framer Partner wording and add your Framer partner profile URL."
   - "Process steps are the shared Approach copy: make them specific to Framer builds (timeline, handover, training)."
   - "FAQ answers needed (typical timeline, pricing model, hosting and handover)."
 ---

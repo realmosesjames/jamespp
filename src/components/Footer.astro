@@ -25,7 +25,7 @@ import { site, socials, cta, acknowledgement } from '@data/site';
         <span class="spacer" aria-hidden="true"></span>
         <div class="cta-body">
           <CtaLink href={site.calUrl}>{cta.button}</CtaLink>
-          <p class="balance">{cta.note}</p>
+          {cta.note && <p class="balance">{cta.note}</p>}
         </div>
       </div>
     </div>

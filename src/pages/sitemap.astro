@@ -1,0 +1,73 @@
+---
+/**
+ * Human-readable sitemap: every public page, in the site's own layout and type.
+ * Search engines use /sitemap-index.xml; this page is for people (noindex, follow), and lists the same
+ * pages from the same sources, so it stays in step automatically as case studies, services and articles are published.
+ */
+import Base from '@layouts/Base.astro';
+import PageTitle from '@components/ui/PageTitle.astro';
+import ContentSection from '@components/ContentSection.astro';
+import { pageMeta } from '@data/seo';
+import { getWorks } from '@utils/works';
+import { getPublishedServices } from '@utils/services';
+import { getPublishedPosts } from '@utils/journal';
+
+const works = await getWorks();
+const services = await getPublishedServices();
+const posts = await getPublishedPosts();
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+type Row = { href: string; label: string; meta?: string };
+const groups: { title: string; rows: Row[] }[] = [
+  { title: 'Pages', rows: [
+    { href: '/', label: 'Home', meta: 'About, services, selected work and testimonials' },
+    { href: '/works', label: 'Works', meta: `${works.length} case studies` },
+    { href: '/contact', label: 'Contact', meta: 'Send a project brief or book a call' },
+  ] },
+  { title: 'Case studies', rows: works.map((w) => ({ href: `/works/${w.id}`, label: w.data.title, meta: `${w.data.industry} · ${w.data.year}` })) },
+  ...(services.length ? [{ title: 'Services', rows: services.map((s) => ({ href: `/services/${s.id}`, label: s.data.title })) }] : []),
+  ...(posts.length ? [{ title: 'Journal', rows: [
+    { href: '/journal', label: 'All articles' },
+    ...posts.map((p) => ({ href: `/journal/${p.id}`, label: p.data.title, meta: fmt(p.data.pubDate) })),
+  ] }] : []),
+  { title: 'For search engines', rows: [
+    { href: '/sitemap-index.xml', label: 'XML sitemap', meta: 'sitemap-index.xml' },
+    { href: '/robots.txt', label: 'Robots', meta: 'robots.txt' },
+    { href: '/llms.txt', label: 'Summary for AI assistants', meta: 'llms.txt' },
+    ...(posts.length ? [{ href: '/rss.xml', label: 'RSS feed', meta: 'rss.xml' }] : []),
+  ] },
+];
+---
+<Base seo={{ ...pageMeta.sitemap, noindex: true, pageType: 'WebPage', breadcrumbs: [{ name: 'Sitemap', path: '/sitemap' }] }}>
+  <section class="sitemap-head">
+    <PageTitle>Sitemap</PageTitle>
+  </section>
+  {groups.map((g) => (
+    <ContentSection title={g.title}>
+      <ul class="rows">
+        {g.rows.map((r) => (
+          <li>
+            <a class="body-lg" href={r.href}>{r.label}</a>
+            {r.meta && <span class="muted">{r.meta}</span>}
+          </li>
+        ))}
+      </ul>
+    </ContentSection>
+  ))}
+</Base>
+
+<style>
+  /* Title spacing as on the 404 page; rows use the case-study content grid (ContentSection). */
+  .sitemap-head { padding: 220px var(--gutter) 0; }
+  .rows { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--palette-white-a15); }
+  .rows li:first-child { padding-top: 0; }
+  .rows a { color: var(--color-white); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+  .rows a:hover, .rows a:focus-visible { text-decoration-color: currentColor; }
+  .rows .muted { text-align: right; }
+  @media (max-width: 809.98px) {
+    .sitemap-head { padding-top: 160px; }
+    .rows li { flex-direction: column; gap: 4px; }
+    .rows .muted { text-align: left; }
+  }
+</style>

@@ -30,13 +30,13 @@ Keyword ownership per page is in [KEYWORD-MAP.md](KEYWORD-MAP.md).
 
 | # | Where | Current | Proposed | Why |
 |---|---|---|---|---|
-| C1 | Hero eyebrow; About line; home title | "GMT Framer Partner/Expert"; "Verified Framer Partner & Website Revamp Expert"; "Premium Framer Partner" (old title) | ✅ **Profile confirmed (15 Dec):** https://www.framer.com/@realmosesjames/ added to the Person `sameAs` and llms.txt. **Still open:** pick one visible wording; "Framer Partner" proposed | Four wordings of one credential weaken entity recognition. Only Framer's own wording can be checked against Framer's directory |
+| C1 | Hero eyebrow; About line; home title | "GMT Framer Partner/Expert"; "Verified Framer Partner & Website Revamp Expert"; "Premium Framer Partner" | ✅ **Done (15 Dec):** "Framer Partner" everywhere: the hero eyebrow, "(→) Framer Partner & Website Revamp Expert", and the metadata. The profile link is in `sameAs` | One wording of one credential |
 | C2 | Home H1 (visible text unchanged; the screen-reader/HTML text changes) | "James Moses, nocode / digital designer" | "James Moses, Framer website designer for B2B SaaS and venture teams". The big visual headline stays exactly as it is | The H1 is the strongest on-page signal. "nocode" is dated and states no service or audience |
 | C3 | About paragraph 2 vs stats | "8+ years" (paragraph) vs "5+ Years of experience" (stat) | ✅ **Done (15 Dec):** confirmed 8+. The stat now reads "8+ Years of experience" | Direct contradiction on the same screen |
 | C4 | Stat "98% conversion after UX audit & optimization." | — | ✅ **Confirmed by James (15 Dec): keep as is.** Visible text unchanged. It stays out of structured data and llms.txt, because it has no client, metric or source a third party can check. Adding those would let it be used there | Reads as a 98% conversion *rate*, which is not credible without context. Unsupported performance claim |
 | C5 | Stat "35 Projects completed" | — | "35+ projects since `<year>`" (**needs the year**) | Makes it checkable, and explains why only 11 are shown |
-| C6 | Testimonials link "Over 4.8 Reviews on Contra" | — | "4.8★ on Contra (`<n>` reviews)" (**needs n**) | Mixes a rating with a count |
-| C7 | Footer note (every page) | "30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads" | Name the awards and link to them, and say whose funding and leads these were. Otherwise remove the line. **Needs facts** | Unsourced claims on every page. Answer engines and buyers discount them |
+| C6 | Testimonials link "Over 4.8 Reviews on Contra" | — | ✅ **Done (15 Dec):** "Rated 4.9 on Contra" (rating confirmed by James) | Mixes a rating with a count |
+| C7 | Footer note (every page) | "30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads" | ✅ **Removed (15 Dec)** at James's request | Unsourced claims on every page |
 | C8 | Footer heading "Ready to build something exceptional?" | — | No change | Fine. The missing space in the text layer was fixed in Phase 1 |
 
 ### Case studies
@@ -128,5 +128,9 @@ An outcome without a `source` fails the build, so unsupported results can't be p
 | PCP Growth vs Premier Capital Partners | Premier Capital Partners | ✅ C13 done |
 | Your role on case studies | "Multi-disciplinary designer" | ✅ Shown as "My role" in a new "Project" block on all 11 case studies, using the existing section layout |
 | TA Scan live site | https://www.ta-scan.io/ | ✅ Link updated |
-| Awards and funding line, Contra review count, Framer wording, C2, C5–C7, C11–C13, C16–C22 | — | Open |
+| Awards and funding line | Remove | ✅ C7 removed |
+| Contra rating | 4.9 | ✅ C6: "Rated 4.9 on Contra" |
+| Framer wording | "Framer Partner" | ✅ C1 done |
+| Human-readable sitemap | Requested | ✅ New page `/sitemap` in the site's layout (noindex, follow). The XML sitemap for search engines is unchanged |
+| C2, C5, C11, C12, C16–C22 | — | Open |
 | Case-study content (challenge, outcomes with sources) | Needs James's input | Open (role done) |

@@ -5,7 +5,7 @@
 
 export const site = {
   name: 'James Moses',
-  title: 'James Moses - Independent Digital Designer | Premium Framer Partner',
+  title: 'James Moses - Independent Digital Designer | Framer Partner',
   titleSuffix: 'Framer revamp expert',
   description:
     'The designer behind solid Marketing Directors and Venture Partners making serious moves. I do branding, website and Framer development for ambitious teams who love clean interaction.',
@@ -65,7 +65,7 @@ export const socials = [
 ];
 
 export const hero = {
-  eyebrow: 'GMT Framer Partner/Expert',
+  eyebrow: 'Framer Partner',
   headline: 'Nocode / Digital Designer',
   taglineStrong: 'Creative Taste.',
   tagline: 'Deep Knowledge. Decisive Thinking. Strong Execution.',
@@ -130,7 +130,7 @@ export const about = {
   paragraphs: [
     'I work closely with teams who care about quality and want their brand to feel Series B-ready—clear, credible, and built to scale.',
     'I’ve spent the past 8+ years designing across industries like emerging funds, B2B, healthcare, web3, energy, and industrial systems, building a strong foundation in helping founders who love Series B taste, and solving complex marketing campaigns and portfolios through a thoughtful design approach.',
-    '(→) Verified Framer Partner & Website Revamp Expert',
+    '(→) Framer Partner & Website Revamp Expert',
     'When I’m not designing, I’m usually learning something new—exploring tools, reading, or picking up ideas from different places. Outside of that, I enjoy running with my dog Khode 🏃 and experimenting in the kitchen—both keep my creativity flowing.',
   ],
   stats: [
@@ -200,7 +200,8 @@ export const approach = [
 export const cta = {
   title: ['Ready to build', 'something exceptional?'],
   button: 'Book a 15 mins discovery call',
-  note: 'The results of an obsession with quality: 30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads',
+  /** Optional line under the CTA button. The awards and funding line was removed at James's request (Dec 2026). */
+  note: '' as string,
 };
 
 export const acknowledgement = {

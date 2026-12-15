@@ -68,6 +68,7 @@ The other options are:
   - Local builds behave like production so they can be validated.
 - **Staging hosts.** `vercel.json` sends `X-Robots-Tag: noindex` for any `*.vercel.app` host. That covers preview URLs and the `jamespp.vercel.app` alias of production, so only the real domain can be indexed.
   - **Framer staging:** `effective-decisions-986567.framer.app` is outside this codebase. Its canonicals point here. Approved for unpublishing on 15 Dec 2026; James unpublishes it in Framer (audit M6).
+- **Human sitemap.** `/sitemap` lists every public page in the site's layout for people. It is `noindex, follow` and not in the XML sitemap. XSLT-styled XML sitemaps were not used because Chrome has removed XSLT.
 - **Internal pages.** `/design-system` and `/resources` exist in `astro dev` only, and `/api/contact` sends `X-Robots-Tag: noindex`.
 - **Status codes:**
   - Pages return 200 and unknown URLs return 404, with the 404 page.
@@ -116,9 +117,9 @@ None of these appear in structured data or `llms.txt` until they are resolved. P
 | ~~"8+ years" vs "5+ Years of experience"~~ | About text vs stat | ✅ Resolved 15 Dec: 8+ confirmed, stat corrected |
 | "98% conversion after UX audit & optimization." | Stat | Confirmed by James (15 Dec) and kept visible. Still out of schema/llms.txt: no client, metric or source |
 | "35 Projects completed" | Stat | Fine, but unverifiable as written (11 published) |
-| "Over 4.8 Reviews on Contra" | Testimonials | A rating mixed with a count |
-| "30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads" | Footer, every page | No sources or named awards |
-| "Verified Framer Partner" / "GMT Framer Partner/Expert" / "Premium Framer Partner" | About, hero, old title | Profile link confirmed (framer.com/@realmosesjames, now in `sameAs`); still four wordings |
+| ~~"Over 4.8 Reviews on Contra"~~ | Testimonials | ✅ Resolved 15 Dec: "Rated 4.9 on Contra" |
+| ~~"30+ global web awards · $1M+ … · $800K+ …"~~ | Footer | ✅ Removed 15 Dec |
+| ~~"Verified Framer Partner" / "GMT Framer Partner/Expert" / "Premium Framer Partner"~~ | About, hero, title | ✅ Resolved 15 Dec: "Framer Partner" everywhere; profile in `sameAs` |
 | ~~"Colbart Holdings"~~ | Case study | ✅ Resolved 15 Dec: CobaltVisions Holdings, URL renamed with a 308 |
 | "PCP Growth" | Case study | The work is branded Premier Capital Partners (PCP); industry says AI SaaS for a venture firm |
 | ~~"Navena"~~ | Case study | ✅ Resolved 15 Dec: Nevena, URL renamed with a 308 |

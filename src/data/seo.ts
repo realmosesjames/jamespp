@@ -15,7 +15,7 @@ export const seoDefaults = {
   siteName: 'James Moses',
   xHandle: '@realmosesjames',
   /** Used when a page sets no image of its own. */
-  imageAlt: 'James Moses, independent digital designer and Framer partner',
+  imageAlt: 'James Moses, independent digital designer and Framer Partner',
   /** Search snippets are cut at about 155–160 characters. */
   descriptionMax: 160,
 };
@@ -79,7 +79,7 @@ export const pageMeta = {
   home: {
     title: 'James Moses — Framer Website Designer for B2B SaaS & VC',
     description:
-      'Independent digital designer and Framer partner for B2B SaaS and venture teams: Framer websites, brand identity, and website revamps and migrations.',
+      'Independent digital designer and Framer Partner for B2B SaaS and venture teams: Framer websites, brand identity, and website revamps and migrations.',
   },
   works: {
     title: 'Selected Work: SaaS, VC & Healthtech Websites — James Moses',
@@ -97,6 +97,10 @@ export const pageMeta = {
     title: 'Journal — James Moses',
     description: 'Articles by James Moses on Framer, website design, brand identity and website revamps for B2B SaaS and venture teams.',
   },
+  sitemap: {
+    title: 'Sitemap — James Moses',
+    description: 'Every page on realmosesjames.com: case studies, services, journal articles and contact, plus the XML sitemap for search engines.',
+  },
   notFound: {
     title: 'Page not found — James Moses',
     description: 'This page does not exist. Return to the home page or browse selected work.',
@@ -111,7 +115,7 @@ export const entity = {
   jobTitle: 'Independent Digital Designer',
   /** Paraphrases the hero (audience line, partner label) and intro copy; no new claims. */
   description:
-    'James Moses is an independent digital designer and Framer partner. He designs and builds marketing websites and brand identities for B2B SaaS companies, VC-backed teams and venture partners, including website revamps, migrations and custom Framer CMS builds.',
+    'James Moses is an independent digital designer and Framer Partner. He designs and builds marketing websites and brand identities for B2B SaaS companies, VC-backed teams and venture partners, including website revamps, migrations and custom Framer CMS builds.',
   /** Topics named in the visible services, tags and intro. */
   knowsAbout: [
     'Framer', 'Framer CMS', 'Figma', 'Web design', 'Brand identity', 'Creative direction', 'Design systems',

@@ -59,7 +59,10 @@ for (const file of htmlFiles) {
 
   const robots = meta(html, 'robots') ?? '';
   const indexable = !/noindex/.test(robots);
-  if (!is404 && !indexable) warn(path, `noindex (${robots})`);
+  // Pages meant to be noindex: the 404 and the human sitemap (/sitemap); any other noindex page is flagged.
+  const intentionallyNoindex = is404 || path === '/sitemap';
+  if (!intentionallyNoindex && !indexable) warn(path, `noindex (${robots})`);
+  if (path === '/sitemap' && indexable) err(path, 'human sitemap should be noindex, follow');
   if (is404 && indexable) err(path, '404 page is indexable');
 
   const canonTag = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];

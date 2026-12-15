@@ -78,7 +78,7 @@ export default defineConfig({
       // Only canonical, indexable production URLs: drafts, the journal index without posts, and the 404 are left out.
       filter: (page) => {
         const path = new URL(page).pathname.replace(/\/$/, '');
-        if (path === '/404') return false;
+        if (path === '/404' || path === '/sitemap') return false; // /sitemap is a noindex navigation page
         if (path === '/journal') return publishedPosts.length > 0;
         if (path.startsWith('/journal/')) return publishedPosts.includes(path);
         if (path === '/services') return publishedServices.length > 0;
