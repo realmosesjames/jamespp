@@ -6,7 +6,7 @@ Date: 14 December 2026. Branch: `seo/architecture`. The architecture is describe
 - **Branch build:** a local production build (`npm run build`, `.vercel/output/static`), served by a production-like static server with Brotli compression and Vercel-style cache headers.
 - **Live site:** today's production (realmosesjames.com, the Phase 1 build), used for anything that depends on Vercel's edge: domains, redirects, headers and bot access.
 
-**Not yet live:** the branch has **not** been merged to `main`, so its changes are not in production. Production checks to repeat after the merge are listed in §5.
+**Live since 15 December 2026:** merged to `main` and deployed with your approval. `www.realmosesjames.com` is now the primary domain. Live results are in §0.
 
 **What is not claimed:**
 - No indexing has been confirmed.
@@ -15,7 +15,43 @@ Date: 14 December 2026. Branch: `seo/architecture`. The architecture is describe
 
 ---
 
-## 1. Summary
+## 0. Live production results (15 December 2026, after deploy)
+
+**Incident found and fixed during the launch:**
+- At 02:23 UTC, before the merge, the Vercel domain `realmosesjames.com` had been set to serve the `seo/architecture` branch. This was a dashboard or API change, not one made in this session.
+- Branch deployments sit behind Vercel Authentication, so for roughly an hour visitors to the apex domain got a Vercel login page (302 to `vercel.com/sso-api`).
+- The planned domain swap cleared this. `realmosesjames.com` now 308-redirects to `www`, has no branch assignment, and `www` serves production. **No DNS records were changed.**
+
+| Check (live) | Result |
+|---|---|
+| `https://realmosesjames.com/` | ✅ 308 → `https://www.realmosesjames.com/` (1 hop) |
+| `http://realmosesjames.com/` | ✅ 2 hops (Vercel upgrades to HTTPS first, then 308 to www) |
+| `http://www…` | ✅ 1 hop |
+| `/works/`, `/sitemap.xml` | ✅ 308 → `/works`, `/sitemap-index.xml` |
+| `/works/colbart-holdings`, `/works/navena-framer-portfolio` | ✅ 308 → `/works/cobaltvisions-holdings`, `/works/nevena-framer-portfolio` |
+| Unknown URL, `/resources` | ✅ 404 |
+| Canonicals and robots meta (/, /works, a case study, /contact) | ✅ `https://www.realmosesjames.com/...`, `index, follow, max-image-preview:large…` |
+| All 14 sitemap URLs | ✅ 200 |
+| `robots.txt` | ✅ names `https://www.realmosesjames.com/sitemap-index.xml` |
+| `llms.txt`, `rss.xml` | ✅ 200 |
+| Security headers | ✅ present |
+| `jamespp-aleo-framer-s-projects.vercel.app` (staging alias) | ✅ behind Vercel Authentication and sends `X-Robots-Tag: noindex` |
+| Googlebot, OAI-SearchBot, GPTBot, ClaudeBot, PerplexityBot | ✅ 200 |
+
+**Lighthouse on the live site (lab data; mobile = simulated slow 4G):**
+
+| Page | Mobile perf / a11y / BP / SEO | Mobile LCP | Desktop perf / a11y / BP / SEO |
+|---|---|---|---|
+| `/` | 100 / 100 / 100 / 100 | 1.4 s | 100 / 100 / 100 / 100 |
+| `/works` | 100 / 100 / 100 / 100 | 1.7 s | 100 / 100 / 100 / 100 |
+| `/works/precision-labs` | 100 / 100 / 100 / 100 | 1.2 s | 100 / 100 / 100 / 100 |
+| `/contact` | 100 / 100 / 100 / 100 | 1.2 s | 100 / 100 / 100 / 100 |
+
+- TBT is 0 ms everywhere and CLS is at most 0.025.
+- On Vercel's CDN, the /works mobile LCP that measured 3.2 s locally is 1.7 s. The local-server warnings (analytics 404s, cache lifetimes) don't occur in production.
+- Field data from Speed Insights will appear once real visitors arrive.
+
+## 1. Summary (pre-launch, local production build)
 
 | Check | Result |
 |---|---|
@@ -213,12 +249,12 @@ Nothing below has been done on your behalf. Each step needs your accounts, and n
 
 | # | Issue | Owner |
 |---|---|---|
-| 1 | Merge to `main`, then swap the domains so `www` is primary (§5) | Needs your approval |
+| 1 | ~~Merge to `main`, then swap the domains so `www` is primary~~ | ✅ Done 15 Dec (§0) |
 | 2 | Claims under review and client names (SEO-IMPLEMENTATION.md §3; COPY-RECOMMENDATIONS.md) | You |
 | 3 | Thin case studies: challenge, role, outcomes with sources | You |
 | 4 | Service pages and journal: drafts only, until you approve the content | You |
 | 5 | ~~Dim-text contrast (L6)~~ | ✅ Fixed 15 Dec |
-| 6 | `/works` mobile lab LCP 3.2 s; critical-CSS inlining is optional | Your call |
+| 6 | ~~`/works` mobile lab LCP~~ | ✅ 1.7 s on the live site; no change needed |
 | 7 | Online Rich Results and Schema validators, and social previews: run after launch | After deploy |
 | 8 | ~~AI training crawlers~~ | ✅ Decided: allow |
 | 9 | Framer staging site still live | Approved: unpublish it in Framer (no tool here can) |
