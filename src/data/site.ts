@@ -25,12 +25,15 @@ export const site = {
   },
   calUrl: 'https://cal.com/realmosesjames',
   contraUrl: 'https://contra.com/realmosesjames',
+  /** Framer profile, confirmed by James (Dec 2026). */
+  framerProfileUrl: 'https://www.framer.com/@realmosesjames/',
   contraWorkUrl: 'https://contra.com/realmosesjames/work?r=realmosesjames',
   sameAs: [
     'https://www.linkedin.com/in/realmosesjames/',
     'https://x.com/realmosesjames',
     'https://www.instagram.com/og_mosesjames',
     'https://contra.com/realmosesjames',
+    'https://www.framer.com/@realmosesjames/',
   ],
 };
 
@@ -132,7 +135,7 @@ export const about = {
   ],
   stats: [
     { value: '35', label: 'Projects completed' },
-    { value: '5+', label: 'Years of experience' },
+    { value: '8+', label: 'Years of experience' },
     { value: '98%', label: 'conversion after UX audit & optimization.' },
   ],
   logos: [

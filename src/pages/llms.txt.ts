@@ -4,7 +4,7 @@
  * so it stays in step with them. Claims under review (SEO-IMPLEMENTATION.md) are left out.
  */
 import type { APIRoute } from 'astro';
-import { site, services, socials, hero } from '@data/site';
+import { site, services, socials, hero, about } from '@data/site';
 import { entity } from '@data/seo';
 import { getWorks } from '@utils/works';
 import { getPublishedServices } from '@utils/services';
@@ -27,6 +27,7 @@ export const GET: APIRoute = async () => {
     '',
     `- ${site.name}, ${entity.jobTitle.toLowerCase()}. Partner at ${entity.affiliation.name}, ${entity.affiliation.description.replace(/^A /, 'a ')} (${entity.affiliation.url}).`,
     `- Works with: ${hero.audience.replace(/^For /, '')}; marketing teams and VC-backed companies.`,
+    `- Experience: ${about.stats.find((x) => /years/i.test(x.label))?.value ?? ''} years designing websites and brands.`,
     `- Industries: ${entity.industries.join(', ')}.`,
     `- Tools: Framer (including CMS), Figma and AI-assisted workflows.`,
     `- Track record on this site: ${works.length} published case studies, ${Math.min(...years)}–${Math.max(...years)}.`,
@@ -49,6 +50,7 @@ export const GET: APIRoute = async () => {
     '## Independent verification',
     '',
     `- Contra profile, projects and client reviews: ${site.contraUrl}`,
+    `- Framer profile: ${site.framerProfileUrl}`,
     ...socials.map((s) => `- ${s.label}: ${s.href}`),
     '- Live client websites are linked from each case study above.',
     '',

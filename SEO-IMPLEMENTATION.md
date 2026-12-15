@@ -84,7 +84,7 @@ Every page outputs one `@graph`. The same entity always has the same `@id`, so s
 
 | `@id` | Type | On | Connected to |
 |---|---|---|---|
-| `…/#person` | **Person**: James Moses | every page | `affiliation` → Herox Studio; `sameAs` LinkedIn, X, Instagram, Contra; `contactPoint` → /contact; `knowsAbout`; `image` (portrait) |
+| `…/#person` | **Person**: James Moses | every page | `affiliation` → Herox Studio; `sameAs` LinkedIn, X, Instagram, Contra, Framer; `contactPoint` → /contact; `knowsAbout`; `image` (portrait) |
 | `…/#herox-studio` | **Organization**: Herox Studio | every page | the Person's affiliation; `sameAs` Contra studio page |
 | `…/#website` | **WebSite** | every page | `publisher` → Person |
 | `…/#webpage` | **ProfilePage** | `/` | `mainEntity` → Person |
@@ -114,12 +114,12 @@ None of these appear in structured data or `llms.txt` until they are resolved. P
 
 | Claim | Where | Problem |
 |---|---|---|
-| "8+ years" vs "5+ Years of experience" | About text vs stat | Contradiction |
-| "98% conversion after UX audit & optimization." | Stat | Unsupported performance claim; no client, metric or source |
+| ~~"8+ years" vs "5+ Years of experience"~~ | About text vs stat | ✅ Resolved 15 Dec: 8+ confirmed, stat corrected |
+| "98% conversion after UX audit & optimization." | Stat | Confirmed by James (15 Dec) and kept visible. Still out of schema/llms.txt: no client, metric or source |
 | "35 Projects completed" | Stat | Fine, but unverifiable as written (11 published) |
 | "Over 4.8 Reviews on Contra" | Testimonials | A rating mixed with a count |
 | "30+ global web awards · $1M+ in pre-seed funding · $800K+ in new project work and leads" | Footer, every page | No sources or named awards |
-| "Verified Framer Partner" / "GMT Framer Partner/Expert" / "Premium Framer Partner" | About, hero, old title | Four wordings; no partner-directory link |
+| "Verified Framer Partner" / "GMT Framer Partner/Expert" / "Premium Framer Partner" | About, hero, old title | Profile link confirmed (framer.com/@realmosesjames, now in `sameAs`); still four wordings |
 | "Colbart Holdings" | Case study | All work and links say CobaltVisions Holdings |
 | "PCP Growth" | Case study | The work is branded Premier Capital Partners (PCP); industry says AI SaaS for a venture firm |
 | "Navena" | Case study | The portfolio and testimonial say Nevena |
